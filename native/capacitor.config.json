@@ -1,0 +1,14 @@
+{
+  "appId": "com.opossumfoot.canada.app",
+  "appName": "Opossum Foot",
+  "webDir": "www",
+  "plugins": {
+    "Keyboard": {
+      "resize": "none"
+    }
+  },
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "https"
+  }
+}
