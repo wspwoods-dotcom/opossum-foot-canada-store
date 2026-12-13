@@ -134,7 +134,7 @@ platform :ios do
     # CANADA STORE PREP (2026-12-01): no Canada App Store Connect app
     # record exists yet — replace this placeholder with the Canada
     # app's ASC id when the record is created (Tanner's sign-in step).
-    app_id = "CANADA_ASC_APP_ID_TBD"
+    app_id = "6846623410"
 
     Spaceship::ConnectAPI.token = Spaceship::ConnectAPI::Token.create(
       key_id: key_id,
