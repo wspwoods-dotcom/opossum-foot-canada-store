@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="unsafe-url"><!-- hg (2026-11-19): Mapbox's token restriction prefix-matches the full page URL, so the document presents it in full on subresource (tile) requests. The app URL carries no user data — state lives in localStorage — so this discloses nothing. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Opossum Foot Canada</title>
+<meta name="description" content="Opossum Foot — a pocket trapping notebook. Your spots never leave your phone.">
+<meta name="theme-color" content="#141810">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Opossum Foot Canada">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css"><!-- Q227: Leaflet 1.9.4 bundled locally so the map opens with no connection -->
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ============ SPLASH ============ -->
+<div id="view-splash" class="view active">
+  <div class="splash-flag" aria-hidden="true"></div>
+  <img src="assets/logo-primary.png" alt="Opossum Foot logo">
+  <div class="splash-canada">CANADA</div>
+  <div class="splash-canada-line" aria-hidden="true"></div>
+  <p class="loading" id="splash-status">Loading…</p>
+</div>
+
+<!-- ============ ONBOARDING: pick state ============ -->
+<div id="view-onboard" class="view">
+  <div class="onboard-card" id="onboard-state-card">
+    <img src="assets/icon-mark.png" alt="Opossum Foot logo">
+    <h2>Which province or territory are you trapping in?</h2>
+    <p>We'll load that province or territory's season reminders. You can change it anytime in Settings — handy near provincial lines.</p>
+    <button class="btn-secondary" id="btn-gps-state" type="button"><img class="bi" src="assets/icons/mappin.png" alt="">Use my location</button>
+    <div class="dim" id="gps-state-result" style="margin:8px 0 4px; min-height:20px;"></div>
+    <label class="field" for="onboard-state">Province / Territory</label>
+    <select id="onboard-state"></select>
+    <div style="height:18px"></div>
+    <button class="btn-primary" id="btn-start" type="button">Next</button>
+  </div>
+  <!-- Q53: home ground step, after the state pick -->
+  <div class="onboard-card" id="onboard-home-card" hidden>
+    <img src="assets/icon-mark.png" alt="Opossum Foot logo">
+    <h2>Where's your home ground?</h2>
+    <p>The map will open here every time — your <span class="div-term-lc">county</span>, your farms, right where you trap. Takes ten seconds, and you can change it anytime in Settings.</p>
+    <button class="btn-primary" id="btn-home-gps" type="button"><img class="bi inv" src="assets/icons/mappin.png" alt="">Use my current location</button>
+    <div class="dim" id="gps-home-result" style="margin:8px 0 4px; min-height:20px;"></div>
+    <div style="height:10px"></div>
+    <button class="btn-secondary" id="btn-home-map" type="button"><img class="bi inv" src="assets/icons/compass.png" alt="">Choose on the map</button>
+    <div style="height:14px"></div>
+    <button class="btn-ghost" id="btn-home-skip" type="button">Skip for now</button>
+  </div>
+</div>
+
+<!-- ============ MAIN ============ -->
+<div id="view-main" class="view">
+
+  <!-- fo (2026-11-14, Tanner): the sponsor logos live in the black space
+       flanking the county name in this banner — Pine Hollow left, KTP right,
+       display-only. (The fn map-corner chips were the wrong spot; he wants
+       them here, next to COUNTY UNKNOWN.) Bios open only from the product
+       lists, Scorecard, or a bio sheet — never from these logos. -->
+  <div id="county-banner" class="unknown">
+    <div class="cb-text">
+      <div class="cb-county" id="cb-county">County unknown</div>
+      <div class="cb-state" id="cb-state">Tap the crosshair to locate</div>
+      <!-- ca17 (2026-12-09, Tanner): sunrise/sunset for the day, under the
+           county line — computed on the phone from the location and the
+           date, no connection needed. Toggleable in Feature Toggles. -->
+      <div class="cb-sun" id="cb-sun" hidden></div>
+    </div>
+  </div>
+  <button type="button" id="line-bar" aria-label="Active trap line — tap to open Lines">
+    <span class="lb-tag">Trap line</span>
+    <span id="line-bar-name"></span>
+    <span class="lb-go" aria-hidden="true">›</span>
+  </button>
+  <div id="state-alert"><span id="state-alert-text"></span><button class="btn-small btn-ghost" id="btn-switch-state" type="button">Switch</button></div>
+  <div id="offline-banner">You're offline. The app still works — map areas you've already viewed will render; new areas need a connection.</div>
+  <div id="pin-hint">Tap the map to place your set pin.</div>
+  <div id="measure-hint">Measuring — tap two points on the map. Tap the ruler again to turn it off.</div>
+  <div id="mk-hint">Tap the map to place your marker.</div>
+  <div id="mk-place-bar"><span>Drag the marker onto the exact spot.</span><button class="btn-small btn-primary" id="btn-mk-place-ok" type="button"><img class="pb-ic" src="assets/icons/check.png" alt="">Looks right</button><button class="btn-small btn-ghost" id="btn-mk-place-cancel" type="button" aria-label="Cancel"><img class="pb-ic" src="assets/icons/x.png" alt=""></button></div>
+  <div id="mk-area-bar"><span id="mk-area-count">No corners yet</span><button class="btn-small btn-secondary" id="btn-mk-area-undo" type="button">Undo corner</button><button class="btn-small btn-primary" id="btn-mk-area-done" type="button" disabled>Done</button><button class="btn-small btn-ghost" id="btn-mk-area-cancel" type="button" aria-label="Cancel"><img class="pb-ic" src="assets/icons/x.png" alt=""></button></div>
+  <div id="track-bar"><span id="track-dot" aria-hidden="true"></span><span>Tracking</span><span id="track-stats">0.0 mi · 0:00</span><button class="btn-small btn-secondary" id="btn-track-pause" type="button">Pause</button><button class="btn-small btn-primary" id="btn-track-stop" type="button">Stop</button></div>
+  <!-- Q200: a drawn saved route gets a bar in the same family, with the one
+       thing it never had — a way to turn it off. -->
+  <div id="route-bar"><span id="route-bar-label">Route on the map</span><button class="btn-small btn-primary" id="btn-route-save" type="button" style="display:none">Save route</button><button class="btn-small btn-secondary" id="btn-route-discard" type="button" style="display:none">Discard</button><button class="btn-small btn-secondary" id="btn-route-fix" type="button" style="display:none">Fix route</button><button class="btn-small btn-secondary" id="btn-route-hide" type="button">Hide route</button><button class="btn-small btn-primary" id="btn-route-done" type="button" style="display:none">Done</button></div>
+  <!-- go: route-fix mode — the bar carries the instructions, what the
+       cut will remove, and the way out (Done). Same bar family.
+       gp: points are draggable handles now, the working trip's miles
+       ride the bar live, and Done/Cancel bracket the deferred save —
+       nothing is written to the trip until Done. -->
+  <div id="fix-bar"><div class="bar-head"><span id="fix-bar-label">Fix route — drag a point to move it, tap two points to connect them straight, or Draw to lay a stretch by hand.</span><span id="fix-bar-miles"></span></div><button class="btn-small btn-primary" id="btn-fix-apply" type="button" style="display:none">Cut it</button><button class="btn-small btn-secondary" id="btn-fix-remove" type="button" style="display:none">Remove point</button><button class="btn-small btn-secondary" id="btn-fix-cut" type="button" style="display:none">Cut it</button><button class="btn-small btn-secondary" id="btn-fix-draw" type="button">Draw</button><button class="btn-small btn-secondary" id="btn-fix-undo" type="button" style="display:none">Undo</button><button class="btn-small btn-primary" id="btn-fix-connect" type="button" style="display:none">Connect</button><button class="btn-small btn-secondary" id="btn-fix-stop" type="button" style="display:none">Stop here</button><button class="btn-small btn-secondary" id="btn-fix-back" type="button" style="display:none">Back</button><button class="btn-small btn-secondary" id="btn-fix-cancel" type="button">Cancel</button><button class="btn-small btn-primary" id="btn-fix-done" type="button">Save</button></div>
+  <!-- gt: standalone Draw a route — a route laid by hand on the map, no
+       GPS track behind it. Same bar family as fix/track; its own layer
+       and state live in tracking.js. -->
+  <div id="draw-bar"><div class="bar-head"><span id="draw-bar-label">Draw a route — tap the map to lay the route, point by point.</span><span id="draw-bar-miles"></span></div><button class="btn-small btn-primary" id="btn-draw-apply" type="button" style="display:none">Remove this dot</button><button class="btn-small btn-secondary" id="btn-draw-undo" type="button" style="display:none">Undo</button><button class="btn-small btn-secondary" id="btn-draw-cancel" type="button">Cancel</button><button class="btn-small btn-primary" id="btn-draw-save" type="button" disabled>Save</button></div>
+  <!-- gz: set-selection mode — tap pins to pick sets, then the bulk
+       actions (Change status / Edit all / Delete all) fall on the picked
+       sets only. Same bar family as track/fix/draw; the panel dress
+       follows the sheets (var(--sheet) with the sheet-dress 2px line). -->
+  <div id="sel-bar"><span id="sel-bar-count">0 selected</span><button class="btn-small btn-secondary" id="btn-sel-picklist" type="button">Pick from list</button><button class="btn-small btn-secondary" id="btn-sel-actions" type="button">Actions</button><button class="btn-small btn-primary" id="btn-sel-done" type="button">Done</button></div>
+<div id="sel-hint">Tap sets on the map to pick them, or use Pick from list.</div>
+  <div id="place-bar"><span>Drag the pin onto the exact spot.</span><button class="btn-small btn-primary" id="btn-place-ok" type="button"><img class="pb-ic" src="assets/icons/check.png" alt="">Looks right</button><button class="btn-small btn-ghost" id="btn-place-cancel" type="button" aria-label="Cancel"><img class="pb-ic" src="assets/icons/x.png" alt=""></button></div>
+  <!-- B26: home-ground picker — two clear choices, not steps; cancel stays inline; tight bar -->
+  <div id="home-bar"><span id="home-bar-prompt">Where's your home ground?</span><div class="home-bar-actions"><div class="home-jump-row" id="home-jump-row"><input id="home-zip" class="zip-jump" type="text" maxlength="7" placeholder="Postal code" aria-label="Jump to postal code" autocomplete="postal-code" style="text-transform:uppercase"><button class="btn-small btn-secondary" id="btn-home-zip" type="button">Go</button></div><button class="btn-small btn-primary" id="btn-home-ok" type="button" hidden>Set home here</button><button class="sheet-x" id="btn-home-cancel" type="button" aria-label="Cancel"><img class="pb-ic" src="assets/icons/x.png" alt=""></button></div><div class="home-city-wrap"><div class="home-city-row"><input id="home-city" class="city-jump" type="text" placeholder="Or type a city…" aria-label="Jump to a city" autocomplete="off"><button class="btn-small btn-secondary" id="btn-home-city" type="button">Go</button><div id="home-city-matches" class="city-matches" hidden></div></div></div></div>
+  <div id="locate-hint">Finding you… tap the crosshair again to cancel.</div>
+
+  <!-- MAP PANE -->
+  <div id="pane-map" class="pane active">
+    <!-- Q232 (2026-11-06): the bulk control lives IN the Show pill. The pill
+         carries the count ("Show: 18 Sprung", or each status with its count
+         when two or more are on) and the Select all button, shown only when
+         the filter is narrowed to one status. The old bottom bulk bar is gone. -->
+    <div id="show-pill" class="show-pill">
+      <button type="button" id="btn-show" class="show-btn" aria-label="Choose what shows on the map">Show: All</button>
+      <button type="button" id="btn-bulk" class="bulk-btn" hidden>Pick sets</button>
+    </div>
+    <button type="button" id="weather-chip" class="chip weather-chip" aria-label="Weather details">🌤️</button>
+    <!-- Q8: way back to the mileage dialog while a route estimate is drawn -->
+    <button type="button" id="route-back-chip" class="btn-primary" hidden>‹ Back to mileage</button>
+    <div id="map"></div>
+    <div class="map-fabs">
+      <button class="fab secondary" id="btn-locate" type="button" aria-label="Locate me"><img src="assets/icons/crosshair.png" alt=""></button>
+      <button class="fab secondary" id="btn-drop-pin" type="button" aria-label="Drop a pin"><img src="assets/pin-track-ol.png" alt=""></button>
+      <button class="fab secondary" id="btn-add-gps" type="button" aria-label="Add set at my location"><img src="assets/icons/plus.png" alt=""></button>
+      <!-- fr (2026-11-14, Tanner): the sign diamond said nothing about sign.
+           Now a flag — pole + swallowtail, "mark this spot." The opossum-foot
+           trademark stays untouched (his call: leave it alone). -->
+      <button class="fab secondary" id="btn-mark" type="button" aria-label="Mark sign or forage"><svg viewBox="0 0 24 24" class="fab-diamond" aria-hidden="true"><path d="M8 21 V5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 5 H19 L15.5 8 L19 11 H8 Z" fill="currentColor"/></svg></button>
+      <!-- fg / Lefty note 3 (2026-11-14): ruler fab — tap to measure, tap two
+           points on the map, distance shows. Stays on until tapped off.
+           fr (2026-11-14, Tanner): the old diagonal line with ticks read as
+           a scratch, not a ruler. Now a real ruler: a tilted body with tick
+           marks along one edge. -->
+      <button class="fab secondary" id="btn-measure" type="button" aria-label="Measure distance"><svg viewBox="0 0 24 24" class="fab-diamond" aria-hidden="true"><g transform="rotate(45 12 12)"><rect x="9" y="3" width="6" height="18" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 6.5 H12 M9 10 H13.5 M9 13.5 H12 M9 17 H13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g></svg></button>
+      <!-- Q196 (2026-10-18): the track fab moved off the map into Paperwork -> Route and Mileage (Tanner: the map screen is getting busy).
+           Q206 (2026-10-19): Tanner — the fab is back on the map, shown only
+           while Route & mileage tracking is toggled on in Settings (tracking.js
+           syncFab + applyFeatureToggles keep it in step with the toggle). -->
+      <button class="fab secondary" id="btn-track" type="button" aria-label="Track a route"><svg viewBox="0 0 24 24" class="fab-diamond" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.4" fill="#e5484d"/></svg></button>
+      <!-- Q95 (2026-10-01): Tanner — all three right-side fabs rest dark like the
+           other two; green only while a mode is on (crosshair follow, pin-drop
+           placing). The + button has no toggle state, so it rests dark. -->
+    </div>
+  </div>
+
+  <!-- LINES PANE -->
+  <div id="pane-lines" class="pane">
+    <div class="pane-head"><h2>Trap Lines</h2><p>One line at a time — everything follows the active line.</p></div>
+    <div class="scroll">
+      <div id="lines-list"></div>
+      <button class="btn-secondary" id="btn-add-line" type="button" style="width:100%;margin-top:10px">+ Add a trap line</button>
+    </div>
+  </div>
+
+  <!-- HISTORY PANE -->
+  <div id="pane-history" class="pane">
+    <div class="pane-head"><h2>History</h2><p>Every catch, newest first.</p></div>
+    <div class="scroll">
+      <!-- hl (2026-11-20, Q243, Tanner): the Photo gallery left History —
+           History opens straight into the season summary and filters.
+           The gallery button stands in Paperwork now, beside the License
+           Wallet (see pane-licenses below). -->
+      <div id="hist-summary" class="hist-summary"></div>
+      <div class="seg compact" id="hist-season-seg">
+        <button type="button" data-season="this">This season</button>
+        <button type="button" data-season="last">Last season</button>
+        <button type="button" data-season="all">All time</button>
+      </div>
+      <div class="seg compact" id="hist-view-seg">
+        <button type="button" data-view="date">By Date</button>
+        <button type="button" data-view="traptype">By Trap Type</button>
+        <button type="button" data-view="activity">Activity</button>
+      </div>
+      <div class="chip-row" id="hist-disp-chips"></div>
+      <input type="search" id="history-search" placeholder="Search species, sets, traps, notes…" aria-label="Search history">
+      <div id="history-list"></div>
+    </div>
+  </div>
+
+  <!-- SCORECARD PANE (Q5) -->
+  <div id="pane-scorecard" class="pane">
+    <div class="pane-head"><h2>Scorecard</h2><p id="scorecard-sub">What's actually producing?</p></div>
+    <div class="scroll" id="scorecard-body"></div>
+  </div>
+
+  <!-- TOTALS PANE -->
+  <div id="pane-totals" class="pane">
+    <div class="pane-head"><h2>Season Totals</h2><p id="totals-sub">Your numbers for the season.</p></div>
+    <div class="scroll" id="totals-body"></div>
+  </div>
+
+  <!-- SEASONS PANE -->
+  <div id="pane-seasons" class="pane">
+    <div class="pane-head"><h2 id="seasons-title">Season Reminders</h2><p id="seasons-sub"></p></div>
+    <div class="scroll">
+      <div class="warnbox" id="seasons-disclaimer"></div>
+      <a id="seasons-warden" class="regs-link" target="_blank" rel="noopener" hidden></a>
+      <a id="seasons-regs" class="regs-link" target="_blank" rel="noopener" hidden></a>
+      <div id="seasons-rules" hidden></div>
+      <div id="seasons-gap" hidden></div>
+      <div id="seasons-nu-note" hidden></div>
+      <div id="seasons-deadlines" hidden></div>
+      <input type="search" id="seasons-search" placeholder="Search species…" aria-label="Search species">
+      <div style="height:10px"></div>
+      <div id="seasons-list"></div>
+    </div>
+  </div>
+
+  <!-- PAPERWORK PANE -->
+  <div id="pane-licenses" class="pane">
+    <div class="pane-head"><h2>Paperwork</h2><p>Licences and landowner info, kept on this phone only.</p></div>
+    <div class="scroll">
+      <!-- Tanner 2026-10-07: each Paperwork section is a collapsible dropdown,
+           like the Settings tab sections. -->
+      <div class="card setsec" id="setsec-license">
+        <button type="button" class="setsec-head" id="setsec-license-head" data-sec="setsec-license" aria-expanded="false"><span>Licence Wallet</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+        <div class="setsec-body" id="setsec-license-body" hidden>
+          <!-- Tanner 2026-10-07: the add button sits below the photos and looks
+               like the + Add landowner button. Title case on the label. -->
+          <p class="dim" style="margin:0 0 8px">Tap a photo to view it — pinch to zoom so a conservation officer can read it, and the official provincial licence site rides along.</p>
+          <input type="file" id="license-input" class="hidden-file" accept="image/*" multiple>
+          <div class="lic-grid" id="license-grid"></div>
+          <button class="btn-secondary" id="btn-add-license" type="button">＋ Add Document</button>
+        </div>
+      </div>
+      <!-- ca17 (2026-12-09, Tanner): Trap ID, trapline/tenure and profile
+           type are licence facts, not settings — they live here in
+           Paperwork now. Same fields, same ids, same saving; only the
+           room changed. -->
+      <div class="card setsec" id="setsec-licdetails">
+        <button type="button" class="setsec-head" id="setsec-licdetails-head" data-sec="setsec-licdetails" aria-expanded="false"><span>My Licence Details</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+        <div class="setsec-body" id="setsec-licdetails-body" hidden>
+          <p class="dim" style="margin:0 0 8px">The numbers on your licence — your trap ID shows on the Seasons rules card where your province or territory requires trap tags.</p>
+          <!-- gn (2026-11-17): the trapper's own trap tag / ID, shown back on
+               the Seasons tab rules card in states that require trap tags. -->
+          <label class="field" for="settings-traptag" id="settings-traptag-label">Trap ID</label>
+          <input type="text" id="settings-traptag" placeholder="Your trap ID" autocomplete="off">
+          <p class="dim" style="margin-top:8px" id="settings-traptag-rule"></p>
+          <label class="field" for="settings-tenure" id="settings-tenure-label" style="margin-top:12px">Trapline / tenure ID</label>
+          <input type="text" id="settings-tenure" placeholder="Your trapline, RFMA or concession ID" autocomplete="off">
+          <p class="dim" style="margin-top:8px" id="settings-tenure-note"></p>
+          <label class="field" for="settings-profile" style="margin-top:12px">Profile type</label>
+          <select id="settings-profile">
+            <option value="licensed">Licensed trapper</option>
+            <option value="rights-based">Rights-based harvester</option>
+          </select>
+          <p class="dim" style="margin-top:8px" id="settings-profile-note"></p>
+        </div>
+      </div>
+      <!-- D6 port (2026-12-12, from the US store): My Trap Tag as saved
+           tag cards — each tag its own card, tap to edit, photos on the
+           card. The single Trap ID field above (My Licence Details)
+           stays as a quick editor of the first entry. -->
+      <div class="card setsec" id="setsec-traptag">
+        <button type="button" class="setsec-head" id="setsec-traptag-head" data-sec="setsec-traptag" aria-expanded="false"><span>My Trap Tag</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+        <div class="setsec-body" id="setsec-traptag-body" hidden>
+          <div id="traptag-list"></div>
+          <button class="btn-secondary" id="btn-traptag-add" type="button">+ Add a tag</button>
+          <input type="file" id="traptag-photo-input" class="hidden-file" accept="image/*">
+          <p class="dim" style="margin-top:8px">What your trap tags say — many provinces and territories require your name and address, or an issued ID number, on every trap. Kept on this phone only; the first tag shows on the Seasons tab with your province or territory's tag rule.</p>
+        </div>
+      </div>
+      <!-- hl (2026-11-20, Q243, Tanner): the Photo gallery stands here now,
+           beside the License Wallet — the app's two photo collections side
+           by side, in the tab whose charter is kept records. Same button,
+           same sheet (sheet-gallery); it lived at the top of History
+           until this build. -->
+      <!-- if (2026-11-21, Q299, Tanner): the gallery button wears the
+           same dress as every other Paperwork section head — a card
+           box, the big bold left-aligned label, the chevron — because
+           a plain button centered its label and shrank its font no
+           matter what the stylesheet said. It still opens the same
+           gallery sheet (the btn-gallery binding is by id). -->
+      <div class="card setsec" id="setsec-gallery">
+        <button type="button" class="setsec-head" id="btn-gallery"><span>Photo Gallery</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+      </div>
+      <!-- gw (2026-11-18): My Tags — every tag record on the active line,
+           gathered from the catches themselves (the records live on the
+           catch; this is the show-the-warden view). Hidden entirely when
+           Tag records are off (renderMyTags). -->
+      <div class="card setsec" id="setsec-mytags" style="display:none">
+        <button type="button" class="setsec-head" id="setsec-mytags-head" data-sec="setsec-mytags" aria-expanded="false"><span>My Tags</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+        <div class="setsec-body" id="setsec-mytags-body" hidden>
+          <p class="dim" style="margin:0 0 8px">Tag and sealing numbers for this line's catches — the number, the date, and the tag photo when you took one. Tap a row to open its tag record.</p>
+          <div id="mytags-list"></div>
+        </div>
+      </div>
+      <div class="card setsec" id="setsec-landowner">
+        <button type="button" class="setsec-head" id="setsec-landowner-head" data-sec="setsec-landowner" aria-expanded="false"><span>Landowner Notebook</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+        <div class="setsec-body" id="setsec-landowner-body" hidden>
+          <p class="dim" style="margin:0 0 8px">Who owns the ground you trap — phone numbers, permission slips, boundaries, and the notes you don't want to forget.</p>
+          <!-- ca17 (2026-12-09): what THIS province's law asks for on private
+               land, from the permission-documentation research — rendered
+               by renderPermGuidance() for the active line's province. -->
+          <div id="landowner-perm-guidance"></div>
+          <input type="search" id="landowner-search" placeholder="Search landowners…" aria-label="Search landowners">
+          <div style="height:10px"></div>
+          <div id="landowner-list"></div>
+          <button class="btn-secondary" id="btn-add-landowner" type="button">＋ Add landowner</button>
+          <input type="file" id="lo-slip-input" class="hidden-file" accept="image/*" multiple>
+          <input type="file" id="lo-boundary-input" class="hidden-file" accept="image/*">
+        </div>
+      </div>
+      <div class="card setsec" id="setsec-mileage">
+        <button type="button" class="setsec-head" id="setsec-mileage-head" data-sec="setsec-mileage" aria-expanded="false"><span>Route and Mileage</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+        <div class="setsec-body" id="setsec-mileage-body" hidden>
+          <p class="dim" style="margin:0 0 8px">Odometer trips and tracked routes for the line you're on — for the tax book. Track a route follows you on the map and files its miles here when you stop. Export every line's log from the Data tab → Export mileage (CSV).</p>
+          <div id="paperwork-mileage-lines"></div>
+        </div>
+      </div>
+      <!-- hk (2026-11-19, Tanner): the gn state-deadlines card left
+           Paperwork — Deadlines & Permits stands on the Seasons tab
+           now, an official item under the Tags card
+           (renderSeasonsDeadlines). Paperwork keeps License Wallet,
+           My Tags, the Landowner Notebook, and Route and Mileage. -->
+    </div>
+  </div>
+
+  <!-- WEATHER PANE -->
+  <!-- SETTINGS PANE -->
+  <!-- Q180 (2026-10-08): Tanner — Reports gets its own tab. Backup and CSV
+       exports move out of Settings; they're reporting, not settings. -->
+  <div id="pane-reports" class="pane">
+    <div class="pane-head"><h2>Data</h2><p>Back up your data and download reports.</p></div>
+    <div class="scroll">
+      <!-- gz (2026-11-18): the Data pane's three cards are collapsible
+           setsec sections now — the same bar standard as every other
+           tab's sections, starting collapsed like their siblings. Every
+           control inside is unchanged; the setsec wiring picks the new
+           heads up with the rest. -->
+<!-- D13 port (2026-12-12, from the US store): the Data tab is reorganized —
+           backup + media export move into "Move data in or out" and every
+           transfer carries a Step-by-step walkthrough; the "Keep your data
+           safe" section is retired, as in the US store. -->
+      <div class="card setsec" id="setsec-data-move">
+        <button type="button" class="setsec-head" id="setsec-data-move-head" data-sec="setsec-data-move" aria-expanded="false"><span>Move data in or out</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+        <div class="setsec-body" id="setsec-data-move-body" hidden>
+        <div class="sheet-actions">
+          <button class="btn-secondary" id="btn-backup" type="button"><img class="bi" src="assets/icons/disk.png" alt="">Back up all data (JSON)</button>
+          <p class="imp-cap">Saves one file with everything in words — every line, set, and log — but no photos or voice memos. Import it back to fill an empty app, or to move to a new phone.</p>
+          <div class="setsec steps-sec" id="steps-backup">
+            <button type="button" class="setsec-head" id="steps-backup-head" data-sec="steps-backup" aria-expanded="false"><span>Step-by-step</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+            <div class="setsec-body" id="steps-backup-body" hidden>
+              <ol class="steps-list">
+                <li>Tap <strong>Back up all data (JSON)</strong>.</li>
+                <li>Your phone shows its share sheet — a panel of apps like Messages, Mail, and Files. Pick where the file goes. <strong>Save to Files</strong> keeps it on this phone. Sending it to yourself by Mail or Messages keeps a copy off the phone, which is safer.</li>
+                <li>The app tells you when it's done, and how many sets and logs are in the file.</li>
+              </ol>
+              <p>This backup holds your lines, sets, and logs — but not your pictures or voice memos. Those travel in the <strong>Export photos &amp; files (ZIP)</strong> file below. For a backup that covers everything, make both files.</p>
+            </div>
+          </div>
+          <button class="btn-secondary" id="btn-export-media" type="button">⬇ Export photos &amp; files (ZIP)</button>
+          <p class="imp-cap">Every photo and voice memo from <strong>every line</strong>, in one file — pictures only, no sets or logs in it. It does nothing alone: Import data puts them back onto sets that are already in the app.</p>
+          <div class="setsec steps-sec" id="steps-media">
+            <button type="button" class="setsec-head" id="steps-media-head" data-sec="steps-media" aria-expanded="false"><span>Step-by-step</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+            <div class="setsec-body" id="steps-media-body" hidden>
+              <ol class="steps-list">
+                <li>Tap <strong>Export photos &amp; files (ZIP)</strong>.</li>
+                <li>The share sheet opens, same as the backup. Save the file to Files, or send it to yourself by Mail or Messages.</li>
+                <li>That's it — one file now holds every photo and voice memo from every line: set photos, catch photos, license photos, permission slips, all of it.</li>
+              </ol>
+              <p>This file does nothing by itself. It holds no sets or logs — pictures and voice memos only. It works together with the JSON backup above: on a new phone you bring the backup in first, then this file, and the pictures and memos find their way back to the sets and records they came from.</p>
+            </div>
+          </div>
+          <button class="btn-secondary" id="btn-share-line" type="button">⬆ Share this line</button>
+          <p class="imp-cap">Send the line you are on — its sets and logs only, no photos — to another trapper (AirDrop, Nearby Share, Messages, email…). On their phone it lands as a new line of their own, and you keep yours.</p>
+          <div class="setsec steps-sec" id="steps-share">
+            <button type="button" class="setsec-head" id="steps-share-head" data-sec="steps-share" aria-expanded="false"><span>Step-by-step</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+            <div class="setsec-body" id="steps-share-body" hidden>
+              <ol class="steps-list">
+                <li>Make sure you are on the line you want to send — the line named at the top of the screen is the one that goes.</li>
+                <li>Tap <strong>Share this line</strong>. The share sheet opens.</li>
+                <li>Pick how to send it — AirDrop, Messages, Mail, whatever you and the other trapper both use — and send.</li>
+                <li>On their phone, they open the file with Opossum Foot (Data tab → <strong>Import data</strong>). It lands as a brand-new line of their own.</li>
+              </ol>
+              <p>It never overwrites anything — not on their phone, not on yours. Only this line's sets and logs travel. Photos do not ride along, and neither do your other lines.</p>
+            </div>
+          </div>
+          <button class="btn-secondary" id="btn-import" type="button"><img class="bi" src="assets/icons/upload.png" alt="">Import data</button>
+          <p class="imp-cap">Bring in a backup file to restore your data, a media ZIP to put your photos and voice memos back, or a line another trapper sent you. A shared line lands as a new line of your own.</p>
+          <div class="setsec steps-sec" id="steps-import">
+            <button type="button" class="setsec-head" id="steps-import-head" data-sec="steps-import" aria-expanded="false"><span>Step-by-step</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+            <div class="setsec-body" id="steps-import-body" hidden>
+              <ol class="steps-list">
+                <li>Tap <strong>Import data</strong>.</li>
+                <li>Find the file and tap it. It will usually be in <strong>Downloads</strong> or in your Files app. If someone sent it to you, save it out of Messages or Mail first, then come back here.</li>
+                <li>The app reads the file and tells you what came in.</li>
+              </ol>
+              <p><strong>A backup file (JSON)</strong> puts your own data back: your lines return under their own names, with their sets, logs, trips, landowners, and markers in place. Bringing in the same backup twice won't double anything.</p>
+              <p><strong>A line another trapper sent you</strong> lands as a new line of your own, next to the lines you already have. It never replaces or overwrites your lines.</p>
+              <p><strong>A photos &amp; files ZIP</strong> puts your pictures and voice memos back onto the records they came from. Bring the backup in first — the records have to be here before their pictures can attach.</p>
+            </div>
+          </div>
+          <input type="file" id="import-file" class="hidden-file" accept=".json,application/json,.zip">
+          <button class="btn-secondary" id="btn-import-pins" type="button"><img class="bi" src="assets/icons/mappin.png" alt="">Import pins from Google Maps</button>
+          <p class="imp-cap">Bring in pins you saved in Google Maps, My Maps, or Google Takeout. Each pin lands as a set on the line you are on.</p>
+          <div class="setsec steps-sec" id="steps-pins">
+            <button type="button" class="setsec-head" id="steps-pins-head" data-sec="steps-pins" aria-expanded="false"><span>Step-by-step</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+            <div class="setsec-body" id="steps-pins-body" hidden>
+              <p style="margin-top:0"><strong>From Google Takeout</strong> — this brings in the lists you saved in Google Maps: your trap line, deer spots, and the rest:</p>
+              <ol class="steps-list">
+                <li>Go to <strong>takeout.google.com</strong> (on a computer, or in your phone's browser) and sign in with the Google account you use in Maps. Tap <strong>Deselect all</strong>, then scroll down and check only <strong>Saved</strong> — that's the one that holds your lists. Tap <strong>Next step</strong>, then <strong>Create export</strong>. Google packs it into one zip file — the download can take a while.</li>
+                <li>Get that zip file onto this phone: download it here, or save it to Files, or send it to yourself and save it out of Mail or Messages.</li>
+                <li>Come back here, tap <strong>Import pins from Google Maps</strong>, and choose the whole zip file, just as it came. The app opens it, and if it holds more than one list, it asks which ones to bring in. Or, if you've unzipped it yourself, pick one list at a time: inside the <strong>Saved</strong> folder, each list is a file ending in <strong>.csv</strong>, named as you named it in Google Maps.</li>
+              </ol>
+              <p><strong>From Google My Maps</strong> — if your pins live on a My Maps map instead: open the map at <strong>mymaps.google.com</strong>, tap the three dots beside its name, choose <strong>Export to KML/KMZ</strong>, and save the file it gives you. Then tap the button here and choose that file.</p>
+              <p>Each pin becomes a set on the line you are on, named as it was in Google, and the app reads each pin's location right out of its link. A pin that is already on your line is not added twice.</p>
+            </div>
+          </div>
+          <input type="file" id="import-pins-file" class="hidden-file" accept=".kml,.kmz,.geojson,.json,.csv,.zip,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz,application/geo+json,text/csv,application/zip,application/x-zip-compressed">
+          <button class="btn-secondary" id="btn-paste-pin" type="button"><img class="bi" src="assets/icons/mappin.png" alt="">Paste a Maps link</button>
+          <p class="imp-cap">One pin at a time: in Google Maps tap Share, copy the link, and paste it here. It lands as a set on the line you are on.</p>
+          <div class="setsec steps-sec" id="steps-paste">
+            <button type="button" class="setsec-head" id="steps-paste-head" data-sec="steps-paste" aria-expanded="false"><span>Step-by-step</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+            <div class="setsec-body" id="steps-paste-body" hidden>
+              <ol class="steps-list">
+                <li>Open <strong>Google Maps</strong> and find the place. To mark an exact spot, press and hold on the map until a pin drops.</li>
+                <li>Tap <strong>Share</strong>. (For a dropped pin, tap its name or address at the bottom of the screen first, then Share.)</li>
+                <li>Tap <strong>Copy link</strong>.</li>
+                <li>Come back here and tap <strong>Paste a Maps link</strong>. Press and hold in the box and tap <strong>Paste</strong>.</li>
+                <li>Tap <strong>+ Add pin</strong>. The pin lands on the line you are on, as a new set.</li>
+              </ol>
+              <p>One pin at a time — for a whole list of saved places, use <strong>Import pins from Google Maps</strong> above instead. This one needs a connection: the app looks the link up to find where it points.</p>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="card setsec" id="setsec-data-reports">
+        <button type="button" class="setsec-head" id="setsec-data-reports-head" data-sec="setsec-data-reports" aria-expanded="false"><span>Reports</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+        <div class="setsec-body" id="setsec-data-reports-body" hidden>
+        <p class="dim" style="margin-top:0">Set the filters, watch the match count, then download the report you want. The filters shape the <strong>catches</strong> report only — the sets and mileage downloads always include everything.</p>
+        <div class="date-row">
+          <div class="date-col"><label class="field" for="exp-from">From</label><input type="date" id="exp-from" aria-label="Export start date"></div>
+          <div class="date-col"><label class="field" for="exp-to">To</label><input type="date" id="exp-to" aria-label="Export end date"></div>
+        </div>
+        <div id="exp-dim-filters"></div>
+        <div class="sheet-actions">
+          <button class="btn-secondary" id="exp-filters-clear" type="button">Clear all filters</button>
+        </div>
+        <p class="dim" id="exp-match-count" style="margin:8px 0 0"></p>
+        <div class="sheet-actions">
+          <button class="btn-secondary" id="btn-export-catches" type="button">⬇ Export catches (CSV)<span id="exp-filters-count" class="dim"></span></button>
+          <p class="imp-cap">Downloads your catches as a spreadsheet file (.csv), honoring the filters above.</p>
+          <button class="btn-secondary" id="btn-export-sets" type="button">⬇ Export sets (CSV)</button>
+          <p class="imp-cap">Downloads your sets as a spreadsheet file (.csv).</p>
+          <button class="btn-secondary" id="btn-export-mileage" type="button">⬇ Export mileage (CSV)</button>
+          <p class="imp-cap">Downloads this line's trip log as a spreadsheet file (.csv).</p>
+          <button class="btn-secondary" id="btn-export-all-reports" type="button">⬇ Export all reports (ZIP)</button>
+          <p class="imp-cap">Downloads all three reports in one ZIP file — the catches report honors the filters above; sets and mileage always include everything.</p>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pane-settings" class="pane">
+    <div class="pane-head"><h2>Settings</h2><p>Opossum Foot.</p></div>
+    <div class="scroll">
+      <!-- Q90 (2026-10-01): Tanner — Trapping State + Home Ground live in one
+           "Where You Trap" card, broad to precise.
+           ca17 (2026-12-09, Tanner, from the Chris walkthrough): the card
+           collapses like every other Settings section; it keeps only the
+           LOCATION — province, postal code, city/town, home. Trap ID,
+           trapline/tenure and profile type are licence facts and moved to
+           Paperwork → My Licence Details. -->
+      <div class="card setsec" id="setsec-whereyou">
+        <button type="button" class="setsec-head" id="setsec-whereyou-head" data-sec="setsec-whereyou" aria-expanded="false"><span>Where You Trap</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+        <div class="setsec-body" id="setsec-whereyou-body" hidden>
+        <label class="field" for="settings-state">Province / Territory</label>
+        <select id="settings-state"></select>
+        <p class="dim" style="margin-top:8px">Applies to the active trap line (<strong id="settings-line-name"></strong>). Changing the province or territory takes effect immediately.</p>
+        <!-- Canada conversion (2026-12-01): the line's postal code — its
+             actual ground. The province follows the FSA, and the map's
+             next opening lands here. Per line, like the province. -->
+        <label class="field" for="settings-postal" style="margin-top:12px">Postal Code</label>
+        <input type="text" id="settings-postal" autocomplete="postal-code" maxlength="7" placeholder="e.g. N0M 1L0" style="text-transform:uppercase">
+        <p class="dim" id="settings-postal-note" style="margin-top:8px">Optional. The map jumps to this ground the next time you open it — and the province above follows the postal code.</p>
+        <!-- ca17: the town way in, beside the postal code — for trappers who
+             think in towns. Picking a town stores its ground on the line,
+             the province follows it, and the map's next opening lands
+             there, exactly like the postal code. -->
+        <label class="field" for="settings-town" style="margin-top:12px">City / Town</label>
+        <div class="settings-town-wrap">
+          <input type="text" id="settings-town" autocomplete="off" placeholder="e.g. Wroxeter">
+          <div id="settings-town-matches" class="city-matches" hidden></div>
+        </div>
+        <p class="dim" id="settings-town-note" style="margin-top:8px">Optional. Start typing and tap your town — the map jumps to it the next time you open it, and the province above follows the town.</p>
+        <label class="field" for="settings-units" style="margin-top:12px">Units</label>
+        <select id="settings-units">
+          <option value="metric">Metric (km, metres)</option>
+          <option value="imperial">Imperial (miles, feet)</option>
+        </select>
+        <!-- ca9: language — the label names all three languages so a reader
+             in any of them can find the switch. -->
+        <label class="field" for="settings-lang" style="margin-top:12px">Language / Langue / Idioma</label>
+        <select id="settings-lang">
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+        </select>
+        <p class="dim" style="margin-top:8px">The app follows this language — interface, guide, and legal notices. Quebec season data also reads in French.</p>
+        <p class="dim" id="settings-home-status" style="margin:12px 0 8px">Not set — the map opens on your trapping province or territory.</p>
+        <button class="btn-secondary" id="btn-change-home" type="button">Change home location</button>
+        </div>
+      </div>
+      <!-- ca15 (2026-12-08): programmable trap checks — Chuck Hull's field
+           request. ca16 (same day, Tanner): PER SET ONLY — every situation
+           is different, so the interval lives on the set alone (its "Check
+           every" hours on the set form).
+           ca17 (2026-12-09, Tanner): the master switch moved into Feature
+           Toggles — a whole section for one switch was more furniture than
+           it earns. The switch itself (id settings-trapchecks) and its
+           per-line behaviour are unchanged. -->
+      <!-- Q53 home ground now lives in the Where You Trap card (Q90) -->
+      <!-- gx (2026-11-18): Tanner — the three toggle menus live under one
+           "Toggles" layer in Settings, on the same collapsible bar
+           standard, starting collapsed like its sibling menus. Section
+           open state is not stored anywhere, so nothing is lost for
+           existing users; the three menus keep their own collapse. -->
+      <div class="card setsec" id="setsec-toggles">
+        <button type="button" class="setsec-head" id="setsec-toggles-head" data-sec="setsec-toggles" aria-expanded="false"><span>Toggles</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+        <div class="setsec-body" id="setsec-toggles-body" hidden>
+        <p class="dim" style="margin:0 0 8px">Every switch in the app: features, bottom-bar tabs, and set-form fields.</p>
+      <div class="card setsec" id="setsec-features">
+        <button type="button" class="setsec-head" id="setsec-features-head" data-sec="setsec-features" aria-expanded="false"><span>Feature Toggles</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+        <div class="setsec-body" id="setsec-features-body" hidden>
+        <p class="dim" style="margin:0 0 8px">On/off switches for app features — alerts, weather, wind, voice, and map tools. Most apply to the whole app; the ones set per trap line say so.</p>
+        <!-- Q182 (2026-10-14): per-line catch alerts — lives beside the trap
+             check alerts because it is the same kind of switch, but it writes
+             to the active trap line, not the whole app. -->
+        <label class="checkline"><input type="checkbox" id="settings-catchalerts"> Catch warnings — season &amp; limits</label>
+        <p class="dim" style="margin:-6px 0 10px">When you log a catch, warning boxes flag season and bag-limit trouble before you save. Set per trap line — the active line only (<strong id="catchalerts-line-name"></strong>); the season badges on the animal list stay either way, they're just information.</p>
+        <!-- ca17 (2026-12-09, Tanner): the trap-check master switch lives
+             here now, beside the catch warnings — the same kind of switch.
+             Per-line, like catch warnings; the interval itself is per set. -->
+        <label class="checkline"><input type="checkbox" id="settings-trapchecks"> Trap Checks</label>
+        <p class="dim" style="margin:-6px 0 10px">Master switch for the check clocks on the active line only (<strong id="trapchecks-line-name"></strong>). Off puts every clock to sleep — no due lines, no badges, no red pins, anywhere. The check time itself is set on each set — open the set and enter its hours under Check every.</p>
+        <label class="checkline"><input type="checkbox" id="settings-ruler" checked> Map ruler</label>
+        <p class="dim" style="margin:-6px 0 10px">Shows the ruler button on the map — tap two points to measure a distance in feet, yards, or miles. Off hides the button and ends any measuring underway.</p>
+        <!-- Q205 (2026-10-19): the Sign & Forage Reference moved out of Settings
+             into the Trapper's Guide (its own chapter there, with search). -->
+        <label class="checkline"><input type="checkbox" id="settings-mileage"> Route &amp; mileage tracking</label>
+        <p class="dim" style="margin:-6px 0 12px">Records your trips and routes per line — read them in Paperwork under Route and Mileage, and export the mileage CSV from Data. Off stops new recording; trips already saved stay put.</p>
+        <label class="checkline"><input type="checkbox" id="settings-markers" checked> Sign &amp; forage markers</label>
+        <p class="dim" style="margin:-6px 0 10px">Shows the sign and forage layer on the map — animal sign, forage, and finds, each with its own icon — plus the map button for adding them. Off hides the layer and the button; markers already saved stay saved.</p>
+        <!-- gw (2026-11-18): tag records — optional by default, removable by
+             choice, blocking never. Off hides the catch-sheet section and
+             My Tags; stored records are never deleted by the toggle. -->
+        <label class="checkline"><input type="checkbox" id="settings-tagrecords" checked> Tag records (catch sheet + My Tags)</label>
+        <p class="dim" style="margin:-6px 0 10px">Adds a Tag section on the catch sheet for the tag or sealing number, the date tagged, and a photo of the tag — for species your province or territory tags, like bobcat and otter. Always optional; off hides the section and My Tags in Paperwork, and records already saved stay on this phone.</p>
+        <!-- ca15: the Q91 trap check controls moved out to the Trap Checks
+             section (per-line master + per-type defaults + per-set hours). -->
+        <label class="checkline"><input type="checkbox" id="settings-voice"> Voice entry &amp; memos</label>
+        <p class="dim" style="margin:-6px 0 12px">Adds the dictation and voice-memo buttons on set and catch notes. Transcription uses your phone's speech recognition and needs a connection; the recordings themselves stay on this phone.</p>
+        <label class="checkline"><input type="checkbox" id="settings-weather"> Weather (map chip + auto-record)</label>
+        <p class="dim" style="margin:-6px 0 10px">Shows current conditions and the next 12 hours on the map chip, and attaches the weather to new sets and catches on its own. Sends your coordinates to Open-Meteo for the forecast — needs a connection.</p>
+        <label class="checkline"><input type="checkbox" id="settings-windarrows"> Wind arrows on set pins</label>
+        <p class="dim" style="margin:-6px 0 10px">A small arrow at the edge of each set pin points downwind — the way your scent carries. Arrows show when you're zoomed in close, and use live wind when you're online.</p>
+        <!-- ca17 (2026-12-09, Tanner): sunrise & sunset under the county
+             banner — figured on the phone from the location and the date. -->
+        <label class="checkline"><input type="checkbox" id="settings-sun" checked> Sunrise &amp; sunset</label>
+        <p class="dim" style="margin:-6px 0 10px">Shows today's sunrise and sunset under the county name at the top of the screen, figured from your location and the date — no connection needed. Off takes the line away.</p>
+        <button class="btn-secondary" id="btn-features-reset" type="button">Reset features to defaults</button>
+        </div>
+      </div>
+      <div class="card setsec" id="setsec-tabs">
+        <button type="button" class="setsec-head" id="setsec-tabs-head" data-sec="setsec-tabs" aria-expanded="false"><span>Tabs on the Bottom Bar</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+        <div class="setsec-body" id="setsec-tabs-body" hidden>
+        <p class="dim" style="margin:0 0 8px">Choose which tabs ride on the bottom bar for the active trap line (<strong id="tabs-line-name"></strong>). Map, Data, and Settings always show.</p>
+        <div class="checkgrid">
+        <div class="toggle-cell"><label class="checkline"><input type="checkbox" id="settings-tab-history"> History tab</label><p class="dim tnote">Shows the History tab on the bottom bar for the active line — the running log of checks, catches, and changes. Off hides the tab; nothing in it is deleted.</p></div>
+        <div class="toggle-cell"><label class="checkline"><input type="checkbox" id="settings-tab-scorecard"> Scorecard tab</label><p class="dim tnote">Shows the Scorecard tab on the bottom bar for the active line — your season at a glance. Off hides the tab; nothing in it is deleted.</p></div>
+        <div class="toggle-cell"><label class="checkline"><input type="checkbox" id="settings-tab-seasons"> Seasons tab</label><p class="dim tnote">Shows the Seasons tab on the bottom bar for the active line — season dates and rules for your province or territory. Off hides the tab; nothing in it is deleted.</p></div>
+        <div class="toggle-cell"><label class="checkline"><input type="checkbox" id="settings-tab-licenses"> Paperwork tab</label><p class="dim tnote">Shows the Paperwork tab on the bottom bar for the active line — licences, tags, landowners, and mileage. Off hides the tab; nothing in it is deleted.</p></div>
+        <div class="toggle-cell"><label class="checkline"><input type="checkbox" id="settings-tab-totals"> Totals tab</label><p class="dim tnote">Shows the Totals tab on the bottom bar for the active line — your season totals, broken down by species, set, and trap. Off hides the tab; nothing in it is deleted.</p></div>
+        </div>
+        </div>
+      </div>
+      <div class="card setsec" id="setsec-setfields">
+        <button type="button" class="setsec-head" id="setsec-setfields-head" data-sec="setsec-setfields" aria-expanded="false"><span>Fields on the Set Form</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+        <div class="setsec-body" id="setsec-setfields-body" hidden>
+        <p class="dim" style="margin:0 0 8px">Choose which fields show when you add a set. Set name, Status, and Date set always show — they're required.</p>
+        <!-- ca24 (2026-12-12, Tanner): how a new set starts — carry the last
+             set's rig forward, or open blank. A two-way choice, not a
+             switch, so it wears the label + select dress of Units /
+             Profile type. Global: it lives on Store.data, not the line. -->
+        <label class="field" for="settings-newset">New set starts</label>
+        <select id="settings-newset">
+          <option value="carry">Carry over last set</option>
+          <option value="blank">Blank</option>
+        </select>
+        <p class="dim" style="margin-top:8px">Carry over opens a new set with the last set's trap, bait and lure already filled in. Blank opens every new set empty. Editing a set always shows that set's own values.</p>
+        <div class="checkgrid">
+        <div class="toggle-cell"><label class="checkline"><input type="checkbox" id="settings-sf-traptype"> Trap type</label><p class="dim tnote">Shows the Trap type field when you add a set. Off hides the field, and sets saved while it's off leave it blank.</p></div>
+        <div class="toggle-cell"><label class="checkline"><input type="checkbox" id="settings-sf-trapdetail"> Trap details</label><p class="dim tnote">Shows the Trap details field when you add a set. Off hides the field, and sets saved while it's off leave it blank.</p></div>
+        <div class="toggle-cell"><label class="checkline"><input type="checkbox" id="settings-sf-settype"> Set type</label><p class="dim tnote">Shows the Set type field when you add a set. Off hides the field, and sets saved while it's off leave it blank.</p></div>
+        <div class="toggle-cell"><label class="checkline"><input type="checkbox" id="settings-sf-bait"> Bait</label><p class="dim tnote">Shows the Bait field when you add a set. Off hides the field, and sets saved while it's off leave it blank.</p></div>
+        <div class="toggle-cell"><label class="checkline"><input type="checkbox" id="settings-sf-lure"> Lure</label><p class="dim tnote">Shows the Lure field when you add a set. Off hides the field, and sets saved while it's off leave it blank.</p></div>
+        <div class="toggle-cell"><label class="checkline"><input type="checkbox" id="settings-sf-urine"> Urine</label><p class="dim tnote">Shows the Urine field when you add a set. Off hides the field, and sets saved while it's off leave it blank.</p></div>
+        <div class="toggle-cell"><label class="checkline"><input type="checkbox" id="settings-sf-visual"> Visual</label><p class="dim tnote">Shows the Visual field when you add a set. Off hides the field, and sets saved while it's off leave it blank.</p></div>
+        <div class="toggle-cell"><label class="checkline"><input type="checkbox" id="settings-sf-audio"> Audio</label><p class="dim tnote">Shows the Audio field when you add a set. Off hides the field, and sets saved while it's off leave it blank.</p></div>
+        <div class="toggle-cell"><label class="checkline"><input type="checkbox" id="settings-sf-other"> Other attractants</label><p class="dim tnote">Shows the Other attractants field when you add a set. Off hides the field, and sets saved while it's off leave it blank.</p></div>
+        <div class="toggle-cell"><label class="checkline"><input type="checkbox" id="settings-sf-notes"> Notes</label><p class="dim tnote">Shows the Notes field when you add a set. Off hides the field, and sets saved while it's off leave it blank.</p></div>
+        </div>
+      <div class="card setsec" id="setsec-appearance">
+        <button type="button" class="setsec-head" id="setsec-appearance-head" data-sec="setsec-appearance" aria-expanded="false"><span>Appearance</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+        <div class="setsec-body" id="setsec-appearance-body" hidden>
+        <p class="dim" style="margin:0 0 8px">Pin colors — applies to the map pins and the four status filter chips.</p>
+        <div id="pinscheme-list"></div>
+        </div>
+      </div>
+        </div>
+      </div>
+        </div>
+      </div>
+      <div class="card setsec" id="setsec-privacy">
+        <button type="button" class="setsec-head" id="setsec-privacy-head" data-sec="setsec-privacy" aria-expanded="false"><span>Your Privacy</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+        <div class="setsec-body" id="setsec-privacy-body" hidden>
+        <p><strong>Your spots never leave your phone.</strong></p>
+        <p class="dim">Opossum Foot has no account, no login, and no cloud. Every set, catch, photo, and voice memo is stored only in this phone's browser storage. Nothing you enter is stored anywhere else — the only network traffic is map tiles, the app's own files, weather lookups (only if you turn weather on), and live voice transcription (only when you tap the microphone and have a connection).</p>
+        <p class="dim"><strong>The honest catch:</strong> because there's no cloud backup, a lost phone, a wiped phone, or clearing this browser's data can destroy your records. Export a CSV backup regularly — that's your safety net.</p>
+        <label class="checkline"><input type="checkbox" id="settings-showcoords"> Show GPS coordinates</label>
+        <p class="dim" style="margin:-6px 0 10px">Shows the <span class="div-term-lc">county</span> and exact coordinates on a set's details and on the weather tab. Off keeps them hidden, so screenshots are safe to share.</p>
+        <label class="checkline"><input type="checkbox" id="settings-exportcoords"> Include GPS coordinates in reports</label>
+        <p class="dim" style="margin:-6px 0 10px">Adds Latitude and Longitude columns to the CSV exports you download from Data. Off by default, so a spreadsheet you share never carries your pins.</p>
+        </div>
+      </div>
+      <div class="card setsec" id="setsec-about">
+        <button type="button" class="setsec-head" id="setsec-about-head" data-sec="setsec-about" aria-expanded="false"><span>About</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+        <div class="setsec-body" id="setsec-about-body" hidden>
+        <div class="rowline"><img src="assets/icon-mark.png" class="about-logo" alt="Opossum Foot logo"><div><strong>Opossum Foot</strong><br><span class="dim">A pocket trapping notebook</span></div></div>
+        <p class="dim">Logo &amp; brand artwork by Lydia Reichenbacher · Tight Chains Co.</p>
+        <p class="dim">No accounts. No cloud. No analytics. No popups, no tracking, no nonsense.<br>Season reminders are reminders only — always verify with your provincial or territorial agency and local ordinances.</p>
+        <!-- Store build (Canada, 2026-12-01): the Full app block folds
+             into About, same as the US store build (2026-11-24) —
+             contents and ids are what purchase.js looks up. The price
+             text is a pre-fetch placeholder; purchase.js replaces it
+             with the store's own localized price (CAD in Canada). -->
+        <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px">
+        <div class="rowline"><div><strong>Opossum Foot — Full app</strong><br><span class="dim" id="fullapp-status">Free — three dozen sets on one line.</span></div></div>
+        <div class="sheet-actions" id="fullapp-actions" style="margin-top:10px">
+          <button class="btn-primary" id="btn-unlock" type="button">Unlock the full app — $14.99</button>
+          <button class="btn-secondary" id="btn-restore-purchase" type="button">Restore purchase</button>
+        </div>
+        <p class="dim" id="fullapp-note" style="margin-top:8px">One price, once. No subscription — every future update included.</p>
+        </div>
+        <p class="dim">Build <span id="build-stamp">—</span></p>
+        <p class="dim">Viewport <span id="viewport-stamp">—</span></p>
+        </div>
+      </div>
+      <div class="card setsec" id="setsec-help">
+        <button type="button" class="setsec-head" id="setsec-help-head" data-sec="setsec-help" aria-expanded="false"><span>Help & Legal</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+        <div class="setsec-body" id="setsec-help-body" hidden>
+        <p class="dim" style="margin:0 0 8px">The trapper's guide to the app, and the legal notices.</p>
+        <div class="sheet-actions">
+          <button class="btn-secondary" id="btn-guide" type="button">Trapper's guide</button>
+          <button class="btn-secondary" id="btn-legal" type="button">Legal notices</button>
+        </div>
+        </div>
+      </div>
+      <!-- Q180 (2026-10-08): Backup & Reports moved to the Reports tab -->
+      <div class="card setsec" id="setsec-danger">
+        <button type="button" class="setsec-head" id="setsec-danger-head" data-sec="setsec-danger" aria-expanded="false"><span>Erase Everything</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+        <div class="setsec-body" id="setsec-danger-body" hidden>
+        <p class="dim" style="margin-top:0">Everything on this phone — sets, catches, photos, voice memos, licences, landowners — gets permanently deleted. It will be gone forever. There is no undo and no cloud copy.</p>
+        <p class="dim"><strong>Back up all data (JSON)</strong> first if you want to keep a copy. The backup lives on the Data tab, under Keep your data safe.</p>
+        <button class="btn-danger" id="btn-erase" type="button" style="width:100%">Erase all Opossum Foot data on this phone</button>
+        <p class="dim" style="margin:16px 0 4px"><strong>Purge catch history.</strong> Delete old or test catch records without touching your sets. Pick a line, a date range, or both — matching records, their photos, and their voice memos are gone forever.</p>
+        <label class="field" for="purge-line">Line</label>
+        <select id="purge-line"></select>
+        <div class="date-row">
+          <div class="date-col"><label class="field" for="purge-from">From</label><input type="date" id="purge-from"></div>
+          <div class="date-col"><label class="field" for="purge-to">To</label><input type="date" id="purge-to"></div>
+        </div>
+        <p class="dim" id="purge-count" style="margin:4px 0 8px"></p>
+        <button class="btn-danger" id="btn-purge" type="button" style="width:100%">Purge matching catch history</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB BAR -->
+  <nav id="tabbar">
+    <button type="button" data-tab="map" class="active"><img class="ti-img" src="assets/icons/compass.png" alt="">Map</button>
+    <button type="button" data-tab="history"><img class="ti-img" src="assets/icons/logbook.png" alt="">History</button>
+    <button type="button" data-tab="scorecard"><svg class="ti-img ti-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>Scorecard</button>
+    <button type="button" data-tab="totals"><img class="ti-img" src="assets/icons/barchart.png" alt="">Totals</button>
+    <button type="button" data-tab="seasons"><img class="ti-img" src="assets/species/opossum.png" alt="">Seasons</button>
+    <button type="button" data-tab="licenses"><img class="ti-img" src="assets/icons/idcard.png" alt="">Paperwork</button>
+    <!-- Q181 (2026-10-08): Tanner — download icon (subtler 1.5px stroke), labeled Data -->
+    <button type="button" data-tab="reports"><svg class="ti-img ti-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0l-3.5-3.5M12 14l3.5-3.5"/><path d="M5 20h14"/></svg>Data</button>
+    <button type="button" data-tab="settings"><img class="ti-img" src="assets/icons/gear.png" alt="">Settings</button>
+  </nav>
+</div>
+
+<!-- ============ SHEETS ============ -->
+<div id="scrim"></div>
+
+<!-- ADD / EDIT SET -->
+  <!-- WEATHER SHEET (Q9: folded into the Map as a chip + bottom sheet) -->
+  <div id="sheet-weather" class="sheet">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head"><h2>Weather</h2><button class="sheet-x" data-close type="button">×</button></div>
+    <div class="sheet-body">
+      <p class="dim" id="weather-loc" style="text-align:center">Current conditions where you are.</p>
+      <div class="card" id="weather-alerts" style="display:none"></div>
+      <div class="card" id="weather-now"><p class="dim">Loading…</p></div>
+      <h3 style="margin:4px 0 6px;text-align:center">7-Day Forecast</h3>
+      <div class="card" id="weather-daily" style="padding:6px 14px"><p class="dim">Loading…</p></div>
+      <h3 style="margin:4px 0 6px;text-align:center">Next 12 Hours</h3>
+      <div class="card" id="weather-hourly" style="padding:6px 14px"></div>
+      <div class="sheet-actions">
+        <button class="btn-secondary" id="btn-weather-refresh" type="button">↻ Refresh</button>
+      </div>
+      <p class="dim" id="weather-updated" style="margin-top:8px;text-align:center"></p>
+      <p class="dim" style="text-align:center">Location is sent to Environment and Climate Change Canada and Open-Meteo, free weather services, each time you open this. Coordinates are rounded; nothing is stored by them.</p>
+    </div>
+  </div>
+
+  <!-- Q190/Q191 (2026-10-18): sign & forage markers -->
+  <div id="sheet-marker-add" class="sheet">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head"><h2>Mark the map</h2><button class="sheet-x" data-close type="button">×</button></div>
+    <div class="sheet-body">
+      <p class="dim">Sign, forage, and finds — marked on the map, not as sets. They never join check rotations or catch counts.</p>
+      <div class="sheet-actions" style="flex-direction:column;align-items:stretch;gap:10px">
+        <button class="btn-primary" id="btn-mk-add-pin" type="button">Drop a pin</button>
+        <button class="btn-secondary" id="btn-mk-add-area" type="button">Mark an area (a patch too big for a pin)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="sheet-marker-form" class="sheet">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head"><h2 id="mk-form-title">New marker</h2><button class="sheet-x" data-close type="button">×</button></div>
+    <div class="sheet-body">
+      <!-- 2026-11-25 (Tanner): the marker form joins the set-form family —
+           Kind of sign is a full-screen picker field like every other
+           list field (the bespoke kinds sheet is retired), and the
+           notes section is the set screens' notes family: composer +
+           Save note, filed entries as collapsible cards, voice memos,
+           photos. The title names the sheet's identity: New marker /
+           Edit marker, parallel to New Set / Edit Set.
+           Later the same day (Tanner, options widget): a marker carries
+           its own Name, REQUIRED like Set Name — the name is the
+           marker's headline everywhere it is identified, the kind
+           beneath it. Legacy markers have no name and still show by
+           kind; opening one to edit asks for a name before it saves. -->
+      <label class="field" for="mk-name">Name <span class="req">*</span></label>
+      <input type="text" id="mk-name" placeholder="e.g. Asparagus patch by the creek" autocomplete="off">
+      <label class="field" for="mk-kind">Kind of sign</label>
+      <input type="text" id="mk-kind" placeholder="Choose the kind of sign…" autocomplete="off">
+      <div class="suggest" id="mk-kind-suggest"></div>
+      <p class="dim mk-disclaimer">Not a foraging guide: these pins mark where things grow and what feeds on them — not what is safe to eat. Never eat a wild plant or mushroom based on this app; confirm any identification with a trusted field guide or an expert first.</p>
+      <label class="field" for="mk-note">Notes</label>
+      <textarea id="mk-note" rows="3" placeholder="Write a note — Save note files it with today's date…"></textarea>
+      <p class="dim" style="margin:8px 0 0">Tap the microphone key on your keyboard to dictate a note.</p>
+      <div class="btn-row" style="margin-top:8px">
+        <button class="btn-small btn-ghost" id="btn-mk-add-note" type="button">Save note</button>
+      </div>
+      <div id="mk-note-entries" style="margin-top:8px"></div>
+      <!-- Voice memos: New and Edit alike (2026-11-25) — a new
+           marker's memos stage under a provisional owner the save
+           adopts, the set form's shape. -->
+      <div id="markerform-memos" hidden>
+      <label class="field" for="btn-mk-memo" id="mk-memos-label">Voice memos</label>
+      <div class="btn-row" style="margin-top:8px">
+        <button class="btn-small btn-ghost" id="btn-mk-memo" type="button">Record memo</button>
+      </div>
+      <div id="mk-memos" style="margin-top:8px"></div>
+      </div>
+      <label class="field">Photos</label>
+      <div class="btn-row" style="margin-top:8px">
+        <button type="button" class="btn-small btn-ghost" id="btn-mk-photo">+ Add a photo</button>
+      </div>
+      <div class="mk-form-photos" id="mk-form-photos"></div>
+      <input type="file" id="mk-photo-input" class="hidden-file" accept="image/*" multiple>
+      <div class="form-error" id="mkform-error" role="alert"></div>
+      <div class="sheet-actions">
+        <button class="btn-primary" id="btn-mk-save" type="button">Save marker</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- (2026-11-25 evening, Tanner): the marker detail wears the SET
+       detail's shape — the marker's name as the title, the kind on
+       the badge pill where a set wears its status, the short facts
+       in the kv card, Notes/Memos/Photos behind the same door, the
+       reference behind its own doors, Edit/Delete in the bottom
+       row. Mirrors #sheet-setdetail element for element. -->
+  <div id="sheet-marker-detail" class="sheet">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head"><h2 id="mk-detail-title">Marker</h2><button class="sheet-x" data-close type="button">×</button></div>
+    <div class="sheet-body">
+      <div id="mk-badges" style="margin-bottom:6px"></div>
+      <div class="card"><dl class="kv" id="mk-fields"></dl></div>
+      <div class="card setsec" id="markerdetail-notessec">
+        <button type="button" class="setsec-head" id="markerdetail-notessec-head" data-sec="markerdetail-notessec" aria-expanded="false"><span>Notes, Memos &amp; Photos</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+        <div class="setsec-body" id="markerdetail-notessec-body" hidden>
+          <h3 style="margin:6px 0">Marker Notes</h3>
+          <div id="mk-detail-notes" class="notes-view"></div>
+          <label class="field" style="margin-top:18px">Voice memos</label>
+          <div id="mk-detail-memos"></div>
+          <label class="field" style="margin-top:18px">Photos</label>
+          <div class="photo-strip" id="mk-detail-photos"></div>
+          <p class="dim" id="mk-notes-empty" hidden>No notes, memos, or photos yet.</p>
+        </div>
+      </div>
+      <div id="mk-detail-info"></div>
+      <div class="card setsec" id="markerdetail-refsec">
+        <button type="button" class="setsec-head" id="btn-mk-ref"><span>Reference &amp; sources</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+      </div>
+      <div class="sheet-actions">
+        <div class="btn-row">
+          <button class="btn-secondary" id="btn-mk-edit" type="button">Edit this marker</button>
+          <button class="btn-danger" id="btn-mk-delete" type="button">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sheet-tracking-permission" class="sheet">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head"><h2>Tracking needs &lsquo;Always&rsquo;</h2><button class="sheet-x" data-close type="button">×</button></div>
+    <div class="sheet-body">
+      <p>Your location is set to &lsquo;While Using the App&rsquo;, so the iPhone stops your track a couple of blocks after the screen locks. For Opossum Foot to record your whole line with the phone in your pocket, it needs &lsquo;Always&rsquo;:</p>
+      <p data-i18n-key="trackperm.steps">1. Open the iPhone&rsquo;s own Settings — the gray gear, outside this app.<br>
+      2. Scroll down to the list of apps and tap Opossum Foot.<br>
+      3. Tap Location, then tap Always.</p>
+      <p class="dim">Your records still stay on your phone. &lsquo;Always&rsquo; only lets the app keep recording while the screen is off.</p>
+      <div class="sheet-actions" style="flex-direction:column;align-items:stretch;gap:10px">
+        <button class="btn-secondary" id="btn-tracking-permission-ok" data-close type="button">OK</button>
+      </div>
+    </div>
+  </div>
+  <!-- Store build (Canada, 2026-12-01): Google Play's prominent
+       disclosure for background location — the same text approved by
+       Tanner 2026-11-24 for the US build. Shown at the first track
+       start, before any location permission request (tracking.js
+       start() gates on it). -->
+  <div id="sheet-track-disclosure" class="sheet">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head"><h2>Route recording &amp; your location</h2><button class="sheet-x" data-close type="button">×</button></div>
+    <div class="sheet-body">
+      <p>Opossum Foot collects location data to enable route recording even when the app is closed or not in use. A recording runs only while a track you started is on, and it stops when you stop the track. Your recorded routes stay on your phone — Opossum Foot has no server and receives none of them.</p>
+      <div class="sheet-actions" style="flex-direction:column;align-items:stretch;gap:10px">
+        <button class="btn-primary" id="btn-track-disclosure-continue" type="button">Continue</button>
+        <button class="btn-secondary" id="btn-track-disclosure-notnow" type="button">Not now</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="sheet-unlock" class="sheet">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head"><h2>The full app</h2><button class="sheet-x" data-close type="button">×</button></div>
+    <div class="sheet-body">
+      <p id="unlock-copy">That is three dozen sets on this line — the free tier's full measure.</p>
+      <p>Opossum Foot is free for three dozen sets on one line — forever. The full app is every set on every line: one price, once. No account, nothing to sign into, no subscription — and every future update is included.</p>
+      <div class="sheet-actions" style="flex-direction:column;align-items:stretch;gap:10px">
+        <button class="btn-primary" id="btn-unlock-buy" type="button">Unlock the full app — $14.99</button>
+        <button class="btn-secondary" id="btn-unlock-restore" type="button">Restore purchase</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="sheet-track-done" class="sheet">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head"><h2>Track finished</h2><button class="sheet-x" data-close type="button">×</button></div>
+    <div class="sheet-body">
+      <p id="track-done-stats" style="font-size:17px"></p>
+      <p class="dim">Saving files this as a trip in Route and Mileage for the active line, with the route kept on the record.</p>
+      <div class="sheet-actions" style="flex-direction:column;align-items:stretch;gap:10px">
+        <button class="btn-secondary" id="btn-track-save" type="button">Save to mileage log</button>
+        <button class="btn-secondary" id="btn-track-show" type="button">Show the route on the map</button>
+        <button class="btn-secondary" id="btn-track-discard" type="button">Discard this track</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="sheet-show" class="sheet">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head"><h2>Show on map</h2><button class="sheet-x" data-close type="button">×</button></div>
+    <div class="sheet-body">
+      <div id="show-list"></div>
+      <p class="dim" style="margin-top:10px">The colored dot on each line is that pin's color on the map.</p>
+    </div>
+  </div>
+
+  <!-- hd (2026-11-18): the picker's one door — opened only by the selection
+       bar's "Pick from list" button; name taps here toggle the selection. -->
+  <div id="sheet-picklist" class="sheet">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head"><h2>Pick sets</h2><button class="sheet-x" data-close type="button">×</button></div>
+    <div class="sheet-body">
+      <div id="pick-list"></div>
+      <p class="dim" style="margin-top:10px">Tap a name to pick it. Tap it again to let it go.</p>
+    </div>
+    <!-- gy (2026-11-18): a plain Done at the foot — a pure close; picking
+         stays live on every tap, the X and the scrim keep working too.
+         hj (2026-11-19): Clear joins the foot stack, same size, above
+         Done — it empties the picks and the list re-renders in place;
+         the sheet stays open and Done stays plain "Done".
+         hk (2026-11-19): the stack becomes one row — Clear left, Done
+         right, the house .btn-row — handing the second row's height
+         back to the list. Same buttons, same order, same actions. -->
+    <div class="sheet-actions">
+      <div class="btn-row">
+        <button class="btn-secondary" id="btn-pick-clear" type="button">Clear</button>
+        <button class="btn-primary" id="btn-pick-done" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q174 (2026-10-08): multi-select checklist sheet for report filters -->
+  <div id="sheet-ms" class="sheet">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head"><h2 id="sheet-ms-title">Filter</h2><button class="sheet-x" data-close type="button">×</button></div>
+    <div class="sheet-body" id="sheet-ms-list"></div>
+    <div class="sheet-actions">
+      <button class="btn-secondary" id="sheet-ms-clear" type="button">Clear</button>
+    </div>
+  </div>
+
+<div id="sheet-gallery" class="sheet">
+  <div class="sheet-head"><h2>Photo gallery</h2><button class="sheet-x" data-close type="button">×</button></div>
+  <div class="sheet-body">
+    <p class="dim" style="margin-top:2px">Every photo on this line, newest first — each one labeled with the set, catch, or record it belongs to. Tap a photo to see it full-size.</p>
+    <div style="margin:10px 0 2px"><button class="btn-small btn-secondary" id="btn-share-photos" type="button">⬆ Share photo pack</button></div>
+    <p class="dim">Set and catch photos only. Send the pack after the line share — on the other phone, each photo re-attaches to the set with the same name.</p>
+    <div id="gallery-grid" class="gal-grid"></div>
+    <p class="dim" id="gallery-empty" hidden>No photos on this line yet. Photos you add to a set or a catch will show up here.</p>
+  </div>
+</div>
+<div id="sheet-setform" class="sheet">
+  <div class="sheet-grab"></div>
+  <div class="sheet-head"><h2 id="setform-title">New Set</h2><button class="sheet-x" data-close type="button">×</button></div>  <div class="sheet-body">
+    <label class="field" for="sf-name">Set Name <span class="req">*</span></label>
+    <input type="text" id="sf-name" placeholder="e.g. Creek crossing" autocomplete="off">
+    <div class="suggest" id="sf-name-suggest"></div>
+    <div class="setfield" id="setfield-traptype">
+    <label class="field" for="sf-maker">Trap Manufacturer</label>
+    <input type="text" id="sf-maker" placeholder="e.g. Bridger" autocomplete="off">
+    <div class="suggest" id="sf-maker-suggest"></div>
+    <label class="field" for="sf-type">Trap Type</label>
+    <input type="text" id="sf-type" placeholder="e.g. Foothold" autocomplete="off">
+    <div class="suggest" id="sf-type-suggest"></div>
+    </div>
+    <div class="setfield" id="setfield-trapdetail">
+    <label class="field">Trap Details</label>
+    <div id="trapdetail-fields"></div>
+    </div>
+    <div class="setfield" id="setfield-settype">
+    <label class="field" for="sf-settype">Set Type</label>
+    <!-- ho (Q249): a type-to-filter combo now; the option list is computed
+         by renderSetTypeOptions() — Q29 researched taxonomy. -->
+    <input type="text" id="sf-settype" autocomplete="off">
+    <div class="suggest" id="sf-settype-suggest"></div>
+    <!-- Q212: the foundation above is the structure; the variation is the
+         dressing (T-bone, Bean Duff, your own name for it). -->
+    <label class="field" for="sf-setvariation">Variation</label>
+    <input type="text" id="sf-setvariation" autocomplete="off">
+    <div class="suggest" id="sf-setvariation-suggest"></div>
+    </div>
+    <div class="setfield" id="setfield-bait">
+    <label class="field">Bait</label>
+    <!-- Q78 (2026-10-01): Tanner — the example lives here at the top, never inside the box. -->
+    <p class="dim attr-hint">e.g. sardines</p>
+    <div id="sf-bait-rows"></div>
+    <button type="button" class="btn-small btn-ghost attr-add" id="sf-bait-add" hidden>+ Add Another Bait</button>
+    <!-- Canada conversion: the Q30/Q97 bait-rule row was removed with its US-keyed table (see js/app.js). -->
+    <!-- Q67: sponsors moved inside the suggestion menus — no separate row -->
+    </div>
+    <div class="setfield" id="setfield-lure">
+    <label class="field">Lure</label>
+    <p class="dim attr-hint">e.g. gland lure</p>
+    <div id="sf-lure-rows"></div>
+    <button type="button" class="btn-small btn-ghost attr-add" id="sf-lure-add" hidden>+ Add Another Lure</button>
+    </div>
+    <div class="setfield" id="setfield-urine">
+    <label class="field">Urine</label>
+    <p class="dim attr-hint">e.g. fox urine</p>
+    <div id="sf-urine-rows"></div>
+    <button type="button" class="btn-small btn-ghost attr-add" id="sf-urine-add" hidden>+ Add Another Urine</button>
+    </div>
+    <div class="setfield" id="setfield-visual">
+    <label class="field">Visual</label>
+    <p class="dim attr-hint">e.g. flagging tape</p>
+    <div id="sf-visual-rows"></div>
+    <button type="button" class="btn-small btn-ghost attr-add" id="sf-visual-add" hidden>+ Add Another Visual</button>
+    </div>
+    <div class="setfield" id="setfield-audio">
+    <label class="field">Audio</label>
+    <p class="dim attr-hint">e.g. squeaker</p>
+    <div id="sf-audio-rows"></div>
+    <button type="button" class="btn-small btn-ghost attr-add" id="sf-audio-add" hidden>+ Add Another Audio</button>
+    </div>
+    <div class="setfield" id="setfield-other">
+    <label class="field">Other Attractants</label>
+    <p class="dim attr-hint">e.g. t-bone</p>
+    <div id="sf-other-rows"></div>
+    <button type="button" class="btn-small btn-ghost attr-add" id="sf-other-add" hidden>+ Add Another Attractant</button>
+    </div>
+    <label class="field">Status <span class="req">*</span></label>
+    <div class="seg status-seg" id="sf-status-seg" role="group" aria-label="Trap status">
+      <button type="button" data-st="active" class="st-active">Active</button>
+      <button type="button" data-st="sprung" class="st-sprung">Sprung</button>
+      <button type="button" data-st="pulled" class="st-pulled">Pulled</button>
+      <button type="button" data-st="missing" class="st-missing">Missing</button>
+      <button type="button" data-st="prospect" class="st-prospect">Prospect</button>
+    </div>
+    <p class="dim" id="sf-prospect-hint" hidden>Prospect = a scouted spot with no trap in the ground yet. It stays out of check rotations and catch counts until you set it.</p>
+    <input type="hidden" id="sf-status" value="active">
+    <div id="setfield-missing" hidden>
+    <label class="field">Why Missing <span class="req">*</span></label>
+    <div class="seg" id="sf-missing-reason">
+      <button type="button" data-mr="stolen">Stolen</button>
+      <button type="button" data-mr="mother-nature">Mother Nature</button>
+      <button type="button" data-mr="cant-locate">Can't locate</button>
+      <button type="button" data-mr="removed">Removed</button>
+      <button type="button" data-mr="confiscated">Confiscated</button>
+    </div>
+    <div id="sf-missing-detail-wrap" hidden>
+      <label class="field" for="sf-missing-detail">Confiscation Details</label>
+      <input type="text" id="sf-missing-detail" placeholder="Officer, citation #, ..." autocomplete="off">
+      <div class="suggest" id="sf-missing-detail-suggest"></div>
+      <div class="photo-strip" id="sf-missing-photos" style="margin-top:8px"></div>
+      <button type="button" class="btn-small btn-secondary" id="btn-sf-missing-photo" style="margin-top:6px"><img class="bi" src="assets/icons/camera.png" alt="">Add citation photo</button>
+      <input type="file" id="sf-missing-photo-input" class="hidden-file" accept="image/*">
+    </div>
+    </div>
+    <label class="field" for="sf-date">Date Set <span class="req">*</span></label>
+    <input type="date" id="sf-date">
+    <div class="dow-line"><span id="sf-date-dow"></span></div>
+    <!-- ca16: the set's own check clock — the ONLY place a check interval
+         is entered. Blank means no clock for this set. -->
+    <div class="setfield" id="setfield-checkhours">
+      <label class="field" for="sf-checkhours">Check every (hours)</label>
+      <input type="number" id="sf-checkhours" min="1" step="1" inputmode="numeric" placeholder="None">
+      <p class="dim" style="margin-top:8px">Every set and every situation is different — this number is this set's alone. Leave it blank for no check clock on this set.</p>
+    </div>
+    <!-- Q99 (2026-10-01): Tanner — notes + memos + photos collapse into one box -->
+    <div class="setsec" id="setform-notessec">
+    <button type="button" class="setsec-head" id="setform-notessec-head" data-sec="setform-notessec" aria-expanded="false"><span>Notes, Memos &amp; Photos</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+    <div class="setsec-body" id="setform-notessec-body" hidden>
+    <div class="setfield" id="setfield-notes">
+    <label class="field" for="sf-notes">Notes</label>
+    <div id="sf-note-entries"></div>
+    <textarea id="sf-notes" placeholder="Write a note — Add note files it with today's date…"></textarea>
+    <div class="btn-row" style="margin-top:8px">
+      <button class="btn-small btn-secondary" id="btn-add-note" type="button">＋ Add note</button>
+    </div>
+    <p class="dim" id="voice-setnotes-tip" style="margin:8px 0 0">Tap the microphone key on your keyboard to dictate a note.</p>
+    </div>
+    <!-- Q71: memo recording + playback + deletion on the Edit Set form (edit mode only) -->
+    <div id="setform-memos" hidden>
+    <label class="field" for="btn-se-memo" id="se-memos-label">Voice memos</label>
+    <div class="btn-row" style="margin-top:8px">
+      <button class="btn-small btn-secondary" id="btn-se-memo" type="button"><img class="bi" src="assets/icons/mic.png" alt="">Record memo</button>
+    </div>
+    <!-- Q179 (2026-10-08): Tanner — memos list below the Record button -->
+    <div id="se-memos" style="margin-top:8px"></div>
+    </div>
+    <div id="setform-photos">
+    <label class="field">Photos</label>
+    <div class="btn-row" style="margin-top:8px">
+      <button class="btn-small btn-secondary" id="btn-sf-photo" type="button"><img class="bi" src="assets/icons/camera.png" alt="">Add a photo</button>
+    </div>
+    <!-- Q179: photos below the Take a photo button -->
+    <div class="photo-strip" id="sf-photos" style="margin-top:8px"></div>
+    <input type="file" id="sf-photo-input" class="hidden-file" accept="image/*">
+    </div>
+    </div>
+    </div>
+    <div class="form-error" id="setform-error" role="alert"></div>
+    <div class="sheet-actions">
+      <button class="btn-primary" id="btn-save-set" type="button">Save set</button>
+    </div>
+    <div id="setform-coords-bottom" class="coords-bottom"></div>
+  </div>
+</div>
+
+<!-- SET DETAIL -->
+<div id="sheet-setdetail" class="sheet">
+  <div class="sheet-grab"></div>
+  <div class="sheet-head"><h2 id="sd-name">Set</h2><button class="sheet-x" data-close type="button">×</button></div>
+  <div class="sheet-body">
+    <div id="sd-badges" style="margin-bottom:6px"></div>
+    <!-- Q71: summary is strictly read-only — status changes go through "Edit this set" -->
+    <!-- Q176 (2026-10-08): Tanner — card separation between sections, like Settings -->
+    <div class="card"><dl class="kv" id="sd-fields"></dl></div>
+    <div class="sheet-actions">
+      <button class="btn-primary" id="btn-sd-log" type="button">＋ Log a catch</button>
+      <button class="btn-primary" id="btn-sd-emptycheck" type="button">✓ Checked — nothing changed</button>
+    </div>
+    <!-- Q99 (2026-10-01): Tanner — notes + memos + photos collapse into one box -->
+    <div class="card setsec" id="setdetail-notessec">
+    <button type="button" class="setsec-head" id="setdetail-notessec-head" data-sec="setdetail-notessec" aria-expanded="false"><span>Notes, Memos &amp; Photos</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+    <div class="setsec-body" id="setdetail-notessec-body" hidden>
+    <h3 style="margin:6px 0" id="sd-notes-head">Set Notes</h3>
+    <!-- Q178 (2026-10-08): Tanner — detail sheet is view-only. Notes are
+         added/edited in New Set, Edit Set, or Log Catch — never here. Plain
+         text, not a box. -->
+    <div id="sd-notes" class="notes-view"></div>
+    <!-- Q71: summary is view-only — notes/memo/photo edits happen in "Edit this set" -->
+    <!-- Q177 (2026-10-08): Tanner — small field labels like the Edit form, not big subheadings -->
+    <label class="field" style="margin-top:18px" id="sd-memos-label">Voice memos</label>
+    <div id="sd-memos"></div>
+    <label class="field" style="margin-top:18px" id="sd-photos-label">Photos</label>
+    <div class="photo-strip" id="sd-photos"></div>
+    <p class="dim" id="sd-notes-empty" hidden>No notes, memos, or photos yet.</p>
+    </div>
+    </div>
+    <!-- Q203 (2026-10-19): Tanner — the catches list folds up like the notes
+         box above, so a busy set doesn't make a busy sheet. Starts folded;
+         the head carries the count. -->
+    <div class="card setsec" id="setdetail-catchessec">
+    <button type="button" class="setsec-head" id="setdetail-catchessec-head" data-sec="setdetail-catchessec" aria-expanded="false"><span>Catches at This Set <span class="dim" id="sd-catches-count"></span></span><span class="setsec-chev" aria-hidden="true">›</span></button>
+    <div class="setsec-body" id="setdetail-catchessec-body" hidden>
+    <div id="sd-logs"></div>
+    </div>
+    </div>
+    <!-- Q272 (2026-11-21, Tanner): the set's activity trail — edits, status
+         changes, pulls, and Other events, folded like the catches box. -->
+    <div class="card setsec" id="setdetail-activitysec">
+    <button type="button" class="setsec-head" id="setdetail-activitysec-head" data-sec="setdetail-activitysec" aria-expanded="false"><span>Activity <span class="dim" id="sd-activity-count"></span></span><span class="setsec-chev" aria-hidden="true">›</span></button>
+    <div class="setsec-body" id="setdetail-activitysec-body" hidden>
+    <div id="sd-activity"></div>
+    </div>
+    </div>
+    <div class="sheet-actions">
+      <div class="btn-row">
+        <button class="btn-secondary" id="btn-sd-edit" type="button">Edit this set</button>
+        <button class="btn-danger" id="btn-sd-delete" type="button">Delete</button>
+      </div>
+    </div>
+    <div id="sd-coords-bottom" class="coords-bottom"></div>
+  </div>
+</div>
+
+<!-- Q140 (2026-10-01): Tanner — tapping a stack of pins at one spot opens a
+     menu listing every set there, so each one stays reachable. -->
+<div id="sheet-stackmenu" class="sheet">
+  <div class="sheet-grab"></div>
+  <div class="sheet-head"><h2 id="stack-title">Sets at this spot</h2><button class="sheet-x" data-close type="button">×</button></div>
+  <div class="sheet-body"><div id="stack-list"></div></div>
+</div>
+
+<!-- LOG A CATCH -->
+<div id="sheet-log" class="sheet">
+  <div class="sheet-grab"></div>
+  <div class="sheet-head"><h2>Log a Catch</h2><button class="sheet-x" data-close type="button">×</button></div>
+  <div class="sheet-body">
+    <div class="dim" id="log-setline"></div>
+    <div id="log-warnings"></div>
+    <label class="field">Entry Type <span class="req">*</span></label>
+    <div class="seg" id="log-eventtype">
+      <button type="button" data-ev="catch">Catch</button>
+      <button type="button" data-ev="other">Other event</button>
+    </div>
+    <div id="log-other-row" hidden>
+      <label class="field" for="log-othertype">Other Event Type</label>
+      <select id="log-othertype">
+        <option value="animal-part">Animal part</option>
+        <option value="empty">Empty — nothing changed</option>
+        <option value="fur">Fur</option>
+        <option value="non-game">Non-target animal</option>
+        <option value="non-native">Non-native animal</option>
+        <option value="sprung">Sprung</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+    <div id="log-species-catch">
+      <label class="field">Species <span class="req">*</span></label>
+      <input type="search" id="log-species-search" placeholder="Search species…" autocomplete="off" aria-label="Search species">
+      <div style="height:8px"></div>
+      <!-- Q198/eg: fixed height, not max-height — a max-height list shrank as
+           species results narrowed and the rest of the form jumped up/down
+           while typing. Fixed height keeps the form's geometry still. -->
+      <div id="log-species-list" style="height:280px; overflow-y:auto; -webkit-overflow-scrolling:touch;"></div>
+      <!-- D1 port (2026-12-12): the Other animal door — a caught animal that
+           is not on the province's list is named here and logs as a real
+           catch under its own name. -->
+      <div id="log-species-custom-row" hidden>
+        <label class="field" for="log-species-custom">What animal was it? <span class="req">*</span></label>
+        <input type="text" id="log-species-custom" placeholder="e.g. Armadillo" autocomplete="off">
+        <div class="suggest" id="log-species-custom-suggest"></div>
+      </div>
+    </div>
+    <div id="log-species-other" hidden>
+      <label class="field" for="log-species-free">Species <span class="dim">(optional)</span></label>
+      <input type="text" id="log-species-free" placeholder="e.g. neighbor's cat — blank for a sprung empty trap" autocomplete="off">
+      <div class="suggest" id="log-species-free-suggest"></div>
+    </div>
+    <div id="log-count-row">
+    <label class="field">Count</label>
+    <div class="stepper">
+      <button type="button" id="log-count-minus" aria-label="Fewer">−</button>
+      <div class="count" id="log-count">1</div>
+      <button type="button" id="log-count-plus" aria-label="More">＋</button>
+    </div>
+    </div>
+    <label class="field" id="log-disposition-label">Disposition <span class="req">*</span></label>
+    <div class="seg" id="log-disposition">
+      <button type="button" data-disp="kept">Dispatched</button>
+      <button type="button" data-disp="kept-alive">Kept alive</button>
+      <button type="button" data-disp="released">Released</button>
+      <button type="button" data-disp="transported">Transported</button>
+      <button type="button" data-disp="discarded" hidden>Discarded</button>
+    </div>
+    <label class="field" for="log-date">Date</label>
+    <input type="date" id="log-date">
+    <div class="dow-line"><span id="log-date-dow"></span></div>
+    <label class="field" for="log-time">Time <span class="dim">— when you found it, not when you typed it</span></label>
+    <input type="time" id="log-time">
+    <!-- Q99 (2026-10-01): Tanner — notes + memos + photos collapse into one box -->
+    <div class="setsec" id="logform-notessec">
+    <button type="button" class="setsec-head" id="logform-notessec-head" data-sec="logform-notessec" aria-expanded="false"><span>Notes, Memos &amp; Photos</span><span class="setsec-chev" aria-hidden="true">›</span></button>
+    <div class="setsec-body" id="logform-notessec-body" hidden>
+    <label class="field" for="log-notes">Notes</label>
+    <textarea id="log-notes" placeholder="Optional…"></textarea>
+    <p class="dim" id="voice-lognotes-tip" style="margin:8px 0 0">Tap the microphone key on your keyboard to dictate a note.</p>
+    <!-- Q177 (2026-10-08): Tanner — small field labels, consistent with Edit Set -->
+    <label class="field" for="btn-log-memo" style="margin-top:12px">Voice memos</label>
+    <div class="btn-row" style="margin-top:8px">
+      <button class="btn-small btn-secondary" id="btn-log-memo" type="button"><img class="bi" src="assets/icons/mic.png" alt="">Record memo</button>
+    </div>
+    <label class="field" for="btn-log-photo" style="margin-top:12px">Photos</label>
+    <div class="btn-row" style="margin-top:8px">
+      <button class="btn-small btn-secondary" id="btn-log-photo" type="button"><img class="bi" src="assets/icons/camera.png" alt="">Add a photo</button>
+    </div>
+    <!-- Q179: photos below the Add photo button -->
+    <div class="photo-strip" id="log-photos" style="margin-top:8px"></div>
+    <input type="file" id="log-photo-input" class="hidden-file" accept="image/*">
+    </div>
+    </div>
+    <!-- gw (2026-11-18): tag record — shown only when the picked species is
+         a tagging/sealing species in this state (gap Cat 2) and Tag records
+         are on. Every field optional; nothing here can block a save. -->
+    <div class="setsec" id="logform-tagsec" hidden>
+    <button type="button" class="setsec-head" id="logform-tagsec-head" data-sec="logform-tagsec" aria-expanded="false"><span>Tag <span class="dim">— optional</span></span><span class="setsec-chev" aria-hidden="true">›</span></button>
+    <div class="setsec-body" id="logform-tagsec-body" hidden>
+    <p class="dim" id="log-tag-rule" style="margin:0 0 8px"></p>
+    <label class="field" for="log-tag-number">Tag / sealing number <span class="dim">(optional)</span></label>
+    <input type="text" id="log-tag-number" placeholder="The number on the tag or seal" autocomplete="off">
+    <label class="field" for="log-tag-date" style="margin-top:12px">Date tagged <span class="dim">(optional)</span></label>
+    <input type="date" id="log-tag-date">
+    <label class="field" for="btn-log-tagphoto" style="margin-top:12px">Tag photo <span class="dim">(optional)</span></label>
+    <div class="btn-row" style="margin-top:8px">
+      <button class="btn-small btn-secondary" id="btn-log-tagphoto" type="button"><img class="bi" src="assets/icons/camera.png" alt="">Add tag photo</button>
+    </div>
+    <div class="photo-strip" id="log-tag-photos" style="margin-top:8px"></div>
+    <input type="file" id="log-tag-photo-input" class="hidden-file" accept="image/*">
+    <p class="dim" style="margin:8px 0 0">No hurry — most tagging happens days later, at a station. You can fill this in any time from History or Paperwork → My Tags.</p>
+    </div>
+    </div>
+    <div class="form-error" id="logform-error" role="alert"></div>
+    <div class="sheet-actions">
+      <button class="btn-primary" id="btn-save-log" type="button">Save catch</button>
+    </div>
+  </div>
+</div>
+
+<!-- gw (2026-11-18): tag record editor — opened from History (expanded
+     catch row) and Paperwork → My Tags. Tagging usually happens days after
+     the catch, so this is where the number, date, and photo land. -->
+<div id="sheet-tag" class="sheet">
+  <div class="sheet-grab"></div>
+  <div class="sheet-head"><h2>Tag Record</h2><button class="sheet-x" data-close type="button">×</button></div>
+  <div class="sheet-body">
+    <div class="dim" id="tag-edit-line"></div>
+    <p class="dim" id="tag-edit-rule" style="margin:8px 0 0"></p>
+    <label class="field" for="tag-number">Tag / sealing number <span class="dim">(optional)</span></label>
+    <input type="text" id="tag-number" placeholder="The number on the tag or seal" autocomplete="off">
+    <label class="field" for="tag-date" style="margin-top:12px">Date tagged <span class="dim">(optional)</span></label>
+    <input type="date" id="tag-date">
+    <label class="field" for="btn-tag-photo" style="margin-top:12px">Tag photo <span class="dim">(optional)</span></label>
+    <div class="btn-row" style="margin-top:8px">
+      <button class="btn-small btn-secondary" id="btn-tag-photo" type="button"><img class="bi" src="assets/icons/camera.png" alt="">Add tag photo</button>
+      <button class="btn-small btn-danger" id="btn-tag-photo-remove" type="button" hidden>Remove photo</button>
+    </div>
+    <div class="photo-strip" id="tag-photos" style="margin-top:8px"></div>
+    <input type="file" id="tag-photo-input" class="hidden-file" accept="image/*">
+    <div class="sheet-actions">
+      <button class="btn-primary" id="btn-save-tag" type="button">Save tag record</button>
+      <button class="btn-danger" id="btn-delete-tag" type="button" hidden>Delete tag record</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q226 (2026-10-31): Tanner — post-catch "Update this set?" prompt -->
+<div id="sheet-postcatch" class="sheet">
+  <div class="sheet-grab"></div>
+  <div class="sheet-head"><h2>Catch logged!</h2><button class="sheet-x" data-close type="button">×</button></div>
+  <div class="sheet-body">
+    <p>Update this set for next time?</p>
+    <p class="dim">Trap, set type, bait, lure — anything that changed.</p>
+    <div class="card"><dl class="kv" id="pc-fields"></dl></div>
+    <div id="pc-gap-note"></div>
+    <!-- gw scope 3 (2026-11-18): the tag ENTRY lives directly beneath the
+         tagging note in this sheet — same fields, same catch record as
+         the log form / History editor. Fully optional; entries write
+         straight to the catch, so closing this sheet any way keeps them
+         and skipping them costs nothing. -->
+    <div id="pc-tag-entry" hidden>
+      <label class="field" for="pc-tag-number">Tag / sealing number <span class="dim">(optional)</span></label>
+      <input type="text" id="pc-tag-number" placeholder="The number on the tag or seal" autocomplete="off">
+      <label class="field" for="pc-tag-date" style="margin-top:12px">Date tagged <span class="dim">(optional)</span></label>
+      <input type="date" id="pc-tag-date">
+      <label class="field" for="btn-pc-tagphoto" style="margin-top:12px">Tag photo <span class="dim">(optional)</span></label>
+      <div class="btn-row" style="margin-top:8px">
+        <button class="btn-small btn-secondary" id="btn-pc-tagphoto" type="button"><img class="bi" src="assets/icons/camera.png" alt="">Add tag photo</button>
+        <button class="btn-small btn-danger" id="btn-pc-tagphoto-remove" type="button" hidden>Remove photo</button>
+      </div>
+      <div class="photo-strip" id="pc-tag-photos" style="margin-top:8px"></div>
+      <input type="file" id="pc-tag-photo-input" class="hidden-file" accept="image/*">
+    </div>
+    <div class="sheet-actions">
+      <button class="btn-primary" id="btn-pc-update" type="button">Update this set</button>
+      <!-- 2026-11-24 (Tanner): an OK of the same full size directly under
+           Update this set. The tag fields above write through as they
+           change, but nothing on this sheet SAID the entry was kept —
+           OK commits, closes, and confirms with a "Saved" toast.
+           (Built into the store tree 2026-11-24; the betas never got it —
+           restored to both betas 2026-12-09, Tanner's field report.) -->
+      <button class="btn-secondary" id="btn-pc-ok" type="button">OK</button>
+    </div>
+    <p class="dim">Changes apply to future catches only.</p>
+  </div>
+</div>
+
+<!-- GUIDE / LEGAL SHEET -->
+<div id="sheet-guide" class="sheet">
+  <div class="sheet-grab"></div>
+  <div class="sheet-head"><h2 id="guide-title">Guide</h2><button class="sheet-x" data-close type="button">×</button></div>
+  <div class="sheet-body">
+    <div id="guide-body" class="guide-body"></div>
+  </div>
+</div>
+
+<!-- ============ MODAL ============ -->
+<!-- D16 port (2026-12-12): the generic full-screen searchable picker
+     (US store generation) — combo fields and marker kinds open here. -->
+<div id="picker" class="picker">
+  <div class="picker-head">
+    <h2 id="picker-title">Pick</h2>
+    <button type="button" id="picker-x" aria-label="Close picker">×</button>
+  </div>
+  <div class="picker-searchrow"><input type="text" id="picker-q" autocomplete="off"></div>
+  <div class="picker-list" id="picker-list"></div>
+</div>
+
+<div id="modal"><div class="modal-card" id="modal-card"></div></div>
+<!-- Second layer: photo viewer above the landowner form (Tanner 2026-09-30) -->
+<div id="modal2"><div class="modal-card" id="modal2-card"></div></div>
+
+<div id="toast"></div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/season-data.js"></script>
+<script src="js/canada-data.js"></script>
+<script src="js/guide-content.js"></script>
+<script src="js/trap-catalog.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/glyphs.js"></script>
+<script src="js/citydb.js"></script>
+<script src="js/postaldb.js"></script>
+<script src="js/app.js"></script>
+<script src="js/markers.js"></script>
+<script src="js/tracking.js"></script>
+<script src="js/purchase.js"></script>
+<script src="js/keyboard.js"></script>
+</body>
+</html>
