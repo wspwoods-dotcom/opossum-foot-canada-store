@@ -1,0 +1,1523 @@
+{
+  "schema_version": "1.1",
+  "state": "YT",
+  "state_name": "Yukon",
+  "season_year": "2026-27",
+  "provisional": true,
+  "retrieved_at": "2026-12-01",
+  "disclaimer": "Reminder reference only - NOT legal authority. Season dates, zones, and limits are set annually and can change. Always verify current regulations with the Government of Yukon, Department of Environment before hunting or trapping. Trapping in Yukon is governed by the Wildlife Act (SY 2002, c. 229) and the Trapping Regulations (O.I.C. 1982/283). Commercial trapping also requires a Registered Trapping Concession or membership in a Group Trapping Area, and is subject to Yukon First Nations Final Agreements and Settlement Land laws where applicable.",
+  "sources": [
+    {
+      "id": "yt-trapping-summary-2026-27",
+      "notes": "Official plain-language summary booklet for the 2026-2027 season (ISSN 1192-062); states it is not a legal document. Season dates table p. 21; permitted devices and certified trap lists pp. 11-20; concessions and licences pp. 3-10; trap checks and pelt sealing pp. 21-22; fur trade and exporting pp. 30-33; harvest monitoring p. 39; TIPP back page. Read in full 2026-11-15.",
+      "title": "Yukon Trapping Regulations Summary 2026-2027",
+      "type": "agency_summary",
+      "url": "https://yukon.ca/sites/default/files/env-yukon-trapping-regulations-summary.pdf"
+    },
+    {
+      "id": "yt-trapping-regulations",
+      "notes": "THE LAW. Trapping Regulations, O.I.C. 1982/283, made under the Wildlife Act (SY 2002, c. 229), ss. 155 and 167. Schedule A (open seasons), Schedule B (licence and concession fees), Schedule F (Part 1 big game, Part 2 furbearing animals, Part 3 small game - with scientific names). Also ss. 3-5 (methods, certified traps, trap checks), s. 6 (concession qualifications), s. 8.2 (hunting under a trapping licence), s. 11 (group trapping concessions), s. 19 (quotas), s. 20 (sealing). Consolidation dated September 30, 2021, as published on laws.yukon.ca; read 2026-11-15. Every season date in this dataset was cross-checked against Schedule A.",
+      "title": "Trapping Regulations, O.I.C. 1982/283 (Wildlife Act)",
+      "type": "regulation",
+      "url": "https://laws.yukon.ca/cms/images/LEGISLATION/SUBORDINATE/1982/1982-0283/1982-0283_2.pdf"
+    },
+    {
+      "id": "yt-trapping-regulations-page",
+      "notes": "Department of Environment page: 'There are no regulation changes for the 2026-2027 trapping season.' AIHTS section lists the 9 Yukon AIHTS species (beaver, coyote, ermine/weasel, fisher, lynx, marten, muskrat, otter, wolf) and explains FIC certification; wolf and lynx/wolverine study notices. Read 2026-11-15.",
+      "title": "See Yukon trapping rules and regulations (yukon.ca)",
+      "type": "agency_page",
+      "url": "https://yukon.ca/en/trapping-regulations"
+    },
+    {
+      "id": "yt-rtc-map-data",
+      "notes": "States the Yukon has 360 RTCs and 13 group trapping concessions; RTCs are legally defined by the 1:250,000 scale map series ENV.RTC; Kluane National Park and Reserve, Kluane Wildlife Sanctuary and Ddhaw Gro Habitat Protection Area have no RTCs. Read 2026-11-15.",
+      "title": "Find Registered Trapping Concession map data (yukon.ca)",
+      "type": "agency_page",
+      "url": "https://yukon.ca/en/outdoor-recreation-and-wildlife/hunting-and-trapping/find-registered-trapping-concession-map-data"
+    },
+    {
+      "id": "yt-manage-trapline",
+      "notes": "Concession administration: first concession probationary (1 year, reissuable up to 2 times), then full-term 5-year concessions; all concessions expire March 31; Category 1 / Category 2 concession areas; Final Agreements provide that 70 percent or more of traplines are to be held by citizens of First Nations with Final Agreements. Read 2026-11-15.",
+      "title": "Manage your trapline (yukon.ca)",
+      "type": "agency_page",
+      "url": "https://yukon.ca/en/outdoor-recreation-and-wildlife/hunting-and-trapping/manage-your-trapline"
+    },
+    {
+      "id": "fic-certified-traps",
+      "notes": "National AIHTS certified-trap list administered by the Fur Institute of Canada, updated July 22, 2026. The Yukon 2026-2027 Summary (p. 13) states its printed trap lists reflect this July 22, 2026 list; model counts in this dataset were counted from the Summary's printed lists.",
+      "title": "Fur Institute of Canada - Certified Traps list",
+      "type": "certification_list",
+      "url": "https://fur.ca/wp-content/uploads/2026/07/CertifiedTrapsList_FIC_July-22-2026-_EN.pdf"
+    },
+    {
+      "id": "yt-trapping-summary-2025-26",
+      "notes": "Prior-year official summary, used for ONE item only: the 'Marten quotas' section (p. 25) describing quotas on most concessions in the Marten Conservation Area as a condition of the concession registration. The section was dropped from the 2026-2027 booklet's layout; the governing regulation (s. 19) is unchanged and yukon.ca confirms no regulation changes for 2026-2027. Read 2026-11-15.",
+      "title": "Yukon Trapping Regulations Summary 2025-2026",
+      "type": "agency_summary",
+      "url": "https://emrlibrary.gov.yk.ca/emrlibrary/environment/yukon-trapping-regulations-summary/2025-26.pdf"
+    },
+    {
+      "id": "yt-tipp",
+      "notes": "TIPP (Turn in Poachers and Polluters) line 1-800-661-0525: toll-free, 24 hours, anonymous, rewards available; online reporting at Yukon.ca/TIPP. Number also printed on the back page of the 2026-2027 Trapping Regulations Summary and across yukon.ca. Verified 2026-11-15.",
+      "title": "Protect Yukon wildlife - TIPP (yukon.ca)",
+      "type": "agency_page",
+      "url": "https://yukon.ca/TIPP"
+    }
+  ],
+  "license_summary": {
+    "certified_traps": "AIHTS-certified traps are required by law for the scheduled species: certified killing traps for beaver, fisher, marten, lynx, ermine, least weasel, otter and muskrat, and certified restraining traps for beaver, lynx and wolf (Trapping Regulations s. 4(1)(e)-(f)). The 2026-2027 Summary (pp. 13-19) reproduces the Fur Institute of Canada certified trap list of July 22, 2026.",
+    "concessions": "Commercial trapping requires a Registered Trapping Concession (RTC) - the exclusive right to commercially trap furbearing animals in a defined area - or membership in a Group Trapping Area. Yukon has 360 RTCs and 13 group trapping concessions (yukon.ca RTC map data). A person may hold only one concession at a time (s. 6(3)). A first concession is probationary (1 year, expiring March 31, renewable up to twice), then full-term (5 years, expiring March 31). Concessions lying mostly inside the traditional territory of a First Nation with a Final Agreement are Category 1 (the First Nation has final authority over allocation) or Category 2 (the Government of Yukon has final authority). Renewable Resources Councils recommend on assignment of vacant or underutilized concessions. Concession boundaries are legally defined by the 1:250,000 ENV.RTC map series. Trapping is also subject to First Nation laws and RRC bylaws on Settlement Land. Category detail (2026–27 Summary pp. 27–28): a concession in the >50% band is Category 2 by default and becomes Category 1 only with the concession holder's written consent to the First Nation — and once Category 1, it cannot change back. 11 First Nations hold title to 31,595 km² of Settlement Land. Two group areas are carved out by name in Schedule C of the Trapping Regulations: the McPherson Group Trapping Area and the North Slope Group Trapping Area. For those areas, trapper's licences may be issued to the non-resident harvesters — overwhelmingly Inuvialuit and Gwich'in harvesters from the Northwest Territories side of the border — who are named person-by-person in Schedule C; their licences arise from that named list, not from holding a concession.",
+    "course": "Recognized trapper training is required to hold a trapping concession, a trapping licence, an assistant trapper licence, or group trapping area membership (Trapping Regulations ss. 6(1)(c), 8(2)). The Government of Yukon offers the Basic Trapper Training Workshop in several communities between September and June (rotating through rural communities on a three-year cycle); each participant receives the Yukon Trapper's Manual. Graduation from recognized trapper training in another province or territory may also qualify. Trappers 65 or older who previously held a Yukon trapping or assistant trapper licence are exempt.",
+    "export": "A wildlife export permit from a Department of Environment office is required to export any furbearing animal pelt or parts out of the Yukon. To export the pelt, part or product of a wolf, otter, lynx, black bear or grizzly bear out of Canada, a CITES permit is also required (issued free at Department of Environment offices, 48 hours' advance notice). Pelts of beaver, coyote, marten, lynx, otter, muskrat, weasel/ermine, wolf or fisher taken into a European Union country also need a Certificate of Origin.",
+    "fees": "Trapping licence $10.00; assistant trapper licence $10.00; senior citizens (65+) free; members of a group trapping area free (Trapping Regulations, Schedule B). Concession fees: probationary (one-year) concession or renewal $10.00; full-term (five-year) concession or renewal $20.00; group area concession or renewal $100.00. Guided trapping permit $10.00. Fur trader's licence: Yukon resident $25.00, non-resident $300.00, non-resident restricted (7 days, one per licensing year) $25.00, agent $5.00. Manufactured products licence $2.00. Replacement licence or concession: $2.00 (Trapping Regulations, Schedule B item 4). Note: the 2026-2027 Summary (p. 6) lists a reprinted copy as free, but the Regulation (Schedule B, item 4) sets the replacement fee at $2.00 - the Regulation governs. The manufactured products licence is valid April 1–March 31 (differs from the July 1–June 30 trapping licence year) (2026–27 Summary p. 31).",
+    "first_nations": "Members of Yukon First Nations with Final Agreements have rights to trap furbearers for food in their traditional territory under their land claims agreements, without a commercial licence; the same applies to trapping for food in asserted traditional territory where claims are unsettled. Commercial trapping (selling pelts or by-products) is a commercial activity subject to the Wildlife Act and Regulations and requires a trapping or assistant trapper licence (Final Agreements ss. 16.4.5 and 16.4.11; Gwich'in Comprehensive Land Claim Agreement, Appendix C, s. 12.3.10). About 70 percent or more of traplines are to be held by citizens of First Nations with Final Agreements.",
+    "harvest_report": "There is no Ontario-style season-end harvest report for trappers. The Government of Yukon monitors the annual fur harvest through trapping licences, export permits, fur dealer and taxidermist records, and pelt seals (2026-2027 Summary, p. 39). Harvest documentation matters: it feeds trapping concession utilization reviews at renewal. Fur traders must submit Record of Wildlife Purchased or Received forms to a conservation officer within 10 days after the end of each month (s. 14(3)). At sealing, and with any voluntarily submitted carcass, the trapper must provide: trapper name, trapping licence number, concession number, harvest date, method of harvest, and sex of the animal.",
+    "hunting_furbearers": "A trapping licence is also a hunting authorization for furbearers: the holder of a trapping or assistant trapper licence may hunt and trap furbearing animals in the places and during the times prescribed in Schedule A (s. 3(1)), and may hunt furbearers inside their own concession area during the open season (s. 8.2(2)) - rimfire, or centrefire under 6 mm bore, for species other than wolf, wolverine and coyote; centrefire rifle for wolf, wolverine and coyote. Wolf, coyote and wolverine are also big game animals and may be hunted under a big game hunting licence under the hunting regime (seasons and bag limits in the Yukon Hunting Regulations Summary 2026-2027; not covered here). Trapping concession holders can buy a Yukon resident big game hunting licence for half price ($5.00).",
+    "licence_types": "Trapping licence (concession holders only); assistant trapper licence (issued at the request of, and cancellable by, the concession holder); group trapping area membership (licence free); guided trapping permit (concession holder with a wilderness tourism licence may supervise up to two clients for up to two weeks; fur harvested belongs to the concession holder). Guided trapping permit: valid only once the client signs it; assistant trappers cannot hold one or supervise clients; first aid and insurance are required (2026–27 Summary p. 34).",
+    "permission": "A trapper may harvest only in the concession area for which their trapping licence was issued. No trapping within one kilometre of a residence without permission. On Settlement Land, First Nation laws and Renewable Resources Council bylaws may also apply.",
+    "quotas": "There are no bag limits for trapping in Yukon. Species quotas exist only as conditions of individual trapping concessions: under s. 19 of the Trapping Regulations, the maximum number of a species that may be taken on a concession is set out as a condition on the concession document (the former Schedule E quota table was revoked effective July 1, 2004); where no maximum is set, there is deemed to be no quota. Exceeding a quota is prohibited, and excess animals must be delivered to a conservation officer. The documented example is marten: quotas are in place on most concessions in the Marten Conservation Area of southern Yukon, and once a concession reaches its marten quota all marten trapping on it must stop for the season. Note (Dec 1, 2026): the 2026–27 Summary contains no quota text at all; this prompt rests on Trapping Regulations s. 19 alone — booklet silence is not a repeal.",
+    "report_violation": "Turn in Poachers and Polluters (TIPP) line 1-800-661-0525 - toll-free, 24 hours a day, anonymous, rewards available; report online at Yukon.ca/TIPP. Conservation Officer Services (Whitehorse): 867-667-8005.",
+    "sealing": "All lynx, wolf and wolverine pelts must be sealed with a metal seal by a conservation officer or designate by the earlier of: within 15 days of the close of the trapping season for that species, or prior to the sale or transfer of the pelt (Trapping Regulations s. 20). A trapper who remains on the trapline for the extended wolf snaring season (March 11-31) may get the sealing deadline extended to April 15 with the prior written approval of a conservation officer (s. 20.1). The April 15 extension exists for trappers staying out for the Mar 11–31 wolf snaring extension who would miss the lynx and wolverine sealing deadline (2026–27 Summary p. 22; Regs s. 20.1).",
+    "trap_check": "Restraining sets must be checked at least once every 5 days and killing (quick-kill) sets at least once every 7 days, and any captured animal removed (Trapping Regulations s. 5(2)-(3); 2026-2027 Summary, p. 22). A restraining trap in a drowning set for muskrat, beaver, mink or otter is classified as a killing set. All traps and snares must be removed or sprung by the last day of the season for the target species (s. 5(1)).",
+    "trapping_licence": "A trapping licence is required and is available only to the holder of a valid trapping concession, for that concession area (2026-2027 Summary, p. 6). Qualifications (Trapping Regulations s. 6(1)): at least 16 years old; Canadian citizen or permanent resident whose principal residence has been in Yukon for at least 12 months (and physically present at least 185 days in that period, or qualifying under a residency exemption); eligible for a Yukon hunting licence; no previous convictions for offences under the Wildlife Act or Regulations (unless the Minister agrees otherwise); and successful completion of a Minister-approved trapper education course. Canadian citizens or permanent residents living outside Yukon but within 150 km of the concession area applied for may be deemed Yukon residents (s. 2(2)). Licences are annual: the 2026-2027 licences are valid July 1, 2026 to June 30, 2027 (s. 8.4). Licences are issued electronically through an Environment eServices account but must still be picked up at a Department of Environment office with Yukon identification."
+  },
+  "species": [
+    {
+      "common_name": "Beaver",
+      "scientific_name": "Castor canadensis",
+      "scientific_name_verified": true,
+      "scientific_name_note": "Scientific name as stated in Schedule F of the Trapping Regulations (O.I.C. 1982/283).",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-05-31",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-10-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-05-31",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "hunting",
+          "notes": "May also be hunted (shot) under a trapping licence or assistant trapper licence inside the holder's own concession area during the same Schedule A open season (Trapping Regulations ss. 3(1) and 8.2(2)). Firearm rules: rimfire rifle, or centrefire rifle with a bore diameter of less than 6 mm, for furbearing animals other than wolf, wolverine and coyote; centrefire rifle for wolf, wolverine and coyote. A shotgun may not be used to hunt a furbearing animal (s. 4(2)).",
+          "open_date": "2026-10-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "Trapping licence"
+      ],
+      "notes": "Schedule A item 1: October 1 to May 31, both north and south of the Arctic Circle (one territory-wide season). AIHTS-certified killing traps and certified restraining (cage) traps required (Trapping Regulations s. 4(1)(e)-(f); model lists in the 2026-2027 Summary, pp. 13 and 18). Leghold traps with a jaw spread under 25 cm may be used in drowning (submersion) sets (s. 4(1)(a)). A licensed trapper must not damage or interfere with a beaver dam unless authorized.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Coyote",
+      "scientific_name": "Canis latrans",
+      "scientific_name_verified": true,
+      "scientific_name_note": "Scientific name as stated in Schedule F of the Trapping Regulations (O.I.C. 1982/283).",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-10",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-10",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "hunting",
+          "notes": "May also be hunted (shot) under a trapping licence or assistant trapper licence inside the holder's own concession area during the same Schedule A open season (Trapping Regulations ss. 3(1) and 8.2(2)). Firearm rules: rimfire rifle, or centrefire rifle with a bore diameter of less than 6 mm, for furbearing animals other than wolf, wolverine and coyote; centrefire rifle for wolf, wolverine and coyote. A shotgun may not be used to hunt a furbearing animal (s. 4(2)).",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "Trapping licence"
+      ],
+      "notes": "Schedule A item 13: November 1 to March 10. Coyote is dual-classified: a furbearing animal (Schedule F, Part 2) and a big game animal (Schedule F, Part 1), so it may also be hunted under a big game hunting licence under the hunting regime (seasons in the Yukon Hunting Regulations Summary; not covered here). Modified leghold traps (jaw spread under 25 cm) may be used for coyote (s. 4(1)(c)). No certified-trap requirement applies to coyote in the Trapping Regulations, and no pelt sealing is required.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Fisher",
+      "scientific_name": "Martes pennanti",
+      "scientific_name_verified": true,
+      "scientific_name_note": "Scientific name as stated in Schedule F of the Trapping Regulations (O.I.C. 1982/283). Modern taxonomy often places fisher in Pekania pennanti; the name shown is the one stated in Schedule F.",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-02-28",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-02-28",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "hunting",
+          "notes": "May also be hunted (shot) under a trapping licence or assistant trapper licence inside the holder's own concession area during the same Schedule A open season (Trapping Regulations ss. 3(1) and 8.2(2)). Firearm rules: rimfire rifle, or centrefire rifle with a bore diameter of less than 6 mm, for furbearing animals other than wolf, wolverine and coyote; centrefire rifle for wolf, wolverine and coyote. A shotgun may not be used to hunt a furbearing animal (s. 4(2)).",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "Trapping licence"
+      ],
+      "notes": "Schedule A item 2: November 1 to the last day of February (February 28, 2027; 2027 is not a leap year). AIHTS-certified killing traps required (s. 4(1)(e); model list in the 2026-2027 Summary, p. 14).",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Red fox",
+      "scientific_name": "Vulpes vulpes",
+      "scientific_name_verified": true,
+      "scientific_name_note": "Scientific name as stated in Schedule F of the Trapping Regulations (O.I.C. 1982/283).",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-10",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-10",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "hunting",
+          "notes": "May also be hunted (shot) under a trapping licence or assistant trapper licence inside the holder's own concession area during the same Schedule A open season (Trapping Regulations ss. 3(1) and 8.2(2)). Firearm rules: rimfire rifle, or centrefire rifle with a bore diameter of less than 6 mm, for furbearing animals other than wolf, wolverine and coyote; centrefire rifle for wolf, wolverine and coyote. A shotgun may not be used to hunt a furbearing animal (s. 4(2)).",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "Trapping licence"
+      ],
+      "notes": "Schedule A item 3: 'Fox (coloured)', November 1 to March 10 - covers the red, cross and silver colour phases of the red fox (2026-2027 Summary, p. 21). Modified leghold traps (jaw spread under 25 cm) may be used for fox (s. 4(1)(c)). No certified-trap requirement.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Arctic fox",
+      "scientific_name": "Alopex lagopus",
+      "scientific_name_verified": true,
+      "scientific_name_note": "Scientific name as stated in Schedule F of the Trapping Regulations (O.I.C. 1982/283). Modern taxonomy often uses Vulpes lagopus; the name shown is the one stated in Schedule F.",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-31",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-31",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "hunting",
+          "notes": "May also be hunted (shot) under a trapping licence or assistant trapper licence inside the holder's own concession area during the same Schedule A open season (Trapping Regulations ss. 3(1) and 8.2(2)). Firearm rules: rimfire rifle, or centrefire rifle with a bore diameter of less than 6 mm, for furbearing animals other than wolf, wolverine and coyote; centrefire rifle for wolf, wolverine and coyote. A shotgun may not be used to hunt a furbearing animal (s. 4(2)).",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "Trapping licence"
+      ],
+      "notes": "Schedule A item 4: November 1 to March 31. No certified-trap requirement (2026-2027 Summary, p. 20 device chart).",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Canada lynx",
+      "scientific_name": "Lynx canadensis",
+      "scientific_name_verified": true,
+      "scientific_name_note": "Scientific name as stated in Schedule F of the Trapping Regulations (O.I.C. 1982/283).",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-10",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-10",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "hunting",
+          "notes": "May also be hunted (shot) under a trapping licence or assistant trapper licence inside the holder's own concession area during the same Schedule A open season (Trapping Regulations ss. 3(1) and 8.2(2)). Firearm rules: rimfire rifle, or centrefire rifle with a bore diameter of less than 6 mm, for furbearing animals other than wolf, wolverine and coyote; centrefire rifle for wolf, wolverine and coyote. A shotgun may not be used to hunt a furbearing animal (s. 4(2)).",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "Trapping licence",
+        "Pelt sealing"
+      ],
+      "notes": "Schedule A item 5: November 1 to March 10. AIHTS-certified killing traps and certified restraining traps required (s. 4(1)(e)-(f); model lists in the 2026-2027 Summary, pp. 14 and 18). Pelt must be sealed by a conservation officer or designate within 15 days of the close of the season or before sale or transfer, whichever comes first (s. 20). A CITES permit is required to export a lynx pelt from Canada. For 2026-2027 the Department of Environment is asking selected trappers in the Watson Lake, Mayo, Faro, Whitehorse and Kluane Lake areas to submit a limited number of lynx carcasses for population monitoring ($50 per carcass; by invitation only).",
+      "county_notes": ""
+    },
+    {
+      "common_name": "American marten",
+      "scientific_name": "Martes americana",
+      "scientific_name_verified": true,
+      "scientific_name_note": "Scientific name as stated in Schedule F of the Trapping Regulations (O.I.C. 1982/283).",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable. Marten is the documented quota species: quotas are in place on most trapping concessions in the Marten Conservation Area (from the British Columbia border north to Carmacks and Aishihik Lake, and from the Teslin River west to Kluane National Park) as a condition of the concession registration; once a concession reaches its marten quota, all marten trapping on that concession must stop for the season (Yukon Trapping Regulations Summary 2025-2026, p. 25; the section was not repeated in the 2026-2027 booklet, and the regulation is unchanged). The concession holder must monitor harvest by all licensed trappers on the concession, including assistant trappers; accidental over-quota marten must be reported to a conservation officer and surrendered.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-02-28",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable. Marten is the documented quota species: quotas are in place on most trapping concessions in the Marten Conservation Area (from the British Columbia border north to Carmacks and Aishihik Lake, and from the Teslin River west to Kluane National Park) as a condition of the concession registration; once a concession reaches its marten quota, all marten trapping on that concession must stop for the season (Yukon Trapping Regulations Summary 2025-2026, p. 25; the section was not repeated in the 2026-2027 booklet, and the regulation is unchanged). The concession holder must monitor harvest by all licensed trappers on the concession, including assistant trappers; accidental over-quota marten must be reported to a conservation officer and surrendered.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-02-28",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "hunting",
+          "notes": "May also be hunted (shot) under a trapping licence or assistant trapper licence inside the holder's own concession area during the same Schedule A open season (Trapping Regulations ss. 3(1) and 8.2(2)). Firearm rules: rimfire rifle, or centrefire rifle with a bore diameter of less than 6 mm, for furbearing animals other than wolf, wolverine and coyote; centrefire rifle for wolf, wolverine and coyote. A shotgun may not be used to hunt a furbearing animal (s. 4(2)).",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "Trapping licence"
+      ],
+      "notes": "Schedule A item 6: November 1 to the last day of February (February 28, 2027). AIHTS-certified killing traps required (s. 4(1)(e); model list in the 2026-2027 Summary, p. 15). Quotas apply on most concessions in the Marten Conservation Area in southern Yukon - see bag_limits.limit_notes.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "American mink",
+      "scientific_name": "Mustela vison",
+      "scientific_name_verified": true,
+      "scientific_name_note": "Scientific name as stated in Schedule F of the Trapping Regulations (O.I.C. 1982/283). Modern taxonomy often uses Neogale vison (syn. Neovison vison); the name shown is the one stated in Schedule F.",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-31",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-31",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "hunting",
+          "notes": "May also be hunted (shot) under a trapping licence or assistant trapper licence inside the holder's own concession area during the same Schedule A open season (Trapping Regulations ss. 3(1) and 8.2(2)). Firearm rules: rimfire rifle, or centrefire rifle with a bore diameter of less than 6 mm, for furbearing animals other than wolf, wolverine and coyote; centrefire rifle for wolf, wolverine and coyote. A shotgun may not be used to hunt a furbearing animal (s. 4(2)).",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "Trapping licence"
+      ],
+      "notes": "Schedule A item 7: November 1 to March 31. No certified-trap requirement (2026-2027 Summary, p. 20 device chart). Leghold traps with a jaw spread under 25 cm may be used in drowning (submersion) sets (s. 4(1)(a)).",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Muskrat",
+      "scientific_name": "Ondatra zibethicus",
+      "scientific_name_verified": true,
+      "scientific_name_note": "Scientific name as stated in Schedule F of the Trapping Regulations (O.I.C. 1982/283).",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-06-30",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-10-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "latitude_band",
+              "note": "Zone split prescribed by Schedule A item 8(a) of the Trapping Regulations.",
+              "zone_id": "north-of-arctic-circle",
+              "zone_name": "North of the Arctic Circle"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-05-31",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-10-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "latitude_band",
+              "note": "Zone split prescribed by Schedule A item 8(b) of the Trapping Regulations.",
+              "zone_id": "south-of-arctic-circle",
+              "zone_name": "South of the Arctic Circle"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-06-30",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "hunting",
+          "notes": "May also be hunted (shot) under a trapping licence or assistant trapper licence inside the holder's own concession area during the same Schedule A open season (Trapping Regulations ss. 3(1) and 8.2(2)). Firearm rules: rimfire rifle, or centrefire rifle with a bore diameter of less than 6 mm, for furbearing animals other than wolf, wolverine and coyote; centrefire rifle for wolf, wolverine and coyote. A shotgun may not be used to hunt a furbearing animal (s. 4(2)).",
+          "open_date": "2026-10-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "latitude_band",
+              "note": "Zone split prescribed by Schedule A item 8(a) of the Trapping Regulations.",
+              "zone_id": "north-of-arctic-circle",
+              "zone_name": "North of the Arctic Circle"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-05-31",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "hunting",
+          "notes": "May also be hunted (shot) under a trapping licence or assistant trapper licence inside the holder's own concession area during the same Schedule A open season (Trapping Regulations ss. 3(1) and 8.2(2)). Firearm rules: rimfire rifle, or centrefire rifle with a bore diameter of less than 6 mm, for furbearing animals other than wolf, wolverine and coyote; centrefire rifle for wolf, wolverine and coyote. A shotgun may not be used to hunt a furbearing animal (s. 4(2)).",
+          "open_date": "2026-10-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "latitude_band",
+              "note": "Zone split prescribed by Schedule A item 8(b) of the Trapping Regulations.",
+              "zone_id": "south-of-arctic-circle",
+              "zone_name": "South of the Arctic Circle"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "Trapping licence"
+      ],
+      "notes": "Schedule A item 8: north of the Arctic Circle, October 1 to June 30; south of the Arctic Circle, October 1 to May 31. The only Yukon furbearer season split by a geographic line. AIHTS-certified killing traps required on land (s. 4(1)(e); model list in the 2026-2027 Summary, pp. 15-16); underwater, any jaw-type trap set as a submersion set is permitted. Leghold traps with a jaw spread under 25 cm may be used in drowning sets (s. 4(1)(a)). A licensed trapper may open a muskrat push-up to set traps if careful to prevent it freezing.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "River otter",
+      "scientific_name": "Lontra canadensis",
+      "scientific_name_verified": true,
+      "scientific_name_note": "Scientific name as stated in Schedule F of the Trapping Regulations (O.I.C. 1982/283).",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-31",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-31",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "hunting",
+          "notes": "May also be hunted (shot) under a trapping licence or assistant trapper licence inside the holder's own concession area during the same Schedule A open season (Trapping Regulations ss. 3(1) and 8.2(2)). Firearm rules: rimfire rifle, or centrefire rifle with a bore diameter of less than 6 mm, for furbearing animals other than wolf, wolverine and coyote; centrefire rifle for wolf, wolverine and coyote. A shotgun may not be used to hunt a furbearing animal (s. 4(2)).",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "Trapping licence"
+      ],
+      "notes": "Schedule A item 9: November 1 to March 31. AIHTS-certified killing traps required (s. 4(1)(e); model list in the 2026-2027 Summary, p. 17). Leghold traps with a jaw spread under 25 cm may be used in drowning (submersion) sets (s. 4(1)(a)). A CITES permit is required to export an otter pelt from Canada.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Red squirrel",
+      "scientific_name": "Tamiasciurus hudsonicus",
+      "scientific_name_verified": true,
+      "scientific_name_note": "Scientific name as stated in Schedule F of the Trapping Regulations (O.I.C. 1982/283).",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-31",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-31",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "hunting",
+          "notes": "May also be hunted (shot) under a trapping licence or assistant trapper licence inside the holder's own concession area during the same Schedule A open season (Trapping Regulations ss. 3(1) and 8.2(2)). Firearm rules: rimfire rifle, or centrefire rifle with a bore diameter of less than 6 mm, for furbearing animals other than wolf, wolverine and coyote; centrefire rifle for wolf, wolverine and coyote. A shotgun may not be used to hunt a furbearing animal (s. 4(2)).",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "Trapping licence"
+      ],
+      "notes": "Schedule A item 10: November 1 to March 31. Red squirrel is a furbearing animal in Yukon (Schedule F, Part 2), not small game. It is the only furbearing animal that may be trapped with a non-locking snare (s. 4(4)). No certified-trap requirement.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Ermine",
+      "scientific_name": "Mustela erminea",
+      "scientific_name_verified": true,
+      "scientific_name_note": "Scientific name as stated in Schedule F of the Trapping Regulations (O.I.C. 1982/283).",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-31",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-31",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "hunting",
+          "notes": "May also be hunted (shot) under a trapping licence or assistant trapper licence inside the holder's own concession area during the same Schedule A open season (Trapping Regulations ss. 3(1) and 8.2(2)). Firearm rules: rimfire rifle, or centrefire rifle with a bore diameter of less than 6 mm, for furbearing animals other than wolf, wolverine and coyote; centrefire rifle for wolf, wolverine and coyote. A shotgun may not be used to hunt a furbearing animal (s. 4(2)).",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "Trapping licence"
+      ],
+      "notes": "Schedule A item 15: November 1 to March 31. AIHTS-certified killing traps required (s. 4(1)(e) lists ermine expressly). The territory's season table lists this species simply as 'Weasel'.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Least weasel",
+      "scientific_name": "Mustela nivalis",
+      "scientific_name_verified": true,
+      "scientific_name_note": "Scientific name as stated in Schedule F of the Trapping Regulations (O.I.C. 1982/283).",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-31",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-31",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "hunting",
+          "notes": "May also be hunted (shot) under a trapping licence or assistant trapper licence inside the holder's own concession area during the same Schedule A open season (Trapping Regulations ss. 3(1) and 8.2(2)). Firearm rules: rimfire rifle, or centrefire rifle with a bore diameter of less than 6 mm, for furbearing animals other than wolf, wolverine and coyote; centrefire rifle for wolf, wolverine and coyote. A shotgun may not be used to hunt a furbearing animal (s. 4(2)).",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "Trapping licence"
+      ],
+      "notes": "Schedule A item 16: November 1 to March 31. AIHTS-certified killing traps required (s. 4(1)(e) lists least weasel expressly). In the territory's season table, least weasel is folded into 'Weasel'.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Wolf",
+      "scientific_name": "Canis lupus",
+      "scientific_name_verified": true,
+      "scientific_name_note": "Scientific name as stated in Schedule F of the Trapping Regulations (O.I.C. 1982/283).",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-10",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "Schedule A item 12 prescribes the wolf season as November 1 to March 31 'or as determined by the Minister' — the March end date is subject to ministerial determination and is not guaranteed. The 2026-2027 Summary (p. 21) presents the general season as closing March 10, with a neck-snare-only extension to March 31 (next row).",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-31",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "Extended wolf season: during March 11-31 the ONLY permitted device is a neck snare equipped with a locking device (Trapping Regulations s. 4(1)(b.1)). Schedule A item 12 prescribes the wolf season as November 1 to March 31 'or as determined by the Minister'; the 2026-2027 Summary (p. 21) presents the general season as closing March 10 with this snare-only extension. Trappers who stay on the trapline for this extension may get the lynx/wolf/wolverine sealing deadline extended to April 15 with prior written approval of a conservation officer (s. 20.1).",
+          "open_date": "2027-03-11",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-10",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "hunting",
+          "notes": "May also be hunted (shot) under a trapping licence or assistant trapper licence inside the holder's own concession area during the same Schedule A open season (Trapping Regulations ss. 3(1) and 8.2(2)). Firearm rules: rimfire rifle, or centrefire rifle with a bore diameter of less than 6 mm, for furbearing animals other than wolf, wolverine and coyote; centrefire rifle for wolf, wolverine and coyote. A shotgun may not be used to hunt a furbearing animal (s. 4(2)).",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "Trapping licence",
+        "Pelt sealing"
+      ],
+      "notes": "AIHTS-certified restraining traps required (s. 4(1)(f); model list in the 2026-2027 Summary, p. 19). Pelt must be sealed by a conservation officer or designate within 15 days of the close of the season or before sale or transfer, whichever comes first (s. 20). A CITES permit is required to export a wolf pelt from Canada. Wolf is dual-classified: a furbearing animal (Schedule F, Part 2) and a big game animal (Schedule F, Part 1), so it may also be hunted under a big game hunting licence under the hunting regime (not covered here). Wolf study: trappers in Game Management Zone 7 (west of Whitehorse) are asked to provide a 2 cm x 2 cm sample of wolf hide when submitting wolf pelts for sealing at the Whitehorse office (radio-collared wolves in the Southern Lakes region).",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Wolverine",
+      "scientific_name": "Gulo gulo",
+      "scientific_name_verified": true,
+      "scientific_name_note": "Scientific name as stated in Schedule F of the Trapping Regulations (O.I.C. 1982/283).",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-02-28",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is set for trapping in the Trapping Regulations or the 2026-2027 Summary. Under s. 19 of the Trapping Regulations, a species quota may be set as a condition of an individual trapping concession document (the Schedule E quota table was revoked in 2004); where a quota applies it must not be exceeded, and any excess animals must be delivered to a conservation officer as soon as practicable.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-02-28",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "hunting",
+          "notes": "May also be hunted (shot) under a trapping licence or assistant trapper licence inside the holder's own concession area during the same Schedule A open season (Trapping Regulations ss. 3(1) and 8.2(2)). Firearm rules: rimfire rifle, or centrefire rifle with a bore diameter of less than 6 mm, for furbearing animals other than wolf, wolverine and coyote; centrefire rifle for wolf, wolverine and coyote. A shotgun may not be used to hunt a furbearing animal (s. 4(2)).",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Whitehorse",
+          "zones": [
+            {
+              "area_type": "trapping_concession",
+              "note": "Commercial trapping is lawful only inside the Registered Trapping Concession (or Group Trapping Area) for which the trapper's licence was issued. Yukon has 360 RTCs and 13 group trapping concessions; boundaries are legally defined by the 1:250,000 ENV.RTC map series.",
+              "zone_id": "YT-RTC",
+              "zone_name": "All Registered Trapping Concessions and Group Trapping Areas (trapper's own concession area only)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "Trapping licence",
+        "Pelt sealing"
+      ],
+      "notes": "Schedule A item 14: November 1 to February 28. Pelt must be sealed by a conservation officer or designate within 15 days of the close of the season or before sale or transfer, whichever comes first (s. 20). Wolverine is dual-classified: a furbearing animal (Schedule F, Part 2) and a big game animal (Schedule F, Part 1). No certified-trap requirement (2026-2027 Summary, p. 20 device chart). The Department of Environment invites all trappers to submit whole wolverine carcasses (including heads) for population monitoring ($50 per carcass).",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Black bear",
+      "scientific_name": "Ursus americanus",
+      "scientific_name_verified": true,
+      "scientific_name_note": "Scientific name as stated in Schedule F of the Trapping Regulations (O.I.C. 1982/283).",
+      "iac_reference": "",
+      "season_status": "closed",
+      "seasons": [],
+      "permit_requirements": [],
+      "notes": "No trapping season. Black bear is a big game animal (Schedule F, Part 1 of the Trapping Regulations), not a furbearing animal, and has no open season in Schedule A. It may be hunted under a big game hunting licence (see the Yukon Hunting Regulations Summary), and a trapping licence holder may sell the pelt of a black bear legally taken by him or her (s. 15(2)). A CITES permit is required to export a black bear pelt from Canada. Do not trap.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Grizzly bear",
+      "scientific_name": "Ursus arctos",
+      "scientific_name_verified": true,
+      "scientific_name_note": "Scientific name as stated in Schedule F of the Trapping Regulations (O.I.C. 1982/283).",
+      "iac_reference": "",
+      "season_status": "closed",
+      "seasons": [],
+      "permit_requirements": [],
+      "notes": "No trapping season. Grizzly bear is a big game animal (Schedule F, Part 1), not a furbearing animal, and has no open season in Schedule A. Hunting is governed by the hunting regime (Yukon Hunting Regulations Summary); a permit is required to sell the pelt of a grizzly bear taken under a big game hunting licence. A CITES permit is required to export a grizzly bear pelt from Canada. Do not trap.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Polar bear",
+      "scientific_name": "Ursus maritimus",
+      "scientific_name_verified": true,
+      "scientific_name_note": "Scientific name as stated in Schedule F of the Trapping Regulations (O.I.C. 1982/283).",
+      "iac_reference": "",
+      "season_status": "closed",
+      "seasons": [],
+      "permit_requirements": [],
+      "notes": "No trapping season. Polar bear is a big game animal (Schedule F, Part 1), not a furbearing animal, and has no open season in Schedule A. It occurs on the Yukon North Slope, where harvest is governed by the Inuvialuit Final Agreement and the Wildlife Act hunting regime, not the Trapping Regulations. Do not trap.",
+      "county_notes": ""
+    }
+  ],
+  "verification": {
+    "confirmation_notes": "All trapping season dates cross-checked between Schedule A of the Trapping Regulations (O.I.C. 1982/283) and the season table in the Yukon Trapping Regulations Summary 2026-2027 (p. 21): the two agree on every species except the presentation of the wolf season (see known_gaps). Licence and concession fees cross-checked between Schedule B of the Regulations and the Summary (pp. 4, 6, 30): all agree except the replacement/reprint fee (see known_gaps). Trap-check intervals (5 days restraining / 7 days killing), the sealing rule (lynx, wolf, wolverine; 15 days) and the quota mechanism agree between the Regulations (ss. 5, 19, 20) and the Summary (pp. 21-22). yukon.ca states there are no regulation changes for the 2026-2027 trapping season. Relative dates computed and calendar-checked for 2026-27: 'last day of February' = February 28, 2027 (2027 is not a leap year). Scientific names are stated in Schedule F of the Regulations and are marked verified on that basis; three names use older taxonomy in the Regulation (fisher Martes pennanti, Arctic fox Alopex lagopus, mink Mustela vison) and the modern synonyms are noted in the species entries.Dec 1, 2026 verification pass completed against current official sources; corrections from that pass applied to this dataset. Dec 1, 2026 rulings pass: the replacement-fee conflict was closed by Tanner's follow-the-Regulation ruling ($2.00, Schedule B item 4; the Summary's \"Reprinted copy: Free\" is documented, not followed). The wolf season-form item was re-judged against the O.I.C. 1982/283 text: the Regulation does not state the Mar 10 split or the neck-snare-only restriction, so the item cannot be settled from the text and stands as YT's single named remainder; provisional is retained for that item alone.",
+    "known_gaps": [
+      "Standing remainder — the only one (YT stays provisional on this item alone): wolf season form. Schedule A item 12 of the Trapping Regulations (O.I.C. 1982/283) reads Nov 1–Mar 31 \"or as determined by the Minister\"; the 2026–27 Summary (p. 21) presents Nov 1–Mar 10 plus a Mar 11–31 neck-snare-only extension, and the dataset follows the Summary. The regulation text read in full for the Dec 1 pass does not itself state the Mar 10 split or the neck-snare-only restriction, and whether s. 8.2(2) firearm hunting is open Mar 11–31 is unstated in both sources — the form cannot be settled from the text, so it is carried openly rather than resolved by assumption.",
+      "Replacement fee conflict — RESOLVED by ruling (Tanner, Dec 1, 2026): Schedule B item 4 of the Trapping Regulations sets \"Replacement Licence or Concession $2.00\"; the 2026–27 Summary fee table (p. 6) lists \"Reprinted copy: Free.\" The dataset follows the Regulation ($2.00), stated in license_summary.fees; the booklet's contradiction is documented, not followed. No agency confirmation is being sought.",
+      "Consolidation currency (updated Dec 1, 2026): laws.yukon.ca still serves the Sept 30, 2021 consolidation of O.I.C. 1982/283, and yukon.ca still states no changes for 2026–27; the gap is now only that a post-2021 amendment would have to appear in a newer consolidation that does not yet exist online.",
+      "The 13 group trapping areas are not enumerated by name in any current official source (only McPherson in Schedule C).",
+      "The modelled scope of this dataset (trapping-licence seasons, devices, licensing, concessions, sealing, quotas-as-prompt) is verified-final as of Dec 1, 2026; provisional is retained only for the single wolf season-form item above (the replacement-fee conflict was resolved Dec 1, 2026 by Tanner's follow-the-Regulation ruling)."
+    ],
+    "regulation_year_confirmed": true
+  },
+  "license_url": "https://yukon.ca/en/trapping-regulations",
+  "license_vendor": "Government of Yukon, Department of Environment (Environment eServices / Environment Client ID; licences issued in person at Department of Environment offices)",
+  "regs_url": "https://yukon.ca/en/trapping-regulations",
+  "regs_kind": "page",
+  "trap_snare_rules": {
+    "title": "Trap & Snare Rules",
+    "updated": "2026-12-01",
+    "intro": "The short version of Yukon's trap and snare rules. Reminder only — verify before you trap.",
+    "sources": [
+      {
+        "label": "Yukon Trapping Regulations Summary 2026-2027",
+        "url": "https://yukon.ca/sites/default/files/env-yukon-trapping-regulations-summary.pdf"
+      },
+      {
+        "label": "Trapping Regulations, O.I.C. 1982/283 (Wildlife Act)",
+        "url": "https://laws.yukon.ca/cms/images/LEGISLATION/SUBORDINATE/1982/1982-0283/1982-0283_2.pdf"
+      },
+      {
+        "label": "See Yukon trapping rules and regulations (yukon.ca)",
+        "url": "https://yukon.ca/en/trapping-regulations"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Rules",
+        "items": [
+          "You may trap only inside the concession area your licence was issued for, and it is an offence to set traps within one kilometre of a residence without permission.",
+          "Only the listed devices are legal: a leghold trap with a jaw spread under 250 mm used solely to capture and drown muskrat, beaver, mink or otter; a snare equipped with a locking device; a modified leghold trap with a jaw spread under 250 mm used solely for fox or coyote; a mechanically powered, trigger-activated quick-kill trap that is not a leghold trap; an AIHTS-certified killing trap for beaver, fisher, marten, lynx, ermine, least weasel, otter or muskrat; and an AIHTS-certified restraining trap for beaver, lynx or wolf.",
+          "No certified trap is required for mink, coyote, red fox, Arctic fox, red squirrel or wolverine.",
+          "A trap of the same make and model made before certification still counts as certified, as long as it has not been modified.",
+          "Snares must be built to match the designs taught in recognized trapper education workshops or in the Fur Institute of Canada's Best Trapping Practices (2025).",
+          "Non-locking snares may be used only for red squirrel; neck snares for all other furbearers must have a locking device, and power-assisted neck and foot snares are permitted.",
+          "In the extended wolf season, March 11–31, the only legal device for wolves is a neck snare with a locking device.",
+          "Prohibited: traps with teeth or metal serrated edges, hooks, spring poles equipped with leghold traps, deadfall traps, leghold traps with a jaw spread over 25 cm, and certified traps whose springs or jaws have been modified.",
+          "Check a set designed to restrain an animal at least once every five days and a quick-killing set at least once every seven days; a restraining trap in a drowning set for muskrat, beaver, mink or otter counts as a killing set.",
+          "Every trap or snare must be removed or sprung on or before the last day of the open season for the target species, and it is an offence to leave snares open after the season closes — keep track of how many snares you set and where."
+        ]
+      }
+    ]
+  },
+  "warden_directory": {
+    "kind": "hotline",
+    "label": "Report a wildlife or environmental violation (TIPP line)",
+    "note": "Turn in Poachers and Polluters (TIPP) line 1-800-661-0525 - toll-free, 24 hours a day, anonymous; rewards available; report online at Yukon.ca/TIPP. Conservation Officer Services (Whitehorse): 867-667-8005; toll-free in Yukon 1-800-661-0408 ext. 8005.",
+    "url": "https://yukon.ca/TIPP"
+  },
+  "aihts": {
+    "certified_killing_traps_schedule_1": [
+      {
+        "models_approx": 26,
+        "note": "Certified killing traps required (Trapping Regulations s. 4(1)(e)). List as printed in the 2026-2027 Summary, p. 13.",
+        "species": "Beaver",
+        "models": [
+          "Bélisle Classique 330",
+          "Bélisle Super X 280",
+          "Bélisle Super X 330",
+          "B.M.I. 280 Body Gripper",
+          "B.M.I. 330 Body Gripper",
+          "B.M.I. BT 300",
+          "Bridger 330",
+          "DAM 330",
+          "Duke 280",
+          "Duke 330",
+          "Duke 330 Super Magnum",
+          "LDL C280",
+          "LDL C280 Magnum",
+          "LDL C330",
+          "LDL C330 Magnum",
+          "Rudy 280",
+          "Rudy 330",
+          "Sauvageau 1000-11F",
+          "Sauvageau 2001-8",
+          "Sauvageau 2001-11",
+          "Sauvageau 2001-12",
+          "Sauvageau 2001-14",
+          "Species-Specific 330 Dislocator Half Mag",
+          "Species-Specific 440 Dislocator Half Mag",
+          "Woodstream Oneida Victor Conibear 280",
+          "Woodstream Oneida Victor Conibear 330"
+        ],
+        "models_transcribed": true
+      },
+      {
+        "models_approx": 22,
+        "note": "Certified killing traps required (s. 4(1)(e)). Summary, p. 14.",
+        "species": "Canada lynx",
+        "models": [
+          "Bélisle Super X 280",
+          "Bélisle Super X 330",
+          "B.M.I 220 Body Gripper",
+          "B.M.I 280 Body Gripper",
+          "B.M.I 220 Magnum Body Gripper",
+          "B.M.I 280 Magnum Body Gripper",
+          "Bridger 220",
+          "Bridger 280 Mag. Body Gripper",
+          "DAM 220",
+          "DAM 330",
+          "Duke 220 Super Magnum",
+          "Duke 280",
+          "Duke 330 Super Magnum",
+          "LDL C220",
+          "LDL C220 Magnum",
+          "LDL C280 Magnum",
+          "LDL C330",
+          "LDL C330 Magnum",
+          "Rudy 330",
+          "Sauvageau 2001-8",
+          "Sauvageau 2001-11",
+          "Woodstream Oneida Victor Conibear 330"
+        ],
+        "models_transcribed": true
+      },
+      {
+        "models_approx": 18,
+        "note": "Certified killing traps required (s. 4(1)(e)). Summary, p. 14.",
+        "species": "Fisher",
+        "models": [
+          "Bélisle Super X 120",
+          "Bélisle Super X 160",
+          "Bélisle Super X 220",
+          "Duke 120 Super Magnum",
+          "DAM 220",
+          "Duke 160 Super Magnum",
+          "Duke 220 Super Magnum",
+          "Koro no 2",
+          "LDL C160 Magnum",
+          "LDL C220 Magnum",
+          "Rudy 120 Magnum",
+          "Rudy 160 Plus",
+          "Rudy 220 Plus",
+          "Sauvageau 2001-5",
+          "Sauvageau 2001-6",
+          "Sauvageau 2001-7",
+          "Sauvageau 2001-8",
+          "Sauvageau 2001-55"
+        ],
+        "models_transcribed": true
+      },
+      {
+        "models_approx": 20,
+        "note": "Certified killing traps required (s. 4(1)(e)). Summary, p. 15.",
+        "species": "Marten",
+        "models": [
+          "Bélisle Super X 120",
+          "Bélisle Super X 160",
+          "B.M.I. 126 Magnum Body Gripper",
+          "Bridger Magnum Body Gripper 155",
+          "Bridger Magnum Body Gripper 160",
+          "Duke 120 Super Magnum",
+          "Duke 160 Super Magnum",
+          "Koro no 1",
+          "Koro no 2",
+          "LDL B120 Magnum",
+          "LDL C160 Magnum",
+          "Northwoods 155",
+          "Oneida Victor Conibear 120-3 MAGNUM Stainless Steel",
+          "Rudy 120 Magnum",
+          "Rudy 160 Plus",
+          "Sauvageau C120 Magnum",
+          "Sauvageau 2001-5",
+          "Sauvageau 2001-6",
+          "Sauvageau 2001-55",
+          "KP120 (Russia)"
+        ],
+        "models_transcribed": true
+      },
+      {
+        "models_approx": 38,
+        "note": "Certified killing traps required on land (s. 4(1)(e)). Underwater, any jaw-type trap set as a submersion set is permitted. Summary, pp. 15-16.",
+        "species": "Muskrat (on land)",
+        "models": [
+          "Bélisle Super X 110",
+          "Bélisle Super X 120",
+          "B.M.I 120 Body Gripper",
+          "B.M.I 120 Body Gripper Magnum",
+          "B.M.I 126 Body Gripper Magnum",
+          "Bridger 120",
+          "Bridger 120 Mag. Body Gripper",
+          "Bridger 155 Mag. Body Gripper",
+          "CONV 110 SS CAN (Holland)",
+          "Duke 120",
+          "Duke 120 Super Magnum",
+          "FMB 110 SS (Holland)",
+          "FMB 150 SS (Holland)",
+          "FS-110 SS (Holland)",
+          "HZ-110 Stainless Steel (Holland)",
+          "Koro Muskrat Trap",
+          "Koro Large Rodent Double spring",
+          "KT-140 (Russia)",
+          "LDL B120",
+          "LDL B120 Magnum",
+          "Oneida Victor 120 Stainless Steel",
+          "Oneida Victor Conibear 110-3 Stainless Steel",
+          "Oneida Victor Conibear 110-3 MAGNUM Stainless Steel",
+          "Oneida Victor Conibear 120-3 Stainless Steel",
+          "Oneida Victor Conibear 120-3 MAGNUM Stainless Steel",
+          "Ouell 411-180",
+          "Ouell RM",
+          "Rudy 110",
+          "Rudy 120",
+          "Rudy 120 Magnum",
+          "Sauvageau 2001-5",
+          "Sauvageau C120 Magnum",
+          "Sauvageau C120 Reverse Bend",
+          "Triple M",
+          "WCS Tube Trap Int’l",
+          "WCS SHORTY Tube Trap",
+          "Woodstream Oneida Victor Conibear 110",
+          "Woodstream Oneida Victor Conibear 120"
+        ],
+        "models_transcribed": true
+      },
+      {
+        "models_approx": 20,
+        "note": "Certified killing traps required (s. 4(1)(e)). Summary, p. 17.",
+        "species": "River otter",
+        "models": [
+          "Bélisle Super X 220",
+          "Bélisle Super X 280",
+          "Bélisle Super X 330",
+          "Bridger Magnum Body Gripper 280",
+          "DAM 220",
+          "DAM 330",
+          "Duke 220 Super Magnum",
+          "Duke 330 Super Magnum",
+          "LDL C220",
+          "LDL C220 Magnum",
+          "LDL C280 Magnum",
+          "Rudy 220 Plus",
+          "Rudy 280",
+          "Rudy 330",
+          "Sauvageau 2001-8",
+          "Sauvageau 2001-11",
+          "Sauvageau 2001-12",
+          "Woodstream Oneida Victor Conibear 220",
+          "Woodstream Oneida Victor Conibear 280",
+          "Woodstream Oneida Victor Conibear 330"
+        ],
+        "models_transcribed": true
+      },
+      {
+        "models_approx": 27,
+        "note": "Certified killing traps required for ermine and least weasel (s. 4(1)(e)); the Summary's list is headed 'Weasel/Ermine'. Summary, pp. 17-18.",
+        "species": "Weasel/ermine",
+        "models": [
+          "Bélisle Super X 110",
+          "Bélisle Super X 120",
+          "B.M.I 60",
+          "B.M.I 120 Body Gripper Magnum",
+          "B.M.I 126 Body Gripper Magnum",
+          "Bridger 120",
+          "Bridger 120 Mag Body Gripper",
+          "Bridger 155 Mag Body Gripper",
+          "Duke 120 Super Magnum",
+          "Koro Muskrat Trap",
+          "Koro Rodent Trap",
+          "Koro Large Rodent Double spring",
+          "KT-140 (Russia)",
+          "LDL B120 Magnum",
+          "Ouell 411-180",
+          "Ouell 3-10",
+          "Ouell RM",
+          "Rudy 120 Magnum",
+          "Sauvageau C120 Magnum",
+          "Sauvageau C120 Reverse Bend",
+          "Sauvageau 2001-5",
+          "Triple M",
+          "Victor Rat Trap",
+          "WCS Tube Trap Int’l",
+          "WCS SHORTY Tube Trap",
+          "Woodstream Oneida Victor Conibear 110",
+          "Woodstream Oneida Victor Conibear 120"
+        ],
+        "models_transcribed": true
+      }
+    ],
+    "certified_restraining_traps_schedule_2": [
+      {
+        "models_approx": 6,
+        "note": "Cage traps only. Summary, p. 18.",
+        "species": "Beaver (cage traps)",
+        "models": [
+          "Breathe Easy Live Beaver trap",
+          "Comstock 12 x 18 x 39 Swin Through Beaver Cage [printed “Swin” — sic; Québec's certified list gives the same trap as “Cage Comstock 12 x 18 x 39 Swim Through”]",
+          "Dam Beaver Live Beaver Trap",
+          "Ezee Set Live Beaver Trap",
+          "Hancock Live Beaver Trap",
+          "Koro “Klam” Live Beaver Trap"
+        ],
+        "models_transcribed": true
+      },
+      {
+        "models_approx": 5,
+        "note": "Certified restraining traps required (s. 4(1)(f)): foot snares and specified soft-catch leghold configurations. Summary, p. 18.",
+        "species": "Canada lynx",
+        "models": [
+          "Bélisle Footsnare #6",
+          "Bélisle Sélectif",
+          "Oneida Victor #3 Soft Catch equipped with 2 coil springs",
+          "Oneida Victor #3 Soft Catch equipped with 4 coil springs",
+          "Oneida Victor #3 equipped with at least 8mm thick, non-offset steel jaws, 4 coil springs and an anchoring swivel centre mounted on a base plate"
+        ],
+        "models_transcribed": true
+      },
+      {
+        "models_approx": 14,
+        "note": "Certified restraining traps required (s. 4(1)(f)). Summary, p. 19.",
+        "species": "Wolf",
+        "models": [
+          "Bélisle Footsnare #8",
+          "BFV Beer no 1 PLUS",
+          "Bridger Alaskan #5 Offset and Laminated Jaws",
+          "Bridger Alaskan #5 Rubber Jaws",
+          "Bridger Brawn no 9 Rubber Jaws",
+          "Duke Pro Series 850-OS",
+          "LAY 76 Laminated",
+          "Livestock Protection EZ Grip No. 7",
+          "MB 750 Alaskan OS (3/8’)",
+          "Muskwa no 9 Laminated Offset",
+          "Oneida Victor #3 Soft Catch equipped with 4 coil springs, a minimum 8mm thick base plate and an anchoring swivel mounted on this base plate.",
+          "Rudy Red Wolf 4 ½",
+          "Rudy Red Wolf CS",
+          "X TREME Wolf"
+        ],
+        "models_transcribed": true
+      }
+    ],
+    "models_note": "Yukon has no trap schedules of its own: the Trapping Regulations impose certified-trap requirements by reference to the AIHTS, and the 2026-2027 Trapping Regulations Summary (pp. 13-19) reproduces the Fur Institute of Canada certified trap list of July 22, 2026. Model lists are transcribed in full from that list. Certification does not mean a model is still manufactured - check the current FIC list at fur.ca before relying on any model.",
+    "models_transcribed": true,
+    "no_certified_trap_required": [
+      "American mink",
+      "Arctic fox",
+      "Coyote",
+      "Red fox",
+      "Red squirrel",
+      "Wolverine"
+    ],
+    "note": "Yukon implements the Agreement on International Humane Trapping Standards (AIHTS, 1997) directly in the Trapping Regulations: s. 4(1)(e) requires AIHTS-certified killing traps for beaver, fisher, marten, lynx, ermine, least weasel, otter and muskrat, and s. 4(1)(f) requires AIHTS-certified restraining traps for beaver, lynx and wolf. The Fur Institute of Canada administers trap testing and certification in Canada. yukon.ca lists 9 Yukon species under the AIHTS (beaver, coyote, ermine/weasel, fisher, lynx, marten, muskrat, otter, wolf), but the Regulations impose no certified-trap requirement for coyote.",
+    "regulation_url": "https://laws.yukon.ca/cms/images/LEGISLATION/SUBORDINATE/1982/1982-0283/1982-0283_2.pdf",
+    "source_updated": "2026-07-22",
+    "source_url": "https://fur.ca/wp-content/uploads/2026/07/CertifiedTrapsList_FIC_July-22-2026-_EN.pdf",
+    "trap_rules": [
+      "Only the devices listed in Trapping Regulations s. 4(1) may be used: (a) a leghold trap with a jaw spread less than 250 mm used solely to capture and drown muskrat, beaver, mink or otter; (b) a snare equipped with a locking device; (c) a modified leghold trap with a jaw spread less than 250 mm used solely to capture fox or coyote; (d) a mechanically powered, trigger-activated quick-kill trap that is not a leghold trap; (e) for beaver, fisher, marten, lynx, ermine, least weasel, otter or muskrat, a killing trap certified under the AIHTS; (f) for beaver, lynx or wolf, a restraining trap certified under the AIHTS.",
+      "Extended wolf season, March 11-31: only a neck snare equipped with a locking device is a permissible device for wolves (s. 4(1)(b.1)).",
+      "Non-locking snares may be used only for red squirrel (s. 4(4)). Neck snares for all other furbearing animals must have a locking device; power-assisted neck and foot snares are permitted devices (2026-2027 Summary, pp. 11-12, 20).",
+      "Prohibited devices: traps with teeth or metal serrated edges; hooks; spring poles equipped with leghold traps (s. 4(5)); dead fall traps (they do not meet the legal definition of a quick-kill trap); leghold traps with a jaw spread of more than 25 cm; certified traps whose springs or jaws have been modified in any way (Summary, p. 12).",
+      "Trap checks (s. 5): a set designed to restrain an animal must be visually inspected, and any captured animal removed, at intervals of not more than 5 days; a quick-killing set at intervals of not more than 7 days. A restraining trap in a drowning set for muskrat, beaver, mink or otter is classified as a killing set. Every trap or snare must be removed or sprung on or before the last day of the open season for the target species (s. 5(1)).",
+      "An identical trap (same make and model) manufactured before certification is still considered a certified trap and is legal to use, provided the trap has not been modified (Summary, p. 11). Trappers receive three years' notice of new certified-trap requirements.",
+      "It is an offence to set traps within one kilometre of a residence without permission (Summary, pp. 21, 25), and to trap anywhere except inside the concession area for which the trapper's licence was issued.",
+      "No person shall hunt a furbearing animal with a shotgun (s. 4(2)). A rimfire rifle may be used to kill any furbearing animal held in a legally set trap or snare (s. 8.2(3); Summary, p. 26).",
+      "Snares must be constructed to match the designs taught in recognized trapper education workshops or in the Fur Institute of Canada's Best Trapping Practices (2025) (2026–27 Summary p. 12)."
+    ]
+  },
+  "french_required": false,
+  "canada_only": {
+    "aihts": {
+      "canada_wide": "AIHTS in force in Canada since 1 June 1999 (Canada, the EU and Russia are parties; the US is not a party). FIC-certified traps mandatory per Phase 1 lists - killing traps: beaver, Canada lynx & bobcat, fisher, marten, muskrat (on land and underwater), otter, raccoon, weasels/ermine; restraining traps: beaver (cage), bobcat, Canada lynx, raccoon, wolf. Conventional steel-jawed leghold restraining traps on land are effectively banned for AIHTS species. Killing neck snares are NOT AIHTS traps and are not FIC-certified; provinces regulate snares separately.",
+      "jurisdiction_specific": "Yukon summary states expressly that identical pre-certification trap models generally remain usable if unmodified."
+    },
+    "check_interval": {
+      "live_holding": "Restraining sets: every 5 days.",
+      "killing": "Killing sets: every 7 days.",
+      "note": null
+    },
+    "tenure": "Trapping concessions - exclusive commercial trapping areas; a person may hold only one. First concession is a 1-year probationary term (renewable up to twice), then a 5-year full term. Two group areas are named in Schedule C — the McPherson Group Trapping Area and the North Slope Group Trapping Area — where trapper's licences may be issued to the non-resident harvesters named in Schedule C.",
+    "trap_id_requirement": "None found - no trap owner-ID marking requirement in the sources searched (follow-up pass, Nov 17); identification runs through licence/tenure and pelt seals instead. Trapper name/licence/concession numbers are required with submitted carcasses and for pelt sealing, not on traps.",
+    "royalty": "None - the 2026-27 Trapping Regulations Summary requires an export permit for pelts leaving Yukon but charges no royalty (Yukon royalties abolished 1978, per a secondary source).",
+    "nuisance_route": "None found - only defence-of-life/property self-help (Wildlife Act ss. 86-88; defence kills of big game, lynx, fox, wolverine or specially protected wildlife must be reported to a Conservation Officer ASAP). No permit, licence or program authorizing paid problem-wildlife trapping was found.",
+    "harvest_reporting_and_sealing": "All lynx, wolf and wolverine pelts must have a metal seal secured by a conservation officer/designate by the earlier of 15 days after season close or before sale/transfer. Trappers in named areas are contacted to submit lynx carcasses; all trappers are invited to submit whole wolverine carcasses."
+  }
+}

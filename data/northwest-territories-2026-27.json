@@ -1,0 +1,2597 @@
+{
+  "schema_version": "1.1",
+  "state": "NT",
+  "state_name": "Northwest Territories",
+  "season_year": "2026-27",
+  "provisional": false,
+  "retrieved_at": "2026-12-01",
+  "disclaimer": "Reminder reference only - NOT legal authority. Season dates, zones, and limits are set by territorial regulation and can change. Always verify current regulations with the Government of the Northwest Territories, Environment and Climate Change. Trapping in the NWT is governed by the Wildlife Act, S.N.W.T. 2013, c. 30 and the Trapping Regulations continued under it. Aboriginal and treaty harvest rights and land-claim settlement-area rules also apply under territorial law.",
+  "sources": [
+    {
+      "id": "nt-summary-2021-22",
+      "notes": "The regulator's own published summary of the hunting and trapping regulations, including the 'Fur Trappers Only' season tables (pp. 53-55) and the wolf/wolverine 'Fur Trappers Only' subsections. States it is not a legal document. The copy read is byte-identical (MD5 verified) to the file ECC currently serves on its website — it remains the newest edition GNWT posts online as of retrieval. All season dates in this dataset come from this document. Read 2026-11-15.",
+      "title": "Northwest Territories Summary of Hunting and Trapping Regulations, July 1, 2021 - June 30, 2022 (GNWT)",
+      "type": "agency_summary",
+      "url": "https://www.gov.nt.ca/sites/ecc/files/resources/enr_hunting_and_trapping_summary-en-web.pdf"
+    },
+    {
+      "id": "nt-ecc-trapping-page",
+      "notes": "Rights-based harvest (no licence, no set seasons in the traditional area), Special Harvester Licence, registered trapping areas, land-claim exclusivity lists, GMVF/AIHTS compliance, pelt-wastage list, 72-hour live-hold trap check, ECC regional office phone numbers. Read 2026-11-15.",
+      "title": "Trapping in the Northwest Territories (GNWT Environment and Climate Change)",
+      "type": "agency_page",
+      "url": "https://www.gov.nt.ca/ecc/en/trapping-northwest-territories"
+    },
+    {
+      "id": "nt-wildlife-act-2013",
+      "notes": "S.N.W.T. 2013, c. 30; in force November 28, 2014 (ss. 46-48 in force January 1, 2020). s. 17 rights exception; s. 45(1) trapping authorization (GHL, SHL or permit). Full text could not be extracted this session (NWT Justice site migration; CanLII blocked) — provisions verified through GNWT publications and the Act's published structure. See known_gaps.",
+      "title": "Wildlife Act, S.N.W.T. 2013, c. 30",
+      "type": "statute",
+      "url": "https://www.justice.gov.nt.ca/en/browse/lawsandlegislation/"
+    },
+    {
+      "id": "nt-trapping-regulations",
+      "notes": "The Trapping Regulations (R-023-92, under the Wildlife Act) carry the seasons, bag limits, tag requirements and conditions for licensed (GHL) trappers. The consolidated text was obtained Dec 1, 2026 (Wave 4): a Wayback Machine snapshot of the Department of Justice's own file (wildlife.r12.pdf) — office consolidation prepared by the Legislation Division, Nov. 6, 2019, with an amendment list running to R-092-2019 (the last amendment; R-098-2018 also amended — the earlier “no amendment after R-008-2017” record was wrong). Retained as a PDF in the completion research folder and read in full: all 40 dataset season rows diffed against Schedule A with zero mismatches; s. 3 confirms the 72-hour live-hold trap check; Schedule C carries Fort Good Hope (S/GT/01) as the only Registered Group Trapping Area.",
+      "title": "Trapping Regulations (under the Wildlife Act)",
+      "type": "regulation",
+      "url": "https://www.justice.gov.nt.ca/en/browse/lawsandlegislation/"
+    },
+    {
+      "id": "nt-fees-regulations",
+      "notes": "Wildlife Fees Regulations, R-114-2014. Items verified: registered trapping area licence $24 (item 22); registered group trapping area membership — no fee (item 23); SHL authorization to trap furbearers $24 (item 24); wildlife export permit — no fee (item 25); small game authorization $24/$48/$119; fur dealer licence $475 / renewal $238. The General Hunting Licence fee item was not captured — see known_gaps.",
+      "title": "Wildlife Fees Regulations, R-114-2014",
+      "type": "regulation",
+      "url": "https://www.justice.gov.nt.ca/en/browse/lawsandlegislation/"
+    },
+    {
+      "id": "nt-zones-regulations",
+      "notes": "Wildlife Management Zones and Areas Regulations, R.R.N.W.T. 1990, c. W-15 (incl. amendments to R-069-2022, per InforMEA). Establishes the six wildlife management zones (D, G, I, R, S, U) and the coded species management areas (e.g. I/LX/01 lynx, I/WF/01-05 wolf, R/TC/01). Schedule text not extracted this session — zone letters and area codes are as published in the GNWT Summary; legal names/boundaries unverified. See known_gaps.",
+      "title": "Wildlife Management Zones and Areas Regulations, R.R.N.W.T. 1990, c. W-15",
+      "type": "regulation",
+      "url": "https://www.informea.org/en/content/legislation/wildlife-management-zones-and-areas-regulations-rrnwt-1990-c-w-15"
+    },
+    {
+      "id": "nt-species-at-risk",
+      "notes": "GNWT species-at-risk statuses: polar bear listed Special Concern under the Species at Risk (NWT) Act (2021); grizzly bear assessed Special Concern, no territorial listing; wolverine assessed Not At Risk (2014), no territorial listing (federally Special Concern). Latin names for polar bear and wolverine as stated in this guide. Read 2026-11-15.",
+      "title": "Species at Risk in the Northwest Territories (GNWT ECC, 2024 edition) / NWT Species at Risk",
+      "type": "agency_guide",
+      "url": "https://www.nwtspeciesatrisk.ca/en/our-species-risk"
+    },
+    {
+      "id": "fic-certified-traps",
+      "notes": "National AIHTS certified-trap list maintained by the Fur Institute of Canada — the list the NWT points trappers to; the NWT publishes no territorial schedules equivalent to Ontario's. Updated July 22, 2026.",
+      "title": "Fur Institute of Canada — Certified Traps list (AIHTS)",
+      "type": "certification_list",
+      "url": "https://fur.ca/wp-content/uploads/2026/07/CertifiedTrapsList_FIC_July-22-2026-_EN.pdf"
+    },
+    {
+      "id": "nt-ecc-hunting-page",
+      "notes": "ECC hunting services hub (licences, fees, tags, education, land-claim considerations). Also confirms ECC's five administrative regions (Beaufort Delta, Sahtu, Dehcho, North Slave, South Slave) and that future editions of the Summary of Hunting & Trapping Regulations are in preparation. Read 2026-11-15.",
+      "title": "Hunting in the NWT (GNWT Environment and Climate Change)",
+      "type": "agency_page",
+      "url": "https://www.gov.nt.ca/ecc/en/services/hunting-nwt"
+    }
+  ],
+  "license_summary": {
+    "certified_traps": "Only AIHTS-certified traps may be used in the NWT: the GNWT Summary states it is unlawful for any person to use traps not listed in the regulations, and that only certified traps listed under the Agreement on International Humane Trapping Standards may be used. See the certified-trap lists shown for this province.",
+    "export": "A wildlife export permit is required to export wildlife from the NWT (no fee under the Fees Regulations); non-residents require one for big game. A federal CITES export permit is required to export CITES-listed species (including wolf, lynx and otter) from Canada.",
+    "fees_not_verified": "RESOLVED Dec 1, 2026: no fee is prescribed for a General Hunting Licence (GHL) in the Wildlife Fees Regulations R-114-2014 Schedule (office consolidation incl. amendments to R-051-2022, read in full Dec 1, 2026) — the Schedule prices authorizations, tags and harvest fees and contains no GHL fee item.",
+    "fees_verified": "From the Wildlife Fees Regulations, R-114-2014 (consolidation): registered trapping area licence $24; membership in a registered group trapping area — no fee; authorization to trap furbearers under a Special Harvester Licence $24; small game authorization on a hunting licence $24 (resident/SHL), $48 (non-resident), $119 (non-resident alien); wildlife export permit — no fee; fur dealer licence $475, renewal $238. The wolf tag fee is nil for every licence class (Fees Schedule item 14).",
+    "gmvf_program": "The Genuine Mackenzie Valley Fur (GMVF) program markets NWT wild fur, complies with the AIHTS, and takes fur in through Renewable Resource Officers. The GNWT also publishes an annual NWT Trapper's calendar and a GMVF Trapper Education Manual.",
+    "harvest_reporting": "No Ontario-style mandatory season-end harvest report appears in published GNWT material. ECC runs carcass and sample collections and GMVF fur is submitted through Renewable Resource Officers; whether a formal trapper harvest-reporting duty exists in the Trapping Regulations is not stated in published material.",
+    "hunter_education": "As of January 1, 2020, all resident and non-resident hunters must complete Hunter Education training before being issued a hunting licence in the NWT, unless exempt under the regulations (GNWT Summary).",
+    "land_claims": "Land-claim settlement regions layer over territorial law: the Inuvialuit Settlement Region, Gwich'in Settlement Area, Sahtu Settlement Area, Tłı̨chǫ lands, and the Dehcho (no final agreement). A licensed trapper may not harvest the following without permission from the land-claim organization: ground squirrel, red squirrel, marmot and hare in the Inuvialuit Settlement Region; ground squirrel, red squirrel and marmot in the Gwich'in Settlement Area; red squirrel and marmot in the Sahtu Settlement Area; woodchuck and red squirrel on Tłı̨chǫ lands (ECC). Co-management boards (WMAC, Gwich'in Renewable Resources Board, Sahtu Renewable Resources Board, Wek'èezhı̀ı Renewable Resources Board) and local Hunters and Trappers Committees / Renewable Resources Councils recommend or set conditions that the territorial regulation alone does not show.",
+    "licence_types": "General Hunting Licence (GHL) — an Aboriginal person who is a member or eligible to be a member of an NWT organization listed in the regulations; Resident Hunting Licence (Canadian citizen or landed immigrant resident in the NWT for 12 continuous months); Non-resident and Non-resident Alien Hunting Licences; Special Harvester Licence (SHL). Wildlife Act s. 45(1): no person shall trap furbearers unless authorized by a general hunting licence, a special harvester licence or a permit — subject to the s. 17 rights exception.",
+    "registered_trapping_areas": "Registered trapping areas and registered group trapping areas carry exclusive trapping rights for the holder or members. Several Summary season rows are specific to the Fort Good Hope Registered Group Trapping Area (FGH RGTA) and are shown as their own season rows.",
+    "rights_based_harvest": "A person exercising an Aboriginal or treaty right needs NO licence to trap in their traditional area, and there are NO set trapping seasons for rights-based harvest in the harvester's traditional use area (ECC). The 'AH' season rows reproduce the GNWT Summary's Jul 1 - Jun 30 spans for Aboriginal harvesters: they record the ABSENCE of a closed season, not a territorial open season. One exception: lynx — the Summary gives Aboriginal harvesters a set season (Nov 15 - Apr 15) in area I/LX/01 only.",
+    "season_housekeeping": "Trapping equipment must not be set before the first day of a season and must be removed or rendered harmless by the last day of the season (GNWT Summary, fur-trapper rules).",
+    "special_harvester_licence": "An SHL can be issued to a person who does not have Aboriginal harvesting rights in an area but is supporting an Indigenous family, living a subsistence lifestyle, or given permission to trap or harvest more than a Resident, Non-resident or General Hunting Licence allows. An SHL cannot be used outside the seasons, limits or conditions applicable to Aboriginal harvesters under the Big Game Hunting, Small Game Hunting and Trapping Regulations. All SHLs expire June 30 following the date of issue.",
+    "trap_check": "Live-hold traps must be inspected at least once every 72 hours — Trapping Regulations (R-023-92), s. 3 (regulation text read in full Dec 1, 2026; the provision speaks to live hold traps). No check interval for killing traps is set in the Trapping Regulations as read.",
+    "wastage": "It is an offence to waste the pelt of bear*, beaver*, coyote, ermine (stoat), fisher, fox, least weasel, lynx, marten, mink, muskrat*, otter, skunk, wolf or wolverine. *Bear, beaver and muskrat pelts may be discarded where the animal was harvested for meat."
+  },
+  "species": [
+    {
+      "common_name": "Beaver",
+      "scientific_name": "Castor canadensis",
+      "scientific_name_verified": false,
+      "scientific_name_note": "Standard accepted scientific name.",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No territorial bag limit. This season covers Aboriginal harvesters in their traditional area: rights-based harvest under s. 17 of the Wildlife Act and the land claims is not subject to set territorial seasons or bag limits. It is NOT a territorial open season.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-06-30",
+          "continuous_open": true,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "Rights-based harvest: this season records Aboriginal harvest rights — it is NOT a territorial season open to all trappers.",
+          "open_date": "2026-07-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-06-05",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-10-20",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "registered_group_trapping_area",
+              "note": "Fort Good Hope Registered Group Trapping Area — exclusive group trapping area in Zone S (Sahtu).",
+              "zone_id": "FGH RGTA",
+              "zone_name": "Fort Good Hope Registered Group Trapping Area"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-05-15",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-10-15",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-05-31",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-10-15",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "Excludes area R/TC/01.",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "General hunting licence",
+        "Aboriginal or treaty right",
+        "Registered group trapping area"
+      ],
+      "notes": "Beaver pelts may be discarded where the animal was harvested for meat (wastage exception).",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Coyote",
+      "scientific_name": "Canis latrans",
+      "scientific_name_verified": false,
+      "scientific_name_note": "Standard accepted scientific name.",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No territorial bag limit. This season covers Aboriginal harvesters in their traditional area: rights-based harvest under s. 17 of the Wildlife Act and the land claims is not subject to set territorial seasons or bag limits. It is NOT a territorial open season.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-06-30",
+          "continuous_open": true,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "Rights-based harvest: this season records Aboriginal harvest rights — it is NOT a territorial season open to all trappers.",
+          "open_date": "2026-07-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-31",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "No General Hunting Licence (GHL) trapping season is published for Zones G or I.",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "Excludes area R/TC/01.",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "General hunting licence",
+        "Aboriginal or treaty right",
+        "Registered group trapping area"
+      ],
+      "notes": "Coyote is a furbearer in the NWT table (unlike Ontario, where it is small game). No CITES permit is required for coyote.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Ermine",
+      "scientific_name": "Mustela erminea",
+      "scientific_name_verified": false,
+      "scientific_name_note": "Standard accepted scientific name.",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No territorial bag limit. This season covers Aboriginal harvesters in their traditional area: rights-based harvest under s. 17 of the Wildlife Act and the land claims is not subject to set territorial seasons or bag limits. It is NOT a territorial open season.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-06-30",
+          "continuous_open": true,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "Rights-based harvest: this season records Aboriginal harvest rights — it is NOT a territorial season open to all trappers.",
+          "open_date": "2026-07-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-15",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-10-15",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "registered_group_trapping_area",
+              "note": "Fort Good Hope Registered Group Trapping Area — exclusive group trapping area in Zone S (Sahtu).",
+              "zone_id": "FGH RGTA",
+              "zone_name": "Fort Good Hope Registered Group Trapping Area"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-15",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "Excludes area R/TC/01.",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "General hunting licence",
+        "Aboriginal or treaty right",
+        "Registered group trapping area"
+      ],
+      "notes": "Ermine (stoat) is named in the Wildlife Act wastage list. Whether these seasons extend to least weasel is not stated in territorial sources — least weasel is shown as closed (see Least weasel).",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Fisher",
+      "scientific_name": "Pekania pennanti",
+      "scientific_name_verified": false,
+      "scientific_name_note": "Standard accepted scientific name.",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No territorial bag limit. This season covers Aboriginal harvesters in their traditional area: rights-based harvest under s. 17 of the Wildlife Act and the land claims is not subject to set territorial seasons or bag limits. It is NOT a territorial open season.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-06-30",
+          "continuous_open": true,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "Rights-based harvest: this season records Aboriginal harvest rights — it is NOT a territorial season open to all trappers.",
+          "open_date": "2026-07-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-15",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "Excludes area R/TC/01.",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "General hunting licence",
+        "Aboriginal or treaty right",
+        "Registered group trapping area"
+      ],
+      "notes": "",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Fox",
+      "scientific_name": "Vulpes vulpes",
+      "scientific_name_verified": false,
+      "scientific_name_note": "Standard accepted scientific name.",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No territorial bag limit. This season covers Aboriginal harvesters in their traditional area: rights-based harvest under s. 17 of the Wildlife Act and the land claims is not subject to set territorial seasons or bag limits. It is NOT a territorial open season.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-06-30",
+          "continuous_open": true,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "Rights-based harvest: this season records Aboriginal harvest rights — it is NOT a territorial season open to all trappers.",
+          "open_date": "2026-07-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-15",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "registered_group_trapping_area",
+              "note": "Fort Good Hope Registered Group Trapping Area — exclusive group trapping area in Zone S (Sahtu).",
+              "zone_id": "FGH RGTA",
+              "zone_name": "Fort Good Hope Registered Group Trapping Area"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-04-15",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "Excludes area R/TC/01.",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-02-28",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "General hunting licence",
+        "Aboriginal or treaty right",
+        "Registered group trapping area"
+      ],
+      "notes": "The territory lists fox seasons under 'Fox' generally; these dates are published against red fox. Check with the regional office whether Arctic fox is covered the same way.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Lynx",
+      "scientific_name": "Lynx canadensis",
+      "scientific_name_verified": false,
+      "scientific_name_note": "Standard accepted scientific name.",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No territorial bag limit. This season covers Aboriginal harvesters in their traditional area: rights-based harvest under s. 17 of the Wildlife Act and the land claims is not subject to set territorial seasons or bag limits. It is NOT a territorial open season.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-04-15",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "Unlike the year-round rights-based pattern for other species, the AH lynx season applies only in area I/LX/01 (Nov 15 - Apr 15); no AH lynx season is published for any other zone.",
+          "open_date": "2026-11-15",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_area",
+              "note": "Area I/LX/01 (Inuvialuit lynx management area) — the ONLY area where the Summary gives Aboriginal harvesters a set lynx season; it is not year-round.",
+              "zone_id": "I/LX/01",
+              "zone_name": "Zone I, Lynx Management Area I/LX/01"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-15",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "registered_group_trapping_area",
+              "note": "Fort Good Hope Registered Group Trapping Area — exclusive group trapping area in Zone S (Sahtu).",
+              "zone_id": "FGH RGTA",
+              "zone_name": "Fort Good Hope Registered Group Trapping Area"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-15",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "Excludes area R/TC/01.",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-04-15",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "Excludes area I/LX/01.",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "General hunting licence",
+        "Aboriginal or treaty right",
+        "Registered group trapping area"
+      ],
+      "notes": "Canada lynx. CITES-listed: a federal CITES export permit is required to export lynx pelts from Canada.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Marten",
+      "scientific_name": "Martes americana",
+      "scientific_name_verified": false,
+      "scientific_name_note": "Standard accepted scientific name.",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No territorial bag limit. This season covers Aboriginal harvesters in their traditional area: rights-based harvest under s. 17 of the Wildlife Act and the land claims is not subject to set territorial seasons or bag limits. It is NOT a territorial open season.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-06-30",
+          "continuous_open": true,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "Rights-based harvest: this season records Aboriginal harvest rights — it is NOT a territorial season open to all trappers.",
+          "open_date": "2026-07-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-05",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-10-25",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "registered_group_trapping_area",
+              "note": "Fort Good Hope Registered Group Trapping Area — exclusive group trapping area in Zone S (Sahtu).",
+              "zone_id": "FGH RGTA",
+              "zone_name": "Fort Good Hope Registered Group Trapping Area"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-02-28",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-10-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-02-28",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "Excludes area R/TC/01.",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-15",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "General hunting licence",
+        "Aboriginal or treaty right",
+        "Registered group trapping area"
+      ],
+      "notes": "American marten — the backbone species of the Mackenzie Valley fur trade and the Genuine Mackenzie Valley Fur program.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Mink",
+      "scientific_name": "Neogale vison",
+      "scientific_name_verified": false,
+      "scientific_name_note": "Standard accepted scientific name.",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No territorial bag limit. This season covers Aboriginal harvesters in their traditional area: rights-based harvest under s. 17 of the Wildlife Act and the land claims is not subject to set territorial seasons or bag limits. It is NOT a territorial open season.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-06-30",
+          "continuous_open": true,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "Rights-based harvest: this season records Aboriginal harvest rights — it is NOT a territorial season open to all trappers.",
+          "open_date": "2026-07-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-05",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-10",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "registered_group_trapping_area",
+              "note": "Fort Good Hope Registered Group Trapping Area — exclusive group trapping area in Zone S (Sahtu).",
+              "zone_id": "FGH RGTA",
+              "zone_name": "Fort Good Hope Registered Group Trapping Area"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-02-28",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "Excludes area R/TC/01.",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "General hunting licence",
+        "Aboriginal or treaty right",
+        "Registered group trapping area"
+      ],
+      "notes": "American mink (formerly Mustela vison / Neovison vison).",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Muskrat",
+      "scientific_name": "Ondatra zibethicus",
+      "scientific_name_verified": false,
+      "scientific_name_note": "Standard accepted scientific name.",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No territorial bag limit. This season covers Aboriginal harvesters in their traditional area: rights-based harvest under s. 17 of the Wildlife Act and the land claims is not subject to set territorial seasons or bag limits. It is NOT a territorial open season.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-06-30",
+          "continuous_open": true,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "Rights-based harvest: this season records Aboriginal harvest rights — it is NOT a territorial season open to all trappers.",
+          "open_date": "2026-07-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-06-15",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "registered_group_trapping_area",
+              "note": "Fort Good Hope Registered Group Trapping Area — exclusive group trapping area in Zone S (Sahtu).",
+              "zone_id": "FGH RGTA",
+              "zone_name": "Fort Good Hope Registered Group Trapping Area"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-06-15",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-10-15",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-05-31",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-10-15",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-06-10",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-10-15",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "Excludes area R/TC/01.",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "General hunting licence",
+        "Aboriginal or treaty right",
+        "Registered group trapping area"
+      ],
+      "notes": "Spring muskrat trapping runs into June — the longest furbearer seasons in the territory. Muskrat pelts may be discarded where the animal was harvested for meat (wastage exception).",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Otter",
+      "scientific_name": "Lontra canadensis",
+      "scientific_name_verified": false,
+      "scientific_name_note": "Standard accepted scientific name.",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No territorial bag limit. This season covers Aboriginal harvesters in their traditional area: rights-based harvest under s. 17 of the Wildlife Act and the land claims is not subject to set territorial seasons or bag limits. It is NOT a territorial open season.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-06-30",
+          "continuous_open": true,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "Rights-based harvest: this season records Aboriginal harvest rights — it is NOT a territorial season open to all trappers.",
+          "open_date": "2026-07-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-02-28",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "registered_group_trapping_area",
+              "note": "Fort Good Hope Registered Group Trapping Area — exclusive group trapping area in Zone S (Sahtu).",
+              "zone_id": "FGH RGTA",
+              "zone_name": "Fort Good Hope Registered Group Trapping Area"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-02-28",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "Excludes area R/TC/01.",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "General hunting licence",
+        "Aboriginal or treaty right",
+        "Registered group trapping area"
+      ],
+      "notes": "North American river otter. CITES-listed: a federal CITES export permit is required to export otter pelts from Canada.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Wolf",
+      "scientific_name": "Canis lupus",
+      "scientific_name_verified": false,
+      "scientific_name_note": "Standard accepted scientific name.",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No territorial bag limit. This season covers Aboriginal harvesters in their traditional area: rights-based harvest under s. 17 of the Wildlife Act and the land claims is not subject to set territorial seasons or bag limits. It is NOT a territorial open season.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-06-30",
+          "continuous_open": true,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "Rights-based harvest: this season records Aboriginal harvest rights — it is NOT a territorial season open to all trappers.",
+          "open_date": "2026-07-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-05-31",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "Trapping row from the wolf chapter's 'Fur Trappers Only' subsection. Wolf is ALSO big game in the NWT: separate hunting seasons and tag rules under the Big Game Hunting Regulations are not covered here.",
+          "open_date": "2026-08-15",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "registered_group_trapping_area",
+              "note": "Fort Good Hope Registered Group Trapping Area — exclusive group trapping area in Zone S (Sahtu).",
+              "zone_id": "FGH RGTA",
+              "zone_name": "Fort Good Hope Registered Group Trapping Area"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "Excludes wolf management areas I/WF/01 to I/WF/05, where wolf is managed under the big-game tables.",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "Excludes area R/TC/01.",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "General hunting licence",
+        "Aboriginal or treaty right",
+        "Registered group trapping area"
+      ],
+      "notes": "Gray wolf. Dual status: furbearer for trappers, big game ('Carnivores') for hunters. A federal CITES export permit is required to export wolf pelts/hides from Canada.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Wolverine",
+      "scientific_name": "Gulo gulo",
+      "scientific_name_verified": true,
+      "scientific_name_note": "Scientific name as stated in the GNWT publication 'Species at Risk in the Northwest Territories' (2024) and the NWT Species Search (gov.nt.ca).",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No territorial bag limit. This season covers Aboriginal harvesters in their traditional area: rights-based harvest under s. 17 of the Wildlife Act and the land claims is not subject to set territorial seasons or bag limits. It is NOT a territorial open season.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-06-30",
+          "continuous_open": true,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "Rights-based harvest: this season records Aboriginal harvest rights — it is NOT a territorial season open to all trappers.",
+          "open_date": "2026-07-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-03-15",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "registered_group_trapping_area",
+              "note": "Fort Good Hope Registered Group Trapping Area — exclusive group trapping area in Zone S (Sahtu).",
+              "zone_id": "FGH RGTA",
+              "zone_name": "Fort Good Hope Registered Group Trapping Area"
+            }
+          ]
+        },
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "Unlimited. No licence quota is published for NWT trapping.",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-04-15",
+          "continuous_open": false,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "Trapping row from the wolverine chapter's 'Fur Trappers Only' subsection. Wolverine is ALSO big game: GHL hunting Jul 25 - May 31 (unlimited) and resident tag hunting apply under the Big Game Hunting Regulations; not covered here.",
+          "open_date": "2026-11-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "Excludes area R/TC/01.",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [
+        "General hunting licence",
+        "Aboriginal or treaty right",
+        "Registered group trapping area"
+      ],
+      "notes": "Dual status: furbearer for trappers, big game for hunters. Species-at-risk nuance: assessed Not At Risk by the NWT Species at Risk Committee (2014) and NOT listed under the Species at Risk (NWT) Act; federally, COSEWIC assessed the western population Special Concern (2014) and it is listed Special Concern on Schedule 1 of the federal Species at Risk Act (2018). The open trapping season continues. Latin name as stated in GNWT's Species at Risk in the NWT guide.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Black bear",
+      "scientific_name": "Ursus americanus",
+      "scientific_name_verified": false,
+      "scientific_name_note": "Standard accepted scientific name.",
+      "iac_reference": "",
+      "season_status": "closed",
+      "seasons": [],
+      "permit_requirements": [],
+      "notes": "Big game in the NWT, with hunting seasons and tag rules under the Big Game Hunting Regulations. NO trapping season for black bear is published in the Trapping Regulations summary (no 'Fur Trappers Only' black bear table). No bear trapping or snaring authorization is published in the Trapping Regulations summary. Bear pelts are in the Wildlife Act wastage list.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Grizzly bear",
+      "scientific_name": "Ursus arctos",
+      "scientific_name_verified": false,
+      "scientific_name_note": "Standard accepted scientific name.",
+      "iac_reference": "",
+      "season_status": "closed",
+      "seasons": [],
+      "permit_requirements": [],
+      "notes": "Big game; harvest is by tag under the Big Game Hunting Regulations and co-management board recommendations. No trapping season. Assessed Special Concern by the NWT Species at Risk Committee but carries NO status on the legal list under the Species at Risk (NWT) Act; federally listed Special Concern (COSEWIC / SARA Schedule 1).",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Polar bear",
+      "scientific_name": "Ursus maritimus",
+      "scientific_name_verified": true,
+      "scientific_name_note": "Scientific name as stated in the GNWT publication 'Species at Risk in the Northwest Territories' (2024).",
+      "iac_reference": "",
+      "season_status": "closed",
+      "seasons": [],
+      "permit_requirements": [],
+      "notes": "No open trapping season. Polar bear harvest in the NWT is by community allocation and tags under the Wildlife Act, the Inuvialuit Final Agreement and Gwich'in agreement, administered with local Hunters and Trappers Committees — not a general licensed trapping season. Listed Special Concern on the legal list under the Species at Risk (NWT) Act (listed 2021); also Special Concern federally (SARA Schedule 1, 2011) and CITES Appendix II. Latin name as stated in GNWT's Species at Risk in the NWT guide.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Skunk",
+      "scientific_name": "Mephitis mephitis",
+      "scientific_name_verified": false,
+      "scientific_name_note": "Standard accepted scientific name.",
+      "iac_reference": "",
+      "season_status": "closed",
+      "seasons": [],
+      "permit_requirements": [],
+      "notes": "Striped skunk is named in the Wildlife Act pelt-wastage list, so harvest plainly occurs, but the territory publishes no trapping season for skunk. Shown as closed.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Least weasel",
+      "scientific_name": "Mustela nivalis",
+      "scientific_name_verified": false,
+      "scientific_name_note": "Standard accepted scientific name.",
+      "iac_reference": "",
+      "season_status": "closed",
+      "seasons": [],
+      "permit_requirements": [],
+      "notes": "Named separately from ermine in the Wildlife Act pelt-wastage list, but the territory publishes seasons only under 'Ermine' and does not say whether they extend to least weasel — shown as closed.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Red squirrel",
+      "scientific_name": "Tamiasciurus hudsonicus",
+      "scientific_name_verified": false,
+      "scientific_name_note": "Standard accepted scientific name.",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is stated for this row in Schedule A of the Trapping Regulations (R-023-92).",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-06-30",
+          "continuous_open": true,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "General Hunting Licence (GHL) season, Trapping Regulations (R-023-92), Schedule A item 61.1: “Squirrel, Red” open July 1 – June 30 in Zones D, G, I, R (except area R/TC/01), S and U.",
+          "open_date": "2026-07-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "Excludes area R/TC/01.",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [],
+      "notes": "The Trapping Regulations (R-023-92), Schedule A item 61.1, set a General Hunting Licence season for red squirrel (July 1 – June 30; Zones D, G, I, R except R/TC/01, S, U) — see the season below; the territory's summary for trappers publishes no red squirrel season of its own. Small game hunting: resident unlimited; non-resident / non-resident alien daily bag 5, possession 10; Jul 1 - Jun 30. A licensed trapper may not harvest red squirrel in the Inuvialuit Settlement Region, Gwich'in Settlement Area or Sahtu Settlement Area, or on Tłı̨chǫ lands, without the land-claim organization's permission (ECC). Licensed trappers also face land-claim exclusivity (see this territory's licence summary).",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Marmot",
+      "scientific_name": "Marmota caligata",
+      "scientific_name_verified": false,
+      "scientific_name_note": "Standard accepted scientific name.",
+      "iac_reference": "",
+      "season_status": "closed",
+      "seasons": [],
+      "permit_requirements": [],
+      "notes": "The territory publishes no trapping season for marmot. Small game HUNTING seasons exist. Licensed trappers also face land-claim exclusivity (see this territory's licence summary). Small game hunting: resident unlimited; non-resident / non-resident alien daily bag 5, possession 10; Jul 1 - Jun 30; Zones D, R, U only. A licensed trapper may not harvest marmot in the Inuvialuit Settlement Region, Gwich'in Settlement Area or Sahtu Settlement Area without the land-claim organization's permission (ECC). The territory lists 'Marmots' generally; the NWT species is the hoary marmot.",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Hare",
+      "scientific_name": "Lepus americanus",
+      "scientific_name_verified": false,
+      "scientific_name_note": "Standard accepted scientific name.",
+      "iac_reference": "",
+      "season_status": "closed",
+      "seasons": [],
+      "permit_requirements": [],
+      "notes": "The territory publishes no trapping season for hare. Small game hunting ('Hare, all species'): resident unlimited; non-resident / non-resident alien daily bag 5, possession 10; Jul 1 - Jun 30; Zones D, G, R, S, U (no Zone I season). A licensed trapper may not harvest hare in the Inuvialuit Settlement Region without the land-claim organization's permission (ECC). Snowshoe hare is the principal trapped hare historically; Arctic hare occurs in Zone I, where no small game hare season is published. Licensed trappers also face land-claim exclusivity (see this territory's licence summary).",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Woodchuck",
+      "scientific_name": "Marmota monax",
+      "scientific_name_verified": false,
+      "scientific_name_note": "Standard accepted scientific name.",
+      "iac_reference": "",
+      "season_status": "closed",
+      "seasons": [],
+      "permit_requirements": [],
+      "notes": "The territory publishes no trapping season for woodchuck. Small game hunting ('Groundhog'): resident unlimited; non-resident / non-resident alien daily bag 5, possession 10; Jul 1 - Jun 30; Zones D, G, I, R, S, U. A licensed trapper may not harvest woodchuck on Tłı̨chǫ lands without permission (ECC). Licensed trappers also face land-claim exclusivity (see this territory's licence summary).",
+      "county_notes": ""
+    },
+    {
+      "common_name": "Ground squirrel",
+      "scientific_name": "Urocitellus parryii",
+      "scientific_name_verified": false,
+      "scientific_name_note": "Standard accepted scientific name.",
+      "iac_reference": "",
+      "season_status": "open",
+      "seasons": [
+        {
+          "bag_limits": {
+            "daily_bag": null,
+            "limit_notes": "No bag limit is stated for this row in Schedule A of the Trapping Regulations (R-023-92).",
+            "possession_limit": null,
+            "season_bag": null
+          },
+          "close_date": "2027-06-30",
+          "continuous_open": true,
+          "land_type": "all",
+          "method": "trapping",
+          "notes": "General Hunting Licence (GHL) season, Trapping Regulations (R-023-92), Schedule A item 61: “Squirrel (all species other than red)” open July 1 – June 30 in Zones D, G, I, R, S and U.",
+          "open_date": "2026-07-01",
+          "open_time": null,
+          "timezone": "America/Yellowknife",
+          "zones": [
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "D",
+              "zone_name": "Zone D (Dehcho region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "G",
+              "zone_name": "Zone G (Gwich'in region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "I",
+              "zone_name": "Zone I (Inuvialuit / Beaufort Delta region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "R",
+              "zone_name": "Zone R (North Slave region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "S",
+              "zone_name": "Zone S (Sahtu region)"
+            },
+            {
+              "area_type": "wildlife_management_zone",
+              "note": "",
+              "zone_id": "U",
+              "zone_name": "Zone U (South Slave region)"
+            }
+          ]
+        }
+      ],
+      "permit_requirements": [],
+      "notes": "The Trapping Regulations (R-023-92), Schedule A item 61, set a General Hunting Licence season for squirrels other than red squirrel — the class that carries this species (July 1 – June 30; Zones D, G, I, R, S, U) — see the season below. Small game hunting: resident unlimited; non-resident / non-resident alien daily bag 5, possession 10; Jul 1 - Jun 30; Zones D, R, S, U. A licensed trapper may not harvest ground squirrel in the Inuvialuit Settlement Region or the Gwich'in Settlement Area without the land-claim organization's permission (ECC). The NWT species is the Arctic ground squirrel. Licensed trappers also face land-claim exclusivity (see this territory's licence summary).",
+      "county_notes": ""
+    }
+  ],
+  "verification": {
+    "confirmation_notes": "All trapping season dates were transcribed from the GNWT Summary of Hunting and Trapping Regulations' 'Fur Trappers Only' tables (2021-22 edition — verified byte-identical by MD5 to the file ECC currently serves, i.e. still the newest edition posted online) and mapped into the 2026-27 regulatory year (Jul 1, 2026 - Jun 30, 2027): fall dates fall in 2026, winter/spring dates in 2027. Calendar checks: 2027 is not a leap year, so Feb 28, 2027 is the last day of February 2027; every close date falls on or before Jun 30, 2027. The Trapping Regulations themselves carried over unchanged at the Wildlife Act (2013) transition per GNWT's July 2014 Phase-1 document; last amendment located is R-008-2017. Fees verified against the Wildlife Fees Regulations R-114-2014 consolidation. Species-at-risk statuses verified against GNWT's Species at Risk in the NWT (2024) and nwtspeciesatrisk.ca. Report-a-poacher line 1-866-POACHER (762-2437) verified in the Summary (p. 60). Zone letters D, G, I, R, S, U and area codes (I/LX/01, I/WF/01-05, R/TC/01, FGH RGTA) are as published in the Summary.Dec 1, 2026 verification pass completed against current official sources; corrections from that pass applied to this dataset. Dec 1, 2026 (Wave 5, on the Wave 4 reads): the consolidated Trapping Regulations (R-023-92, to R-092-2019) were read in full; the 40-row Schedule A diff is clean (zero date mismatches); the 72-hour live-hold check stands at regulation grade (s. 3); the FGH zone notes are corrected to Zone S (S/GT/01); GHL squirrel rows (Schedule A items 61/61.1, year-round) were added for red squirrel and ground squirrel. The Northwest Territories is verified-final.",
+    "known_gaps": [
+      "CLOSED Dec 1, 2026 (Wave 4 read, applied Wave 5): the full diff is done — all 40 dataset NT season rows were compared against Schedule A (s. 11) of the consolidated Trapping Regulations (R-023-92; retained Justice consolidation PDF) and every row agrees; zero date mismatches. The diff ran against the regulation itself, which supersedes the Summary-edition diff this gap originally called for; the 2026 Summary agrees with the regulation on all 40 rows.",
+      "CLOSED Dec 1, 2026 (Wave 4 read, applied Wave 5): the consolidated Trapping Regulations (R-023-92) were obtained — a Wayback Machine snapshot of the Department of Justice's own file (wildlife.r12.pdf; office consolidation, Legislation Division, Nov. 6, 2019, amendments to R-092-2019) — retained as a PDF and read in full, after CanLII (403), the Justice site (504) and ECC PDF routes all failed. Section 3 confirms the 72-hour live-hold trap-check interval in the regulation text itself, upgrading it from guide grade to regulation grade (applied to license_summary.trap_check and canada_only.check_interval).",
+      "CLOSED Dec 1, 2026 (Wave 4 read, applied Wave 5): Schedule C of the consolidated Trapping Regulations carries exactly ONE Registered Group Trapping Area — Fort Good Hope, designated S/GT/01 (Zone S, Sahtu). No Delta Group or Tuktoyaktuk Group area appears in the current regulations, so Fort Good Hope is the only RGTA with distinct seasons, as the dataset models it. The dataset's FGH zone notes are corrected from “Zone R (Sahtu)” to “Zone S (Sahtu)” per the S/GT/01 designation (Wave 5).",
+      "Documented caveat (updated Dec 1, 2026, Wave 5): the Wildlife Management Zones and Areas Regulations' own Schedule has still not been read directly, but the zone letters (D, G, I, R, S, U) and area codes (I/LX/01, I/WF/01–05, R/TC/01) are now corroborated by the Trapping Regulations' own Schedules A and C, read in full in Wave 4. Zone boundaries and legal names continue to rest on the GNWT Summary; no season date depends on this item.",
+      "Skunk and least weasel appear on the pelt-wastage offence list but have no published season table (harvest occurs under the rights layer).",
+      "Red fox split / black bear trapping / RGTA licence-class scope / harvest reporting items carried from November stand as written."
+    ],
+    "regulation_year_confirmed": "Confirmed at regulation grade Dec 1, 2026 (Wave 4 read, applied Wave 5): the dataset's NT dates were diffed row by row against Schedule A (s. 11) of the Trapping Regulations, R-023-92 — office consolidation prepared by the Legislation Division, Department of Justice (Justice file wildlife.r12.pdf, Nov. 6, 2019; retained PDF), whose amendment list runs to R-092-2019. All 40 dataset season rows agree with the regulation; zero date mismatches. The s. 3 live-hold trap check (72 hours) is likewise confirmed in the regulation text. CORRECTION to the earlier record: the last amendment is R-092-2019 (R-098-2018 also amended the regulations); the earlier claim of no amendment after R-008-2017, based on a Gazette check, was wrong. The 2026 Summary edition agrees with the consolidation on all 40 rows, which is further evidence the 2019 consolidation remains current."
+  },
+  "license_url": "https://www.gov.nt.ca/ecc/en/trapping-northwest-territories",
+  "license_vendor": "Government of the Northwest Territories, Environment and Climate Change (ECC)",
+  "regs_url": "https://www.gov.nt.ca/sites/ecc/files/resources/enr_hunting_and_trapping_summary-en-web.pdf",
+  "regs_kind": "pdf",
+  "trap_snare_rules": {
+    "title": "Trap & Snare Rules",
+    "updated": "2026-12-01",
+    "intro": "The short version of the Northwest Territories' trap and snare rules. Reminder only — verify before you trap.",
+    "sources": [
+      {
+        "label": "Northwest Territories Summary of Hunting and Trapping Regulations, July 1, 2021 - June 30, 2022 (GNWT)",
+        "url": "https://www.gov.nt.ca/sites/ecc/files/resources/enr_hunting_and_trapping_summary-en-web.pdf"
+      },
+      {
+        "label": "Trapping in the Northwest Territories (GNWT Environment and Climate Change)",
+        "url": "https://www.gov.nt.ca/ecc/en/trapping-northwest-territories"
+      },
+      {
+        "label": "Wildlife Act, S.N.W.T. 2013, c. 30",
+        "url": "https://www.justice.gov.nt.ca/en/browse/lawsandlegislation/"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Rules",
+        "items": [
+          "Trapping works two ways in the Northwest Territories.",
+          "People exercising an Aboriginal or treaty right trap in their traditional area with no licence and no set seasons.",
+          "Licensed trappers — General Hunting Licence holders trapping outside their traditional area, and Special Harvester Licence holders on the conditions of their licence — are bound by the seasons and conditions in the Trapping Regulations.",
+          "Only AIHTS-certified traps may be used in the NWT; it is unlawful to use a trap that is not listed in the regulations.",
+          "Live-hold restraining traps (soft-catch traps and leg snares that hold an animal alive) must be checked at least once every 72 hours.",
+          "Trapping equipment must not be set before the first day of a season and must be removed or rendered harmless by the last day of the season.",
+          "Wasting a usable pelt is an offence for most furbearers, including beaver, coyote, ermine, fisher, fox, lynx, marten, mink, muskrat, otter, wolf and wolverine."
+        ]
+      }
+    ]
+  },
+  "warden_directory": {
+    "kind": "hotline",
+    "label": "Report a poacher (NWT)",
+    "note": "Report a poacher: 1-866-POACHER (1-866-762-2437), 24 hours. ECC regional offices: Fort Simpson 867-695-7450; Fort Smith 867-872-6400; Inuvik 867-678-8091 ext. 53661; Norman Wells 867-587-3500; Yellowknife 867-767-9238 ext. 53247.",
+    "url": "https://www.gov.nt.ca/ecc/en/trapping-northwest-territories"
+  },
+  "aihts": {
+    "certified_killing_traps_schedule_1": [
+      {
+        "species": "Beaver",
+        "models_approx": 26,
+        "models": [
+          "Bélisle Classique 330",
+          "Bélisle Super X 280",
+          "Bélisle Super X 330",
+          "B.M.I. 280 Body Gripper",
+          "B.M.I. 330 Body Gripper",
+          "B.M.I. BT 300",
+          "Bridger 330",
+          "DAM 330",
+          "Duke 280",
+          "Duke 330",
+          "Duke 330 Super Magnum",
+          "LDL C280",
+          "LDL C280 Magnum",
+          "LDL C330",
+          "LDL C330 Magnum",
+          "Rudy 280",
+          "Rudy 330",
+          "Sauvageau 1000-11F",
+          "Sauvageau 2001-8",
+          "Sauvageau 2001-11",
+          "Sauvageau 2001-12",
+          "Sauvageau 2001-14",
+          "Species-Specific 330 Dislocator Half Mag",
+          "Species-Specific 440 Dislocator Half Mag",
+          "Woodstream Oneida Victor Conibear 280",
+          "Woodstream Oneida Victor Conibear 330"
+        ],
+        "models_transcribed": true,
+        "note": "FIC national certified-trap list (July 22, 2026), transcribed Dec 1, 2026; the NWT publishes no territorial schedule."
+      },
+      {
+        "species": "Bobcat",
+        "models_approx": 22,
+        "models": [
+          "Bélisle Super X 280",
+          "Bélisle Super X 330",
+          "B.M.I 220 Body Gripper",
+          "B.M.I 280 Body Gripper",
+          "B.M.I 220 Magnum Body Gripper",
+          "B.M.I 280 Magnum Body Gripper",
+          "Bridger 220",
+          "Bridger 280 Mag. Body Gripper",
+          "DAM 220",
+          "DAM 330",
+          "Duke 220 Super Magnum",
+          "Duke 280",
+          "Duke 330 Super Magnum",
+          "LDL C220",
+          "LDL C220 Magnum",
+          "LDL C280 Magnum",
+          "LDL C330",
+          "LDL C330 Magnum",
+          "Rudy 330",
+          "Sauvageau 2001-8",
+          "Sauvageau 2001-11",
+          "Woodstream Oneida Victor Conibear 330"
+        ],
+        "models_transcribed": true,
+        "note": "FIC national certified-trap list (July 22, 2026), transcribed Dec 1, 2026; the NWT publishes no territorial schedule."
+      },
+      {
+        "species": "Canada lynx",
+        "models_approx": 22,
+        "models": [
+          "Bélisle Super X 280",
+          "Bélisle Super X 330",
+          "B.M.I 220 Body Gripper",
+          "B.M.I 280 Body Gripper",
+          "B.M.I 220 Magnum Body Gripper",
+          "B.M.I 280 Magnum Body Gripper",
+          "Bridger 220",
+          "Bridger 280 Mag. Body Gripper",
+          "DAM 220",
+          "DAM 330",
+          "Duke 220 Super Magnum",
+          "Duke 280",
+          "Duke 330 Super Magnum",
+          "LDL C220",
+          "LDL C220 Magnum",
+          "LDL C280 Magnum",
+          "LDL C330",
+          "LDL C330 Magnum",
+          "Rudy 330",
+          "Sauvageau 2001-8",
+          "Sauvageau 2001-11",
+          "Woodstream Oneida Victor Conibear 330"
+        ],
+        "models_transcribed": true,
+        "note": "FIC national certified-trap list (July 22, 2026), transcribed Dec 1, 2026; the NWT publishes no territorial schedule."
+      },
+      {
+        "species": "Fisher",
+        "models_approx": 18,
+        "models": [
+          "Bélisle Super X 120",
+          "Bélisle Super X 160",
+          "Bélisle Super X 220",
+          "Duke 120 Super Magnum",
+          "DAM 220",
+          "Duke 160 Super Magnum",
+          "Duke 220 Super Magnum",
+          "Koro no 2",
+          "LDL C160 Magnum",
+          "LDL C220 Magnum",
+          "Rudy 120 Magnum",
+          "Rudy 160 Plus",
+          "Rudy 220 Plus",
+          "Sauvageau 2001-5",
+          "Sauvageau 2001-6",
+          "Sauvageau 2001-7",
+          "Sauvageau 2001-8",
+          "Sauvageau 2001-55"
+        ],
+        "models_transcribed": true,
+        "note": "FIC national certified-trap list (July 22, 2026), transcribed Dec 1, 2026; the NWT publishes no territorial schedule."
+      },
+      {
+        "species": "Marten",
+        "models_approx": 20,
+        "models": [
+          "Bélisle Super X 120",
+          "Bélisle Super X 160",
+          "B.M.I. 126 Magnum Body Gripper",
+          "Bridger Magnum Body Gripper 155",
+          "Bridger Magnum Body Gripper 160",
+          "Duke 120 Super Magnum",
+          "Duke 160 Super Magnum",
+          "Koro no 1",
+          "Koro no 2",
+          "LDL B120 Magnum",
+          "LDL C160 Magnum",
+          "Northwoods 155",
+          "Oneida Victor Conibear 120-3 MAGNUM Stainless Steel",
+          "Rudy 120 Magnum",
+          "Rudy 160 Plus",
+          "Sauvageau C120 Magnum",
+          "Sauvageau 2001-5",
+          "Sauvageau 2001-6",
+          "Sauvageau 2001-55",
+          "KP120 (Russia)"
+        ],
+        "models_transcribed": true,
+        "note": "FIC national certified-trap list (July 22, 2026), transcribed Dec 1, 2026; the NWT publishes no territorial schedule."
+      },
+      {
+        "species": "Muskrat (on land)",
+        "models_approx": 38,
+        "models": [
+          "Bélisle Super X 110",
+          "Bélisle Super X 120",
+          "B.M.I 120 Body Gripper",
+          "B.M.I 120 Body Gripper Magnum",
+          "B.M.I 126 Body Gripper Magnum",
+          "Bridger 120",
+          "Bridger 120 Mag. Body Gripper",
+          "Bridger 155 Mag. Body Gripper",
+          "CONV 110 SS CAN (Holland)",
+          "Duke 120",
+          "Duke 120 Super Magnum",
+          "FMB 110 SS (Holland)",
+          "FMB 150 SS (Holland)",
+          "FS-110 SS (Holland)",
+          "HZ-110 Stainless Steel (Holland)",
+          "Koro Muskrat Trap",
+          "Koro Large Rodent Double spring",
+          "KT-140 (Russia)",
+          "LDL B120",
+          "LDL B120 Magnum",
+          "Oneida Victor 120 Stainless Steel",
+          "Oneida Victor Conibear 110-3 Stainless Steel",
+          "Oneida Victor Conibear 110-3 MAGNUM Stainless Steel",
+          "Oneida Victor Conibear 120-3 Stainless Steel",
+          "Oneida Victor Conibear 120-3 MAGNUM Stainless Steel",
+          "Ouell 411-180",
+          "Ouell RM",
+          "Rudy 110",
+          "Rudy 120",
+          "Rudy 120 Magnum",
+          "Sauvageau 2001-5",
+          "Sauvageau C120 Magnum",
+          "Sauvageau C120 Reverse Bend",
+          "Triple M",
+          "WCS Tube Trap Int’l",
+          "WCS SHORTY Tube Trap",
+          "Woodstream Oneida Victor Conibear 110",
+          "Woodstream Oneida Victor Conibear 120"
+        ],
+        "models_transcribed": true,
+        "note": "FIC national certified-trap list (July 22, 2026), transcribed Dec 1, 2026; the NWT publishes no territorial schedule."
+      },
+      {
+        "species": "Otter",
+        "models_approx": 20,
+        "models": [
+          "Bélisle Super X 220",
+          "Bélisle Super X 280",
+          "Bélisle Super X 330",
+          "Bridger Magnum Body Gripper 280",
+          "DAM 220",
+          "DAM 330",
+          "Duke 220 Super Magnum",
+          "Duke 330 Super Magnum",
+          "LDL C220",
+          "LDL C220 Magnum",
+          "LDL C280 Magnum",
+          "Rudy 220 Plus",
+          "Rudy 280",
+          "Rudy 330",
+          "Sauvageau 2001-8",
+          "Sauvageau 2001-11",
+          "Sauvageau 2001-12",
+          "Woodstream Oneida Victor Conibear 220",
+          "Woodstream Oneida Victor Conibear 280",
+          "Woodstream Oneida Victor Conibear 330"
+        ],
+        "models_transcribed": true,
+        "note": "FIC national certified-trap list (July 22, 2026), transcribed Dec 1, 2026; the NWT publishes no territorial schedule."
+      },
+      {
+        "species": "Raccoon",
+        "models_approx": 35,
+        "models": [
+          "Bélisle Classique 220",
+          "Bélisle Super X 160",
+          "Bélisle Super X 220",
+          "Bélisle Super X 280",
+          "B.M.I. 160 Body Gripper",
+          "B.M.I. 220 Body Gripper",
+          "B.M.I. 280 Body Gripper",
+          "B.M.I. 280 Magnum Body Gripper",
+          "Bridger 160",
+          "Bridger 220",
+          "Bridger Magnum Body Gripper 160",
+          "Bridger 280 Mag Body Gripper",
+          "DAM 220",
+          "Duke 160",
+          "Duke 220",
+          "Duke 160 Super Magnum",
+          "Duke 220 Super Magnum",
+          "Koro no 2",
+          "LDL C160",
+          "LDL C160 Magnum",
+          "LDL C220",
+          "LDL C220 Magnum",
+          "LDL C280 Magnum",
+          "Oneida Victor C-220 Stainless Steel",
+          "Northwoods 155",
+          "Rudy 160",
+          "Rudy 160 Plus",
+          "Rudy 220",
+          "Rudy 220 Plus",
+          "Sauvageau 2001-6",
+          "Sauvageau 2001-7",
+          "Sauvageau 2001-8",
+          "Species-Specific 220 Dislocator Half Mag",
+          "Woodstream Oneida Victor Conibear 160",
+          "Woodstream Oneida Victor Conibear 220"
+        ],
+        "models_transcribed": true,
+        "note": "FIC national certified-trap list (July 22, 2026), transcribed Dec 1, 2026; the NWT publishes no territorial schedule."
+      },
+      {
+        "species": "Weasel",
+        "models_approx": 27,
+        "models": [
+          "Bélisle Super X 110",
+          "Bélisle Super X 120",
+          "B.M.I 60",
+          "B.M.I 120 Body Gripper Magnum",
+          "B.M.I 126 Body Gripper Magnum",
+          "Bridger 120",
+          "Bridger 120 Mag Body Gripper",
+          "Bridger 155 Mag Body Gripper",
+          "Duke 120 Super Magnum",
+          "Koro Muskrat Trap",
+          "Koro Rodent Trap",
+          "Koro Large Rodent Double spring",
+          "KT-140 (Russia)",
+          "LDL B120 Magnum",
+          "Ouell 411-180",
+          "Ouell 3-10",
+          "Ouell RM",
+          "Rudy 120 Magnum",
+          "Sauvageau C120 Magnum",
+          "Sauvageau C120 Reverse Bend",
+          "Sauvageau 2001-5",
+          "Triple M",
+          "Victor Rat Trap",
+          "WCS Tube Trap Int’l",
+          "WCS SHORTY Tube Trap",
+          "Woodstream Oneida Victor Conibear 110",
+          "Woodstream Oneida Victor Conibear 120"
+        ],
+        "models_transcribed": true,
+        "note": "FIC national certified-trap list (July 22, 2026), transcribed Dec 1, 2026; the NWT publishes no territorial schedule."
+      }
+    ],
+    "certified_restraining_traps_schedule_2": [
+      {
+        "species": "Beaver (cage traps)",
+        "models_approx": 6,
+        "models": [
+          "Breathe Easy Live Beaver trap",
+          "Comstock 12 x 18 x 39 Swin Through Beaver Cage [printed “Swin” — sic; Québec's certified list gives the same trap as “Cage Comstock 12 x 18 x 39 Swim Through”]",
+          "Dam Beaver Live Beaver Trap",
+          "Ezee Set Live Beaver Trap",
+          "Hancock Live Beaver Trap",
+          "Koro “Klam” Live Beaver Trap"
+        ],
+        "models_transcribed": true,
+        "note": "FIC national certified-trap list (July 22, 2026), transcribed Dec 1, 2026; the NWT publishes no territorial schedule."
+      },
+      {
+        "species": "Bobcat",
+        "models_approx": 7,
+        "models": [
+          "Bélisle Footsnare #6",
+          "Bélisle Sélectif",
+          "Oneida Victor #1.5 Soft Catch equipped with 4 coil springs",
+          "Oneida Victor #1.75, offset, laminated jaws equipped with 2 coil springs",
+          "Oneida Victor #3 Soft Catch equipped with 2 coil springs",
+          "Oneida Victor #3 Soft Catch equipped with 4 coil springs",
+          "Oneida Victor #3 equipped with 3/16-inch offset, double rounded steel jaw laminations (3/16-inch on topside of jaws and ¼-inch on underside of jaws), with 2 coil springs"
+        ],
+        "models_transcribed": true,
+        "note": "FIC national certified-trap list (July 22, 2026), transcribed Dec 1, 2026; the NWT publishes no territorial schedule."
+      },
+      {
+        "species": "Canada lynx",
+        "models_approx": 5,
+        "models": [
+          "Bélisle Footsnare #6",
+          "Bélisle Sélectif",
+          "Oneida Victor #3 Soft Catch equipped with 2 coil springs",
+          "Oneida Victor #3 Soft Catch equipped with 4 coil springs",
+          "Oneida Victor #3 equipped with at least 8mm thick, non-offset steel jaws, 4 coil springs and an anchoring swivel centre mounted on a base plate"
+        ],
+        "models_transcribed": true,
+        "note": "FIC national certified-trap list (July 22, 2026), transcribed Dec 1, 2026; the NWT publishes no territorial schedule."
+      },
+      {
+        "species": "Raccoon",
+        "models_approx": 5,
+        "models": [
+          "Bridger T3",
+          "Duffer",
+          "Duke DP Coon Trap",
+          "Egg Trap",
+          "Lil’ Grizz Get’rz"
+        ],
+        "models_transcribed": true,
+        "note": "FIC national certified-trap list (July 22, 2026), transcribed Dec 1, 2026; the NWT publishes no territorial schedule."
+      },
+      {
+        "species": "Wolf",
+        "models_approx": 14,
+        "models": [
+          "Bélisle Footsnare #8",
+          "BFV Beer no 1 PLUS",
+          "Bridger Alaskan #5 Offset and Laminated Jaws",
+          "Bridger Alaskan #5 Rubber Jaws",
+          "Bridger Brawn no 9 Rubber Jaws",
+          "Duke Pro Series 850-OS",
+          "LAY 76 Laminated",
+          "Livestock Protection EZ Grip No. 7",
+          "MB 750 Alaskan OS (3/8’)",
+          "Muskwa no 9 Laminated Offset",
+          "Oneida Victor #3 Soft Catch equipped with 4 coil springs, a minimum 8mm thick base plate and an anchoring swivel mounted on this base plate.",
+          "Rudy Red Wolf 4 ½",
+          "Rudy Red Wolf CS",
+          "X TREME Wolf"
+        ],
+        "models_transcribed": true,
+        "note": "FIC national certified-trap list (July 22, 2026), transcribed Dec 1, 2026; the NWT publishes no territorial schedule."
+      }
+    ],
+    "models_note": "The NWT publishes no territorial schedules of certified traps. The operative list is the Fur Institute of Canada's national certified-trap list, which the NWT points trappers to; model lists here are transcribed from that list (July 22, 2026 edition). Certification is not the same as current manufacturing: several certified models are legacy/discontinued, so check retailer availability before relying on a model being sold today.",
+    "models_transcribed": true,
+    "no_certified_trap_required": [],
+    "note": "The NWT implements the AIHTS by requiring certified traps territory-wide: the GNWT Summary states 'It is unlawful for any person to use traps not listed in the regulations. Only approved certified traps listed in the Agreement on International Humane Trapping Standards may be used in the NWT.' The Genuine Mackenzie Valley Fur program also complies with the AIHTS. Unlike Ontario, the requirement is not species-scheduled in published territorial material — it reads as a blanket certified-traps rule for trapping. AIHTS was agreed in 1997 and ratified by Canada in June 1999; the FIC maintains the national certified list.",
+    "ontario_schedules_url": "",
+    "source_updated": "2026-07-22",
+    "source_url": "https://fur.ca/wp-content/uploads/2026/07/CertifiedTrapsList_FIC_July-22-2026-_EN.pdf",
+    "trap_rules": [
+      "Only AIHTS-certified traps may be used in the NWT; it is unlawful to use traps not listed in the regulations (GNWT Summary, Wildlife Regulation notice).",
+      "Live-hold restraining traps (soft-catch traps / leg snares) must be checked at least once every 72 hours (ECC).",
+      "Trapping equipment must not be set before the first day of a season and must be removed or rendered harmless by the last day of the season (GNWT Summary).",
+      "Pelt wastage is an offence for bear*, beaver*, coyote, ermine, fisher, fox, least weasel, lynx, marten, mink, muskrat*, otter, skunk, wolf and wolverine (*pelts may be discarded where the animal was harvested for meat)."
+    ]
+  },
+  "french_required": false,
+  "canada_only": {
+    "aihts": {
+      "canada_wide": "AIHTS in force in Canada since 1 June 1999 (Canada, the EU and Russia are parties; the US is not a party). FIC-certified traps mandatory per Phase 1 lists - killing traps: beaver, Canada lynx & bobcat, fisher, marten, muskrat (on land and underwater), otter, raccoon, weasels/ermine; restraining traps: beaver (cage), bobcat, Canada lynx, raccoon, wolf. Conventional steel-jawed leghold restraining traps on land are effectively banned for AIHTS species. Killing neck snares are NOT AIHTS traps and are not FIC-certified; provinces regulate snares separately.",
+      "jurisdiction_specific": null
+    },
+    "check_interval": {
+      "live_holding": "Live-hold traps: inspected at least once every 72 hours — Trapping Regulations (R-023-92), s. 3 (the provision speaks to live hold traps).",
+      "killing": "No interval stated for killing traps or killing snares.",
+      "note": "From the consolidated Trapping Regulations (R-023-92, office consolidation to R-092-2019), read in full."
+    },
+    "tenure": "Registered trapping areas / registered group trapping areas in some areas; otherwise rights-based harvesting plus Special Trapping Licences for non-rights holders (typically only at an Aboriginal community's request).",
+    "trap_id_requirement": "None found - no trap owner-ID marking requirement in the sources searched (follow-up pass, Nov 17); identification runs through licence/tenure and pelt seals instead.",
+    "royalty": "None found - the Wildlife Fees Regulations R-114-2014 list fees only and the Wildlife Act has no royalty provision; the GNWT instead pays trappers through the Genuine Mackenzie Valley Fur Program.",
+    "nuisance_route": "None found - Wildlife Act ss. 55-56 self-help (chase wildlife away; kill if necessary to prevent injury/death or property damage); problem-wildlife response is officer-led (Renewable Resource Officers). No NWCO licence or paid-trapper program found.",
+    "harvest_reporting_and_sealing": null
+  }
+}
