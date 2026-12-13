@@ -1,6 +1,6 @@
 /* Opossum Foot — store build: the full-app unlock (2026-11-22).
    The consumer model, locked 2026-10-19: free is three dozen sets on one
-   line, free forever; the full app is $14.99 one time, no subscription,
+   line, free forever; the full app is $19.99 CAD one time, no subscription,
    every future update included. Billing runs through the stores' own
    systems via @capgo/native-purchases (free plugin) — the app holds no
    account and no payment details, same promise as everything else here.
@@ -18,7 +18,7 @@ var Unlock = (function () {
   var PRODUCT_ID = 'com.opossumfoot.app.canada.full';
   var FREE_SETS = 36;
   var FREE_MARKERS = 36;
-  var priceText = '$14.99';
+  var priceText = '$19.99 CAD';
 
   function plugin() {
     try {
