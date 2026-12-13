@@ -1,0 +1,1822 @@
+/* Opossum Foot — beta PWA styles
+   Mobile-first, iOS Safari friendly. Big touch targets for cold hands.
+   Rugged field palette: dark moss, brass, cream. */
+
+:root {
+  --bg: #141810;
+  --bg2: #1d2418;
+  --panel: #2B341B;
+  --sheet: #2e281b;
+  --ink: #f2ead8;
+  --muted: #b3a98f;
+  --faint: #7d7663;
+  --accent: #E7C945;      /* Q217: brand yellow (was brass #d19a2f) */
+  --accent-ink: #1a1408;
+  --green: #7fa650;
+  --blue: #5b8dd9;
+  --red: #d05245;
+  --amber: #E7C945;
+  --gray: #8a8a8a;
+  --pin-active: #7fa650;   /* Q145 default scheme = Earthy */
+  --pin-sprung: #d19a2f;
+  --pin-pulled: #7d7663;
+  --pin-missing: #5b8dd9;
+  --pin-prospect: #7a5fa0;   /* Q189 */
+  --line: #7C7052;      /* Q221 (2026-10-27): warm sepia line — was #3a4330, too close to panel/bg, read "sleepy" (Tanner). One variable draws every outline in the app. */
+  --radius: 12px;
+  --tap: 52px;            /* minimum touch target */
+  --tabbar-h: 64px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0; padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.45;
+  overscroll-behavior-y: none;
+  /* Q13: the page itself never pinch-zooms — single-finger pan/scroll stays
+     native, pinch-zoom and double-tap-zoom are off. Leaflet keeps its own
+     touch-action on #map and its JS pinch-zoom is unaffected. */
+  touch-action: pan-x pan-y;
+}
+/* Pin the document itself in place (standard PWA boilerplate): only the
+   inner .scroll panes and sheet bodies ever move. Stops iOS from dragging
+   the whole page — tab bar included — up over dead space. */
+body {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  height: var(--app-h, 100dvh); /* B27: pin the app to the true viewport — no dead band below the tab bar; fh: --app-h is set from window.innerHeight by fitAppHeight(), since 100dvh under-measures in Safari / in-app web views */
+}
+/* Don't let an inner scroller chain its overscroll out to the document. */
+.scroll, .sheet-body, .modal-card { overscroll-behavior-y: contain; }
+
+/* ---------- views ---------- */
+.view { display: none; height: 100%; height: var(--app-h, 100dvh); }
+.view.active { display: flex; flex-direction: column; }
+/* fk (2026-11-14): WebKit bug 254868 — in an installed iOS standalone PWA,
+   100dvh/innerHeight under-measure by the top safe-area inset (62pt on
+   iPhone 16 Pro); 100vh is the true full screen. Size the shell from 100vh
+   in standalone only (the JS .of-standalone class is the reliable gate;
+   the media query is a backup — it reads false on some iOS installs).
+   In a tab 100vh overshoots behind the URL bar, so tabs keep the var.
+   fl (2026-11-14): fk laid the shell out at 874 but the banner still did
+   NOT paint — Tanner's phone showed the logos hidden behind black with only
+   a sliver of a logo peeking above the 812 line. The body is position:fixed,
+   and WebKit clips fixed content to the short layout viewport (bug 237961 /
+   piclaw: never position:fixed on the root in standalone). Un-pin the body
+   to position:absolute in standalone so the whole 874 paints; the document
+   cannot scroll (html,body overflow:hidden), so nothing is lost. The fabs
+   anchor to #pane-map (relative), not to the body, so they do not move.
+   Fallback if this still does not paint on-device: position:static on body. */
+html.of-standalone body { position: absolute; top: 0; left: 0; width: 100%; height: 100vh; }
+html.of-standalone .view { height: 100vh; }
+@media (display-mode: standalone) {
+  body { position: absolute; top: 0; left: 0; width: 100%; height: 100vh; }
+  .view { height: 100vh; }
+}
+
+/* ---------- splash ---------- */
+#view-splash { align-items: center; justify-content: center; text-align: center; padding: 32px; background: radial-gradient(ellipse at 50% 35%, #2B341B 0%, var(--bg) 70%); }
+#view-splash > img { width: min(82vw, 350px); height: auto; filter: drop-shadow(0 10px 28px rgba(0,0,0,.45)); }
+#view-splash h1 { font-size: 40px; margin: 20px 0 6px; letter-spacing: .5px; }
+#view-splash p { color: var(--muted); margin: 4px 0; }
+#view-splash .loading { margin-top: 26px; color: var(--faint); font-size: 15px; }
+
+/* Canada start screen (approved by Tanner 2026-12-01 on the store tree;
+   ported to the beta tree in ca7, byte-for-byte the same treatment):
+   the real Canadian flag feathered into the background, CANADA in
+   letterspaced brand serif under the unaltered logo, thin red rule. */
+@font-face { font-family: 'Cormorant Canada'; src: url('../assets/fonts/cormorant-canada.woff2') format('woff2'); font-display: swap; }
+#view-splash { position: relative; overflow: hidden; }
+#view-splash > img, #view-splash .splash-canada, #view-splash .splash-canada-line, #view-splash p { position: relative; z-index: 1; }
+.splash-flag { position: absolute; left: 50%; top: 50%; width: min(94vw, 560px); aspect-ratio: 2 / 1; transform: translate(-50%, -54%); background: url('../assets/canada-flag.png') center / contain no-repeat; opacity: .20; -webkit-mask-image: radial-gradient(ellipse at center, #000 52%, transparent 76%); mask-image: radial-gradient(ellipse at center, #000 52%, transparent 76%); }
+.splash-canada { font-family: 'Cormorant Canada', 'Cormorant Garamond', Georgia, serif; font-size: min(9vw, 40px); letter-spacing: .34em; margin-top: 24px; color: var(--ink); transform: translateX(.17em); }
+.splash-canada-line { width: min(51vw, 230px); height: 2px; background: #D80621; margin-top: 13px; }
+
+/* ---------- splash sponsors (Presented by) ---------- */
+.splash-sponsors { margin-top: 30px; }
+.splash-presented { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.splash-logos { display: flex; align-items: center; justify-content: center; gap: 28px; }
+.splash-logo-ph { height: 84px; width: auto; }
+.splash-logo-ktp { height: 58px; width: auto; }
+
+/* ---------- sponsor logos in the county banner (fo) ---------- */
+/* fo (2026-11-14, Tanner): the sponsor logos live in the black space
+   flanking the county name in the county banner — Pine Hollow left, KTP
+   right, display-only. (The fn map-corner chips were the wrong spot; he
+   wants them here, next to COUNTY UNKNOWN.) The banner is a flex row now:
+   logo, county text (flex:1, centered), logo. pointer-events:none keeps
+   them display-only (bios open only from the product lists, Scorecard, or a
+   bio sheet — never from these logos). Both logos are 56px/40px — a third
+   bigger than the old 42px/30px banner logos, same ratio. The banner grows
+   only as much as the logos need (they are the tallest item); the bottom
+   banner stays gone and the map keeps its full height. */
+#county-banner .smb-chip { flex: 0 0 auto; display: flex; align-items: center; pointer-events: none; }
+#county-banner .smb-chip img { display: block; height: 56px; width: auto; }
+#county-banner .smb-chip-ktp img { height: 40px; }
+
+/* ---------- onboarding ---------- */
+#view-onboard { align-items: center; justify-content: center; padding: 28px 22px; }
+.onboard-card { width: 100%; max-width: 420px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 26px 22px; }
+.onboard-card h2 { margin: 0 0 6px; font-size: 24px; }
+.onboard-card p { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+.onboard-card img { width: 84px; height: 84px; border-radius: 18px; display: block; margin-bottom: 14px; object-fit: contain; padding: 8px; box-sizing: border-box; background: radial-gradient(ellipse at 50% 40%, #2B341B 0%, #141810 78%); }
+
+/* ---------- buttons / inputs ---------- */
+button, .btn {
+  font-family: inherit; font-size: 17px; font-weight: 600;
+  min-height: var(--tap);
+  border: none; border-radius: var(--radius);
+  padding: 12px 18px;
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  text-decoration: none;
+}
+/* Q175 (2026-10-08): the button rule's display:inline-flex overrides the UA
+   [hidden] rule, so hidden buttons (like the check-in on pulled sets) stayed
+   visible. Enforce hidden globally. */
+[hidden] { display: none !important; }
+/* Q178 (2026-10-08): view-only notes on the detail sheet — plain text, not a box. */
+.notes-view { font-size: 17px; color: var(--ink); white-space: pre-wrap; word-wrap: break-word; margin: 0 0 8px; }
+/* ga: dated note entries on a set (form staging list + detail view) */
+.note-entry { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.note-entry-head { display: flex; justify-content: space-between; align-items: center; }
+.note-date { font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.note-text { font-size: 16px; white-space: pre-wrap; word-wrap: break-word; margin-top: 2px; }
+.note-del { background: none; border: none; color: var(--muted); font-size: 15px; line-height: 1; padding: 2px 6px; cursor: pointer; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); width: 100%; }
+.btn-secondary { background: var(--panel); color: var(--ink); border: 1px solid var(--line); width: 100%; }
+.btn-ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+/* Prominent official-regulations link at the top of the Seasons tab. */
+.regs-link {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin: 12px 0; padding: 12px 18px; min-height: var(--tap);
+  border-radius: var(--radius); background: var(--accent); color: var(--accent-ink);
+  font-weight: 700; font-size: 17px; text-decoration: none; text-align: center;
+}
+/* Tanner 2026-10-07: the 84px uniform thickness is gone — these are way too
+   big next to the other buttons in the tabs. Standard button proportions now
+   (52px min-height), same as everywhere else. */
+/* Q134 (2026-10-01): Tanner — gold-button lettering is ALL CAPS by rule, not
+   by memory. text-transform on the class means any label dropped into a gold
+   button renders capped automatically; title case can't sneak through again. */
+.regs-link { text-transform: uppercase; }
+.regs-link .dim { color: var(--accent-ink); opacity: 0.75; font-weight: 600; }
+/* hk (2026-11-19, Tanner): the warden link (Report a Violation) leaves
+   the yellow family — a solid rust-red, the stronger form of the
+   Seasons disclaimer's tint (#46221a, at #seasons-disclaimer), with
+   cream text. COLOR
+   ONLY: it keeps the .regs-link geometry it shares with the Official
+   Regulations link, and it stays a plain external link — it has no
+   menu or panel, so there is no bespoke menu to align. Scoped by id;
+   the regulations link keeps the yellow. */
+#seasons-warden { background: #6e2f28; color: #f5cf7a; }
+#seasons-warden .dim { color: #f5cf7a; }
+/* Canada conversion (2026-12-01): the report button carries the
+   province's report line + phone number under its label (the pack's
+   warden_directory.note) — readable case, not the button's all-caps. */
+/* ca7 (2026-12-01): column layout — the label stands as the button face
+   and the note reads as body text beneath it, uniformly for all 13
+   jurisdictions. As a flex row, Nunavut's long label rendered as a
+   giant side label beside a wall of directory text (Tanner's field
+   test). Phone numbers stay whole; nothing is truncated. */
+#seasons-warden { flex-direction: column; align-items: stretch; }
+#seasons-warden .warden-label { text-align: center; }
+#seasons-warden .warden-note { display: block; text-transform: none; font-weight: 400; font-size: 14px; line-height: 1.35; margin-top: 4px; text-align: left; }
+.btn-danger { background: #3a1f1b; color: #f0a49c; border: 1px solid #6e2f28; }
+.btn-small { min-height: 44px; font-size: 15px; padding: 8px 14px; width: auto; }
+button:disabled { opacity: .45; }
+
+label.field { display: block; margin: 14px 0 4px; font-size: 14px; font-weight: 600; color: var(--muted); text-align: center; }
+/* Tanner 2026-10-01: the weekday sits on its own small line below the date
+   field — never in the label. */
+.dow-line { text-align: center; color: var(--muted); font-size: 13px; margin-top: 3px; min-height: 15px; }
+/* Q55: the "What is it?" reveal under an Other-capable dropdown. */
+.other-wrap { margin-top: 2px; }
+.other-wrap label.field { margin-top: 8px; font-size: 13px; }
+input[type=text], input[type=date], input[type=time], input[type=number], input[type=search], input[type=url], input[type=tel], select, textarea {
+  width: 100%; min-height: var(--tap);
+  background: #10140c; color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  font-family: inherit; font-size: 17px;
+  padding: 12px 14px;
+}
+/* Q109 (2026-10-01): Tanner — the catch-time picker rendered as the raw iOS
+   white pill because input[type=time] was missing from the field rule above.
+   It now wears the same dark field as every other input, sitting under the
+   date. color-scheme keeps the opened spinner dark too. */
+input[type=time] { color-scheme: dark; }
+/* Q224 (2026-10-27): Tanner's screenshot — the Reports From/To date fields
+   rendered as empty black boxes on his iPhone. Q109 gave the time picker
+   color-scheme: dark but the date fields never got it, so iOS drew their
+   native edit text in the light scheme and it vanished on the dark field.
+   Every date input in the app (Reports range, set/catch/trip dates) gets
+   the same dark scheme now. */
+input[type=date] { color-scheme: dark; }
+textarea { min-height: 84px; resize: vertical; }
+input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* "e.g." hint state for the manufacturer/type selects — nothing picked yet. */
+select.select-hint { color: var(--faint); }
+
+/* ---------- main layout ---------- */
+#view-main { position: relative; }
+.pane { display: none; flex: 1; flex-direction: column; min-height: 0; position: relative; }
+.pane.active { display: flex; }
+
+#tabbar {
+  min-height: var(--tabbar-h);
+  flex: 0 0 auto;
+  display: flex;
+  background: #10140c;
+  border-top: 1px solid var(--line);
+  /* fp (2026-11-14, Tanner): the tab bar sits at the very bottom and the
+     iPhone home indicator (the white swipe-up bar) was cutting across the
+     tab labels. Lift the tabs by the bottom safe-area inset (34px on his
+     phone) so the home bar sits in black space below the labels instead of
+     on top of them. The tab bar's own dark background fills the strip, so
+     it reads as a little black space under the tabs. In a browser tab the
+     inset is 0 and nothing changes. The map gives back only that 34px. */
+  padding-bottom: env(safe-area-inset-bottom);
+}
+#tabbar button {
+  flex: 1 1 0; min-width: 0; background: none; border: none; border-radius: 0;
+  color: var(--ink); font-size: 9px; font-weight: 600; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; min-height: 0; padding: 8px 2px;
+}
+#tabbar button .ti { font-size: 24px; line-height: 1; }
+/* B14: every tab identical — white icons, cream labels. The active tab keeps
+   the same colors and is marked only by a thin brass tick, so the bar reads
+   as one consistent row. */
+#tabbar button.active { color: var(--ink); box-shadow: inset 0 3px 0 var(--accent); }
+
+/* ---------- county banner (LOUD) ---------- */
+#county-banner {
+  flex: 0 0 auto;
+  display: flex; align-items: center;
+  background: #0e120a;
+  border-bottom: 2px solid var(--accent);
+  padding: calc(10px + env(safe-area-inset-top)) 12px 9px;
+  text-align: center;
+  z-index: 500;
+}
+#county-banner .cb-text { flex: 1 1 auto; min-width: 0; text-align: center; }
+#county-banner .cb-county { font-size: 22px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; white-space: nowrap; }
+#county-banner .cb-state { font-size: 13px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 1px; }
+#county-banner.unknown .cb-county { color: var(--faint); font-size: 16px; letter-spacing: .5px; }
+/* ca17: sunrise/sunset line under the county name — quieter than the
+   state line, same letterspaced dress. */
+#county-banner .cb-sun { font-size: 12px; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 2px; white-space: nowrap; }
+/* ca17: the Settings City/Town box carries its matches dropdown. */
+.settings-town-wrap { position: relative; }
+.settings-town-wrap .city-matches { width: 100%; }
+/* ca17: one parcel = one permission record, boxed inside the landowner form. */
+.lo-parcel { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 0 0 10px; background: var(--sheet); }
+
+/* ---------- active trap line bar (persistent) ---------- */
+#line-bar {
+  flex: 0 0 auto; z-index: 500;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%;
+  background: #10150c;
+  border: 0; border-bottom: 1px solid var(--line);
+  padding: 8px 12px;
+  color: var(--ink);
+  font-size: 14px; font-weight: 700; letter-spacing: .3px;
+  cursor: pointer;
+  font-family: inherit;
+}
+#line-bar .lb-tag {
+  font-size: 11px; font-weight: 600; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 1.5px;
+}
+#line-bar-name { color: var(--accent); max-width: 60vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#line-bar .lb-go { color: var(--faint); font-size: 18px; line-height: 1; }
+
+#state-alert, #offline-banner, #pin-hint, #measure-hint {
+  flex: 0 0 auto; z-index: 500;
+  padding: 10px 14px; font-size: 15px; font-weight: 600; text-align: center;
+}
+#state-alert { background: #3d2c10; color: #f5cf7a; border-bottom: 1px solid #6b4d1c; display: none; }
+#state-alert.show { display: block; }
+#state-alert button { margin-left: 10px; }
+#offline-banner { background: #2a2a2a; color: #ddd; border-bottom: 1px solid #444; display: none; }
+#offline-banner.show { display: block; }
+#pin-hint { background: var(--accent); color: var(--accent-ink); display: none; }
+#pin-hint.show { display: block; }
+/* fg / Lefty note 3: the measuring banner, same family as the pin hint. */
+#measure-hint { background: var(--accent); color: var(--accent-ink); display: none; }
+#measure-hint.show { display: block; }
+/* fg / Lefty note 3: the distance label pinned to the measured line. */
+.measure-label { background: var(--accent); color: #0e150a; border: 1px solid var(--accent); font-weight: 700; font-size: 15px; border-radius: 8px; box-shadow: none; }
+.measure-label::before { display: none; }
+#place-bar { flex: 0 0 auto; z-index: 500; display: none; align-items: center; justify-content: center; gap: 10px; padding: 10px 14px; font-size: 15px; font-weight: 600; background: #1d2a12; color: #fff; border-bottom: 1px solid var(--line); }
+#place-bar.show { display: flex; }
+.pin-place { background: #ff9f1c; animation: pinpulse 1.4s infinite; }
+/* Q53: home-ground picker */
+#home-bar { flex: 0 0 auto; z-index: 500; display: none; align-items: center; justify-content: center; gap: 8px; padding: 8px 10px; font-size: 15px; font-weight: 600; background: #1d2a12; color: #fff; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+#home-bar.show { display: flex; }
+/* B26: two clear choices side by side — cancel rides inline, no dedicated row. */
+/* Q132 (2026-10-01): Tanner — "Set home here" centers on the screen; the
+   cancel × pins to the right edge of the button row. */
+/* ca13 (2026-12-03, Tanner field): the cancel x rides the bar's right
+   edge; the actions row (and the city wrap below) reserve 56px on the
+   right so the x never sits on a Go button. btn-home-ok keeps its
+   screen-centre with an equal left margin. */
+#home-bar .home-bar-actions { display: flex; align-items: center; justify-content: center; width: 100%; position: relative; padding-right: 56px; box-sizing: border-box; }
+#home-bar #btn-home-ok { margin-left: 56px; }
+#home-bar .home-bar-actions .btn-ghost { position: absolute; right: 0; margin-left: 0; }
+.mflow { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.mflow-btn { width: 100%; min-height: 56px; font-size: 17px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center; gap: 10px; }
+.mflow-n { display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 50%; background: rgba(0,0,0,.28);
+  font-size: 15px; font-weight: 700; flex: 0 0 auto; color: #f2ead8; }
+/* Tanner 2026-10-07: the trip form walks a numbered flow like the mileage
+   screen — step headers reuse the .mflow-n badge. */
+.tflow-step { display: flex; align-items: center; gap: 10px; font-weight: 700;
+  font-size: 16px; margin: 14px 0 6px; }
+.tflow-step .dim { font-weight: 400; font-size: 13px; }
+/* Tanner 2026-10-07: the three steps each get their own app-palette color. */
+.mflow-btn-1 { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); }
+.mflow-btn-2 { background: var(--green); color: #131c0b; border: 1px solid var(--green); }
+.mflow-btn-3 { background: var(--blue); color: #0e1626; border: 1px solid var(--blue); }
+.mflow-close { margin-top: 2px; }
+.flow-steps { font-size: 13px; line-height: 1.55; margin-top: 0; }
+#home-bar .zip-jump { width: 76px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: #0f150a; color: #fff; font-size: 15px; text-align: center; }
+/* ho (2026-11-21, Q265, Tanner): the change-home panel composed — ZIP and
+   Go in ONE row at one height, the row the same width as the city field
+   under it, both rows aligned. The cancel × wears the standard close
+   treatment (the sheet ×: no border, no gold outline). */
+.home-jump-row { display: flex; gap: 8px; width: min(320px, 100%); flex: 0 0 auto; }
+#home-bar .zip-jump { flex: 1; width: auto; height: var(--tap); box-sizing: border-box; }
+#home-bar #btn-home-zip { height: var(--tap); min-height: var(--tap); flex: 0 0 auto; }
+#home-bar #btn-home-cancel { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+/* ho (Q265): while the home picker is open the map chrome steps back —
+   the Show pill and the selection bar hide instead of colliding with
+   the panel. */
+body.home-picking #show-pill, body.home-picking #sel-bar { visibility: hidden; }
+/* Q118b (2026-10-01): Tanner — the home pin was rendering at 30px because the
+   later `.pin` rule (same specificity) beat `.pin-home`'s 52px. Doubling the
+   class wins the cascade so the Q118 bigger-home-pin fix actually shows. */
+.pin.pin-home { background: var(--green); font-size: 28px; line-height: 46px; text-align: center; width: 52px; height: 52px; }
+@keyframes pinpulse { 0% { box-shadow: 0 0 0 0 rgba(255,159,28,.65); } 70% { box-shadow: 0 0 0 16px rgba(255,159,28,0); } 100% { box-shadow: 0 0 0 0 rgba(255,159,28,0); } }
+
+/* ---------- map ---------- */
+#pane-map { background: #0c0f08; }
+#map { flex: 1; min-height: 0; z-index: 1; }
+.leaflet-container { font-family: inherit; background: #0c0f08; }
+
+.map-fabs { position: absolute; right: 12px; bottom: 14px; z-index: 500; display: flex; flex-direction: column; gap: 10px; }
+.fab {
+  width: 58px; height: 58px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 26px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  border: none; box-shadow: 0 4px 14px rgba(0,0,0,.5);
+  padding: 0; min-height: 0;
+}
+.fab.secondary { background: var(--panel); color: var(--ink); border: 1px solid var(--line); font-size: 22px; }
+.fab.active-mode { background: var(--green); color: #0e150a; }
+.fab.paused-mode { background: var(--green); color: #0e150a; opacity: .45; }
+/* Q95 (2026-10-01): Tanner — the + button rests dark like the other two fabs;
+   the old always-green #btn-add-gps override was removed. */
+.leaflet-bar a { background: var(--green); color: #0e150a; border-bottom: 1px solid rgba(0,0,0,.25); }
+.leaflet-bar a:hover, .leaflet-bar a:focus { background: var(--green); color: #0e150a; }
+/* hn (2026-11-21, Q263): Leaflet's .leaflet-disabled paints the zoom half
+   pale grey at the zoom limit, so the pill wore two colors (Tanner,
+   2026-11-21). The pill stays green at every zoom; only the glyph dims. */
+.leaflet-bar a.leaflet-disabled { background: var(--green); color: rgba(14,21,10,.35); }
+/* ho (2026-11-21, Q252, Tanner): on the set detail the status pill centers
+   under the (already centered) set name — name and pill read as one
+   centered stack. */
+#sd-badges { text-align: center; }
+/* ho (Q254): opened collapsible headers land just under the fixed bars. */
+.setsec-head, .totals-card-head { scroll-margin-top: 8px; }
+/* hn (2026-11-21, Tanner): the attribution bar, quieter — smaller type on a
+   translucent ground instead of the solid white strip. The imagery credits
+   are required by the providers' terms and stay legible; only the volume
+   comes down. */
+.leaflet-control-attribution { font-size: 9px; line-height: 1.5; padding: 0 5px; background: rgba(255,255,255,.55); color: #222; }
+.leaflet-control-layers-toggle { background-color: var(--green); }
+
+/* set pins */
+.pin { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.6); position: relative; }
+/* Q145: pin colors are scheme-driven (Settings → Appearance). Earthy is default. */
+.pin-active { background: var(--pin-active); }
+.pin-sprung { background: var(--pin-sprung); }
+.pin-pulled { background: var(--pin-pulled); }
+.pin-missing { background: var(--pin-missing); }
+.pin-prospect { background: var(--pin-prospect); }
+/* Q145 scheme overrides — Earthy lives in :root above. */
+body[data-pinscheme="classic"] { --pin-active:#4caf50; --pin-sprung:#d19a2f; --pin-pulled:#8a8a8a; --pin-missing:#3b82f6; --pin-prospect:#7e57c2; }
+body[data-pinscheme="bold"] { --pin-active:#2ecc40; --pin-sprung:#f5a623; --pin-pulled:#a8a8a8; --pin-missing:#2f7bff; --pin-prospect:#9b59b6; }
+body[data-pinscheme="pastel"] { --pin-active:#a9d6a5; --pin-sprung:#eacd7d; --pin-pulled:#c9c9c9; --pin-missing:#a9c6f2; --pin-prospect:#c3a6dd; }
+/* Q68: trap-check clock — a set past its check interval without any activity
+   turns its pin red, whatever its status color was. */
+.pin-overdue { background: #e5484d; }
+/* gz: a set picked in selection mode — gold ring in place of the white one
+   (the app's own gold, #E7C945: fix/draw handles, measure line) plus a gold
+   check badge, so the chosen sets read at a glance. The class rides the
+   icon HTML, so it survives pan/zoom and every marker re-render. */
+.pin-sel { border-color: #E7C945; box-shadow: 0 0 0 3px #E7C945, 0 2px 8px rgba(0,0,0,.6); }
+.pin-check { position: absolute; right: -8px; top: -8px; width: 17px; height: 17px; border-radius: 50%; background: #E7C945; color: #1c1a12; font-size: 11px; font-weight: 800; line-height: 17px; text-align: center; border: 2px solid #fff; box-sizing: border-box; }
+/* Q68: overdue check line on the set detail sheet. */
+.check-overdue { color: #ff7a7a; font-weight: 600; }
+/* ca15: trap-check badges on set list rows — amber while the clock runs,
+   red once it runs out; same palettes as the season badges. */
+.badge.checkdue { background: #3d2c10; color: #f5cf7a; border: 1px solid #6b4d1c; }
+.badge.checkover { background: #3a1f1b; color: #f0a49c; border: 1px solid #6e2f28; }
+/* ca16: the ca15 Settings per-type default rows (.tc-row/.tc-type/
+   .tc-hours) are deleted with the rows themselves — per-set only now,
+   and the set form's Check every box is a standard full-width field. */
+/* Q17: wind arrow — small triangle orbiting the pin, pointing downwind
+   (where scent goes). The wrapper rotates; the glyph always tips outward. */
+.wind-arrow { position: absolute; left: 0; top: 0; width: 30px; height: 30px; pointer-events: none; }
+.wind-arrow i { position: absolute; left: 50%; top: -12px; transform: translateX(-50%); font-style: normal; font-size: 16px; line-height: 1; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.85); }
+.wind-arrow.stale i { opacity: .4; }
+.gps-dot { width: 18px; height: 18px; border-radius: 50%; background: #2f8ff0; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(47,143,240,.25); }
+
+/* map status filters: independent multi-select toggles overlaid on the map.
+   B19: full-width, centered — the weather chip no longer crowds the top-right. */
+.map-status-filters {
+  position: absolute; top: 8px; left: 8px; right: 8px; z-index: 500;
+  justify-content: safe center; padding: 2px 0;
+}
+.map-status-filters .chip { background: rgba(18,22,14,.88); }
+/* Q133 (2026-10-01): Tanner — the status chips read in all caps like the
+   rest of the map header. */
+.map-status-filters .chip { text-transform: uppercase; }
+/* Q138/Q146 (2026-10-02): Tanner — the four trap-status buttons wear the same
+   3px white border as the map pins, so buttons and pins read as one language. */
+.map-status-filters .chip.mst-active,
+.map-status-filters .chip.mst-sprung,
+.map-status-filters .chip.mst-pulled,
+.map-status-filters .chip.mst-missing { border: 3px solid #fff; }
+.map-status-filters .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* Map status filter chips carry their pin colors so the buttons read the
+   same as the pins on the map. Off state keeps the color as an outline. */
+/* Q145: chips follow the active pin scheme. */
+.chip.mst-active.on { background: var(--pin-active); border-color: var(--pin-active); color: #0e150a; }
+.chip.mst-sprung.on { background: var(--pin-sprung); border-color: var(--pin-sprung); color: #0e150a; }
+.chip.mst-pulled.on { background: var(--pin-pulled); border-color: var(--pin-pulled); color: #0e150a; }
+.chip.mst-missing.on { background: var(--pin-missing); border-color: var(--pin-missing); color: #0e150a; }
+.chip.mst-active:not(.on) { border-color: var(--pin-active); color: var(--pin-active); }
+.chip.mst-sprung:not(.on) { border-color: var(--pin-sprung); color: var(--pin-sprung); }
+.chip.mst-pulled:not(.on) { border-color: var(--pin-pulled); color: var(--pin-pulled); }
+.chip.mst-missing:not(.on) { border-color: var(--pin-missing); color: var(--pin-missing); }
+/* Q145: pin scheme picker rows (Settings → Appearance). */
+.scheme-row { display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:0 0 8px; color:var(--ink); font-size:16px; font-weight:600; cursor:pointer; }
+.scheme-row[aria-pressed="true"] { border-color: var(--accent); }
+.scheme-dots { display:flex; gap:6px; margin-left:auto; }
+.scheme-dots i { width:22px; height:22px; border-radius:50%; border:2px solid #fff; }
+.scheme-check { color: var(--accent); font-weight:700; }
+/* Q146 (2026-10-02): Tanner reversed Q94 — the map status chips now wear the
+   white pin border in both on and off states; fills and text keep their
+   pin-scheme colors. */
+.map-status-filters .chip.on,
+.map-status-filters .chip:not(.on) { border-color: #fff; }
+/* hr (2026-11-21, Q274, Tanner): the set form's sections ran together —
+   bait, lure, urine and the rest flowed as one long stack and he could
+   misjudge which section a box belonged to. A faint divider line and a
+   breath of space above every section (.setfield) so each one reads as
+   its own block. Same --line the suggestion boxes already wear. */
+.setfield { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 12px; }
+/* Q11: saved-entry suggestions under the bait/lure/urine inputs */
+.suggest { display: none; margin-top: -2px; }
+.suggest.show { display: block; } /* ik (Q306): the ij overlay is reverted — the list sits in the page, as before */
+.suggest-item { display: block; width: 100%; text-align: left; font-size: 15px; color: var(--text);
+  background: var(--card); border: 1px solid var(--line); border-top: none; padding: 9px 12px; cursor: pointer; }
+.suggest-item:first-child { border-top: 1px solid var(--line); border-radius: 10px 10px 0 0; }
+.suggest-item:last-child { border-radius: 0 0 10px 10px; }
+.suggest-item:active { background: var(--line); }
+/* Q26: stacked attractant rows — one input + remove per row, suggestions
+   under each row, "add another" below the stack */
+.attr-row { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+.attr-row .attr-row-input { flex: 1; min-width: 0; }
+.attr-row-x { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--panel); color: var(--muted); border: 1px solid var(--line);
+  font-size: 20px; line-height: 1; padding: 0; }
+.attr-row-x:active { background: var(--line); }
+/* Q236 (2026-11-07): the one-tap clear × inside manual-entry inputs. The
+   wrap keeps the input full-width; the × sits over the input's right edge
+   and only shows while the field has text. */
+.clear-wrap { position: relative; display: block; }
+.attr-row .clear-wrap { flex: 1; min-width: 0; }
+.clear-wrap input[type=text] { padding-right: 42px; }
+.input-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 30px; height: 30px; border-radius: 50%; border: none; background: transparent;
+  color: var(--muted); font-size: 20px; line-height: 1; padding: 0; cursor: pointer; }
+.input-clear:active { background: var(--line); }
+.input-clear[hidden] { display: none; }
+.attr-add { margin-top: 8px; }
+/* Q98: the add-another button hides until a row has a value; base button
+   display:inline-flex overrides the UA [hidden] rule, so this is explicit. */
+.attr-add[hidden] { display: none; }
+/* Q48: quiet coordinates line at the bottom of the set form/detail sheets —
+   small, dim, centered, tap to copy. Not a title, keep it quiet. */
+
+/* Q72 (2026-10-01): odometer photo button sits below the full-width input;
+   live miles readout. */
+.odo-photo-row { display: flex; align-items: center; gap: 8px; margin: 6px 0 4px; flex-wrap: wrap; }
+/* Tanner 2026-10-07: the just-attached thumbnail drops BELOW the button, like
+   the license/documents grid — never squeezed half off the right edge. */
+.odo-photo-row .dim { flex: 1 1 100%; min-height: 0; }
+.odo-photo-row .dim:empty { display: none; }
+.odo-photo-btn { flex: 0 0 auto; padding: 6px 12px; font-size: 13px; }
+.odo-miles { text-align: center; font-weight: 700; font-size: 16px; margin: 8px 0 2px; min-height: 20px; }
+/* Tanner 2026-10-01: route mode — tab bar locked while a route estimate is
+   drawn; the "‹ Back to mileage" chip is the only way out. */
+body.route-locked #tabbar { pointer-events: none; opacity: .35; }
+/* Q79 (2026-10-01): suggestion rows with per-entry delete for user-typed items. */
+.suggest-row { display: flex; align-items: center; }
+.suggest-row .suggest-item { flex: 1; text-align: left; }
+.suggest-del { background: none; border: none; color: var(--dim); font-size: 18px; line-height: 1; padding: 8px 10px; cursor: pointer; }
+.suggest-del:active { color: #f0a49c; }
+/* Q78 (2026-10-01): example hint above each attractant field. */
+.attr-hint { margin: 2px 0 6px; font-size: 13px; }
+/* Q88 (2026-10-01): guide table of contents — section list, tap to jump. */
+.guide-toc { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; background: rgba(255,255,255,.02); }
+.guide-toc-title { font-weight: 700; margin: 0 0 6px; font-size: 14px; }
+.guide-toc-item { display: block; width: 100%; text-align: left; background: none; border: none; color: var(--accent); padding: 6px 0; font-size: 14px; cursor: pointer; }
+.guide-toc-item:active { opacity: .6; }
+/* Q205 (2026-10-19): the Sign & Forage Reference chapter's search bar sticks
+   to the top of the guide sheet while the chapter scrolls under it — the
+   same no-jump sticky treatment as the pane searches (Q198/Q202). */
+.guide-ref-search { position: sticky; top: 0; z-index: 6; background: var(--sheet); padding: 8px 0 10px; }
+/* Q143 (2026-10-01): Tanner — fill the weather chip green like the other
+   left-side map controls. NOTE: Leaflet adds the leaflet-control class ONTO
+   the element returned by onAdd, so the old descendant selector
+   (.leaflet-control #weather-chip) never matched and the chip stayed
+   transparent. Bare #weather-chip matches the element itself. */
+/* hc (2026-11-18, Tanner): the chip's own border was 1px rgba(0,0,0,.25)
+   while both .leaflet-bar controls beside it (zoom, layer cycle) compute
+   2px solid rgba(0,0,0,.2) — Leaflet's .leaflet-touch .leaflet-bar rule
+   outranks the app's border:none — so the chip read borderless next to
+   them. It now carries the identical 2px border; padding drops 1px a
+   side so the box keeps its exact size, radius and place. */
+#weather-chip {
+  position: static; left: auto; bottom: auto; top: auto; right: auto;
+  background: var(--green) !important; border: 2px solid rgba(0,0,0,.2); color: #0e150a;
+  font-size: 13px; font-weight: 700; min-height: 0; border-radius: 14px;
+  display: flex; flex-direction: column; align-items: center; line-height: 1.3;
+  padding: 4px 9px;
+}
+/* Q130 (2026-10-01): Tanner — the left control stack (weather, zoom, layers)
+   sits at the bottom-left of the map, where it used to be, with all three
+   controls centered on one shared vertical axis. */
+.leaflet-bottom.leaflet-left {
+  top: auto !important; bottom: 30px !important;
+  transform: none;
+}
+/* Q93's concern stands: the expanded layers panel must not re-center the
+   column, so it overlays to the right of its toggle instead of stretching
+   the layout. */
+.leaflet-bottom.leaflet-left { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.leaflet-control-layers { position: relative; }
+.leaflet-control-layers-expanded {
+  position: absolute; left: calc(100% + 8px); bottom: 0;
+  white-space: nowrap; z-index: 600;
+}
+/* B21: no white fringe on the rounded corners — the controls are green all
+   the way through, and the layer panel goes dark when expanded. */
+.leaflet-bar { border-radius: 14px; overflow: hidden; background: var(--green); border: none;
+  box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+.leaflet-bar a:first-child { border-radius: 13px 13px 0 0; }
+.leaflet-bar a:last-child { border-radius: 0 0 13px 13px; }
+.leaflet-control-layers { background: transparent; border: none; box-shadow: none; border-radius: 14px; }
+.leaflet-control-layers-toggle { border-radius: 14px; background-color: var(--green); background-clip: padding-box; }
+.leaflet-control-layers-expanded { background: var(--panel); color: var(--ink); border: 1px solid var(--line); }
+/* Q148 (2026-10-06): tap-to-cycle base-layer button — a text label replaces
+   the stock layers-panel toggle glyph. Plain click handler, no hover-
+   dependent behavior, iOS-Safari-safe. */
+/* Q155 (2026-10-06): Tanner — icon per view replaces the truncated text
+   label. Fixed 44px square, emoji glyph centered, no text styling. */
+.leaflet-control-layers-toggle.layer-cycle {
+  background-image: none; width: 44px; height: 44px;
+  line-height: 44px; padding: 0; font-size: 22px;
+  color: #0e150a; text-decoration: none; text-align: center; display: block;
+}
+/* Q149 (2026-10-06): Tanner — thin black outline on the three left-side
+   green map buttons (weather chip, zoom +/-, layers), matching the
+   right-side fab border treatment. Outline, not border, so sizing is
+   untouched. */
+.leaflet-bar, .leaflet-control-layers-toggle { outline: 2px solid #0d0d0d; }
+/* ho (2026-11-21, Q258, Tanner): the chip's black ring kept VANISHING on
+   his iPhone while the zoom/layers rings beside it (same outline rule)
+   stayed — present in some screenshots, gone in others, and computed
+   correct in Chromium. The difference: the chip's CONTENT changes size
+   as the temperature lands, and WebKit intermittently fails to repaint
+   an outline after such a layout change. The chip therefore wears its
+   ring as a box-shadow (0 0 0 2px), which repaints with the element's
+   own layer, over the same drop shadow the leaflet bars carry. His
+   phone is the verdict, as ever. */
+#weather-chip { box-shadow: 0 0 0 2px #0d0d0d, 0 4px 14px rgba(0,0,0,.5); }
+
+/* set-detail status control (changed manually at check time) */
+.status-row { display: flex; align-items: center; gap: 10px; margin: 10px 0 4px; }
+.status-row .field { margin: 0; flex: 0 0 auto; }
+.status-row select { flex: 1; min-width: 0; }
+
+/* ---------- list panes ---------- */
+.scroll { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; padding: 14px 14px 30px; }
+.pane-head { padding: 16px 14px 6px; }
+/* Q111 (2026-10-01): Tanner — app-wide type hierarchy. 1) Screen heading:
+   large, bold, centered. */
+.pane-head h2 { margin: 0 0 2px; font-size: 26px; font-weight: 800; text-align: center; }
+.pane-head p { margin: 0; color: var(--muted); font-size: 14px; }
+
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
+/* Q111: 2) Section subheading — left aligned, divider above, visibly larger
+   than field labels (14px). A touch bigger so it can't be mistaken for the
+   subheading below it. */
+.card h3 { margin: 0 0 8px; font-size: 20px; font-weight: 700; text-align: left; border-top: 1px solid var(--line); padding-top: 10px; }
+/* First h3 in a card needs no divider — it's already at the top. */
+.card h3:first-child { border-top: none; padding-top: 0; }
+/* Q49: collapsible Settings sections — full-width header buttons with a
+   chevron; the body shows/hides via the hidden attribute (reliable on iOS). */
+.setsec { padding: 0 14px; }
+/* gw scope 5 (2026-11-18): ONE bar standard app-wide, set at Tanner's
+   midpoint between the old Paperwork bar (50px tall, 18px title, 22px
+   chevron) and the old Totals bar (52px, 20px, 15px): 51px tall, 19px
+   title, 18.5px chevron, the › glyph in muted cream. Every collapsible
+   header family (.setsec-head here, .totals-card-head, the Seasons
+   official heads, History group heads) is tuned to these numbers. */
+.setsec-head { display: flex; align-items: center; justify-content: space-between; width: 100%; background: none; border: none; color: var(--ink); font-size: 19px; font-weight: 700; line-height: 23px; padding: 14px 0; margin: 0; min-height: 0; cursor: pointer; text-align: left; }
+.setsec-chev { color: var(--muted); font-size: 18.5px; line-height: 1; transition: transform .18s ease; }
+.setsec.open .setsec-chev { transform: rotate(90deg); }
+.setsec-body { padding-bottom: 14px; }
+.setsec-body[hidden] { display: none; }
+/* Tanner 2026-10-07: per-line blocks inside the Paperwork Mileage section —
+   line header with total + Log trip, trip rows below like everywhere else. */
+.pm-line { border-top: 1px solid var(--line); padding: 10px 0 4px; margin-top: 10px; }
+.pm-line:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+.pm-line-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+/* Q135 (2026-10-01): Tanner — the Trap & Snare Rules control matches the two
+   gold buttons above it: gold, caps, centered. It stays the only collapsible
+   one (Q119); the chevron pins right so the label stays truly centered, and
+   the opened body drops as a dark card below the gold button. Scoped to
+   #seasons-rules so sheet collapsibles are untouched.
+   gw (2026-11-18): the scope extends to #seasons-gap — see the note below.
+   hk (2026-11-19): the scope extends to #seasons-deadlines — Deadlines
+   & Permits moved in from Paperwork and takes the identical official
+   treatment, so all three Seasons expanders match element for element. */
+#seasons-rules .card.setsec, #seasons-gap .card.setsec, #seasons-deadlines .card.setsec { background: none; border: none; padding: 0; margin: 12px 0; }
+#seasons-rules .setsec-head, #seasons-gap .setsec-head, #seasons-deadlines .setsec-head {
+  /* gw scope 5: the yellow color treatment stays (scope 1); the DIMENSIONS
+     join the app-wide bar standard — 19px title, 51px single-line bar.
+     gz (2026-11-18): the gap head's long title ("{State} — Tags,
+     Permission, Setbacks & Licensing") wraps to two lines, and at the old
+     10px vertical padding the wrapped box rendered 66px — off the
+     standard the rules head (one line) met. Vertical padding drops to
+     4px and the line-height to 21px, so a two-line head lands on the
+     same 51px box (min-height carries the one-line case, as before). */
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 51px; padding: 4px 40px; margin: 12px 0; line-height: 21px;
+  background: var(--accent); color: var(--accent-ink); border: none; border-radius: var(--radius);
+  font-size: 19px; font-weight: 700; text-transform: uppercase; text-align: center; cursor: pointer;
+}
+#seasons-rules .setsec-chev, #seasons-gap .setsec-chev, #seasons-deadlines .setsec-chev {
+  position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+  color: var(--accent-ink); font-size: 18.5px; line-height: 1; transition: transform .18s ease;
+}
+#seasons-rules .setsec.open .setsec-chev, #seasons-gap .setsec.open .setsec-chev, #seasons-deadlines .setsec.open .setsec-chev { transform: translateY(-50%) rotate(90deg); }
+#seasons-rules .setsec-body, #seasons-gap .setsec-body, #seasons-deadlines .setsec-body {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  margin-top: 8px; padding: 14px;
+}
+/* Color-rule history for the regs-family cards: gp (2026-11-17) gave both
+   a filled-yellow .regs-card treatment; gv (2026-11-18) removed it for
+   the standard .card treatment; gw (2026-11-18, Tanner's correction from
+   his phone) splits the pair: in SEASONS the "{State} — Tags, Permission,
+   Setbacks & Licensing" item is a BUTTON like Trap & Snare Rules — gold
+   bar on top, and beneath it the SAME dark panel the rules open into
+   (the scoped rules above now cover #seasons-gap too, so the two panels
+   match element for element by construction). In PAPERWORK, "Deadlines
+   & Permits" keeps gv's standard green Paperwork treatment — that
+   instruction stands untouched. The .regs-card class stays gone.
+   hk (2026-11-19, Tanner) supersedes that last point: Deadlines &
+   Permits MOVED to Seasons and joins the official family above, so
+   Paperwork carries no deadlines section at all. */
+/* Q99 (2026-10-01): the notes/memos/photos collapsible on the set form, log
+   form, and set detail — a divider sets it off from the fields above. */
+.sheet .setsec { border-top: 1px solid var(--line); margin-top: 10px; }
+/* Q-report: subsection divider inside a merged settings card (Backup & Reports). */
+.setsec-sub { font-size: 12.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); margin: 16px 0 4px; }
+.setsec-sub:first-of-type { margin-top: 4px; }
+/* Iowa Trap & Snare Rules proof (2026-09-30) */
+.rules-sec { font-weight: 700; margin: 12px 0 4px; font-size: 15px; }
+.rules-list { margin: 0 0 8px 20px; padding: 0; }
+.rules-list li { margin: 5px 0; line-height: 1.35; }
+.rules-src { font-size: 12px; }
+.rules-src a { color: var(--accent); }
+.rowline { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.rowline:last-child { border-bottom: none; }
+/* Q15: collapsible per-set setup details on the Totals tab. The row shows
+   the set name and count; tapping expands the labeled setup beneath it. */
+.totals-setrow { cursor: pointer; }
+.rowline[data-totkey] { cursor: pointer; }
+.tchev { color: var(--muted); font-size: 14px; }
+.totals-detail { padding: 2px 0 10px 20px; font-size: 14px; }
+.totals-detail[hidden] { display: none; }
+.totals-detail > div { padding: 1px 0; }
+.dim { color: var(--muted); font-size: 14px; }
+/* Q7: short captions naming each import/export button's file source */
+.imp-cap { color: var(--muted); font-size: 12.5px; margin: -4px 2px 6px; line-height: 1.35; }
+/* Q8: directional arrowheads on the route-estimate polyline. The ➤ glyph
+   points east; JS rotates each one to the segment bearing. */
+.route-arrow { font-size: 18px; line-height: 22px; text-align: center; color: #e8b64c; text-shadow: 0 1px 3px rgba(0,0,0,.75); }
+.big-num { font-size: 26px; font-weight: 800; color: var(--accent); }
+
+.badge { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+.badge.inseason { background: #1d3a1d; color: #9ed69a; border: 1px solid #3f6b3a; }
+.badge.outseason { background: #3d2c10; color: #f5cf7a; border: 1px solid #6b4d1c; }
+.badge.closed { background: #3a1f1b; color: #f0a49c; border: 1px solid #6e2f28; }
+.badge.yearround { background: #16283d; color: #9cc0ee; border: 1px solid #2f4d6e; }
+.badge.status-active { background: #1d3a1d; color: #9ed69a; }
+/* Q140 (2026-10-01): Tanner — stacked-pin menu rows. Full-width tappable
+   rows: set name left, status badge + trap type right. */
+.stack-row { display: flex; align-items: center; gap: 10px; width: 100%;
+  text-align: left; background: var(--card); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px; margin: 0 0 10px; font-size: 16px; cursor: pointer; }
+.stack-row:active { background: #2a2f26; }
+/* gz: in selection mode a stack row shows its picked state — a gold check
+   circle at the left (echoing the pin badge) and a gold-tinted row. */
+.stack-check { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); color: #1c1a12; font-size: 13px; font-weight: 800; line-height: 19px; text-align: center; box-sizing: border-box; }
+.stack-row-sel { border-color: #E7C945; background: #2c2413; }
+.stack-row-sel .stack-check { background: #E7C945; border-color: #E7C945; }
+.stack-name { flex: 1; min-width: 0; font-weight: 700; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; }
+.badge.status-sprung { background: #3d2c10; color: #f5cf7a; }
+.badge.status-pulled { background: #2a2a2a; color: #bdbdbd; }
+.badge.status-missing { background: #1d2b4d; color: #a9c6ee; }
+.badge.status-prospect { background: #2e2145; color: #cdbcf0; }
+.badge.released { background: #2a2a2a; color: #bdbdbd; border: 1px solid #4a4a4a; }
+.badge.alive { background: #1d3a1d; color: #9ed69a; border: 1px solid #3f6b3a; }
+.badge.transported { background: #16283d; color: #9cc0ee; border: 1px solid #2f4d6e; }
+.badge.kept { background: #3d2c10; color: #f5cf7a; border: 1px solid #6b4d1c; }
+.badge.discarded { background: #2a2a2a; color: #8a8a8a; border: 1px solid #3a3a3a; }
+.badge.none { background: transparent; color: #8a8a8a; border: 1px dashed #4a4a4a; }
+.badge.other-ev { background: #2e1d3d; color: #cfa9ee; border: 1px solid #5a3a6e; }
+.req { color: var(--red); }
+.seg { display: flex; gap: 8px; margin: 2px 0 14px; }
+.seg button { flex: 1; padding: 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-size: 16px; font-weight: 600; }
+.seg button.selected { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+/* Set-form status buttons wear their pin colors when selected */
+/* B31: per-status colors removed from the form — the standard brass segmented
+   treatment is the only selected state. Color coding lives on the map. */
+.seg button[hidden], #log-disposition[hidden], #log-disposition-label[hidden] { display: none; }
+/* Q189 fix (Tanner, 2026-10-18): five status buttons no longer squeeze into one
+   row — Prospect was pushed off the right edge of the set form. Status seg
+   wraps to two rows: three across, then two. Scoped to .status-seg only. */
+.status-seg { flex-wrap: wrap; }
+.status-seg button { flex: 1 1 30%; }
+#log-disposition button { white-space: nowrap; font-size: 14px; padding: 12px 4px; }
+
+.warnbox { background: #3d2c10; border: 1px solid #6b4d1c; color: #f5cf7a; border-radius: var(--radius); padding: 12px 14px; margin: 12px 0; font-size: 15px; }
+.warnbox.red { background: #3a1f1b; border-color: #6e2f28; color: #f0a49c; }
+/* Q172 (2026-10-08): green notice variant — the Scorecard "Unspecified" bucket
+   wears this so it reads as a notice, never as a feature card. */
+.warnbox.green { background: #1c2b18; border-color: #435c38; color: var(--ink); }
+.warnbox.green .wb-title { color: var(--muted); }
+.form-error { display: none; color: #f0a49c; font-weight: 700; font-size: 15px; margin: 10px 0 2px; }
+.form-error.show { display: block; }
+.warnbox .wb-title { font-weight: 800; margin-bottom: 4px; }
+/* hk (2026-11-19, Tanner): the Seasons disclaimer's box wears a deep
+   rust-red tint — the same darkness as the warnbox brown it replaces,
+   NOT a bright alarm red; its cream/gold text is unchanged. Scoped by
+   id to the Seasons box alone: .warnbox is shared (the Log a Catch
+   cautions, the set form's bait warning, Scorecard's Unspecified box)
+   and those keep the brown. The disclaimer box is one element whose
+   text renderSeasons swaps per state, so this one rule tints it for
+   every state. */
+#seasons-disclaimer { background: #46221a; border-color: #743c2c; }
+/* Q97 (2026-10-01): the bait-rule head is a standalone collapsible row, not
+   inside a .setsec — slim, amber, chevron rotates on expand.
+   Q160 (2026-10-06): Tanner — the rule box showed empty on his phone. Root
+   cause: .setsec-head's `display:flex` beats the UA `[hidden]{display:none}`,
+   so the header never hid; its stale tap handler then revealed the emptied
+   box. Explicit guard, matching the .attr-add pattern. */
+.baitrule-head[hidden] { display: none; }
+.baitrule-head { color: #f5cf7a; } /* gw scope 5: amber warning ink stays; size/padding now follow .setsec-head */
+.baitrule-head.open .setsec-chev { transform: rotate(90deg); }
+.reminder-tag { font-size: 13px; color: var(--muted); font-style: italic; margin-top: 8px; }
+
+.species-row { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 8px; color: var(--ink); min-height: var(--tap); }
+.species-row .sp-name { flex: 1; }
+.species-row .sp-name .sci { display: block; font-size: 13px; color: var(--faint); font-style: italic; font-weight: 400; }
+.species-row.selected { border-color: var(--accent); background: #2c2413; }
+/* Species silhouettes are black-on-transparent; invert to light-on-dark theme. */
+.sp-icon { width: 40px; height: 40px; object-fit: contain; flex: none; filter: invert(1); }
+.sp-icon-lg { width: 56px; height: 56px; object-fit: contain; flex: none; filter: invert(1); }
+/* ho (2026-11-21, Q256 + Q255): the species detail header as one centered
+   stack, and the method + land label atop each season card. */
+.sp-detail-head { text-align: center; }
+.sp-detail-head .sp-icon-lg { display: block; margin: 0 auto; }
+.sp-detail-head h3 { margin: 6px 0 0; }
+.sp-detail-head .sp-sci { font-style: italic; margin: 2px 0 0; }
+.sp-season-ml { font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.sp-icon.sp-help { display: inline-flex; align-items: center; justify-content: center; filter: none; border: 2px solid currentColor; border-radius: 50%; font-weight: 700; font-size: 22px; line-height: 1; cursor: pointer; }
+
+.stepper { display: flex; align-items: center; gap: 14px; margin: 8px 0; }
+.stepper button { width: 60px; height: 60px; border-radius: 50%; font-size: 28px; padding: 0; min-height: 0; background: var(--panel); color: var(--ink); border: 1px solid var(--line); }
+.stepper .count { font-size: 40px; font-weight: 800; min-width: 70px; text-align: center; }
+
+/* ---------- bottom sheets ---------- */
+#scrim { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 900; display: none; }
+#scrim.show { display: block; }
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 950;
+  background: var(--sheet);
+  border-top: 2px solid var(--line);
+  border-radius: 20px 20px 0 0;
+  /* Q198: svh, not dvh — dvh resizes as iOS viewport state changes (keyboard
+     opening/closing), which made sheets resize mid-typing and the screen
+     jump. svh is the stable small-viewport height: the sheet holds still. */
+  max-height: 92%; max-height: 92svh;
+  display: none; flex-direction: column;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.sheet.show { display: flex; }
+.sheet-grab { width: 44px; height: 5px; border-radius: 3px; background: var(--faint); margin: 10px auto 2px; flex: 0 0 auto; }
+.sheet-head { display: flex; align-items: center; justify-content: center; position: relative; padding: 8px 16px; flex: 0 0 auto; }
+.sheet-head h2 { margin: 0; font-size: 21px; }
+.sheet-x { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); }
+.sheet-x { background: none; border: none; color: var(--muted); font-size: 26px; min-height: 48px; width: 48px; padding: 0; }
+.sheet-body { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; padding: 4px 16px 24px; min-height: 0; }
+/* Q198: pinned search bar for picker sheets — sits between the sheet head and
+   the scrolling body, so the field is always on screen while the list scrolls. */
+.sheet-search { flex: 0 0 auto; padding: 6px 16px 10px; }
+/* Q198/eg: the kind picker holds ONE fixed height. Tanner's screen recording
+   (2026-10-18) showed the sheet hugging its contents: as typed letters
+   narrowed the results, the sheet shrank and the head + search field rode
+   down the screen; deleting letters grew it back. Fixed height = the field
+   never travels, however many kinds match. */
+#sheet-marker-kinds { height: 92%; height: 92svh; }
+/* Q198/eg (app-wide, Tanner's order): the same no-jump rule for the pane
+   searches — History and Seasons fields stick to the top of their pane, so
+   they never scroll away and typing never moves them. (The Log a Catch
+   species list carries a fixed height in its markup for the same reason;
+   the landowner field tops a full-height pane card and never exhibited it.)
+   hb (2026-11-18): the stuck bar now wears the Guide bar's solid footing
+   (Q205: background var(--sheet)) — a proper header the results cannot
+   show through, instead of the bare field floating over the scroll.
+   hl (2026-11-20, Q244, Tanner): the brown footing comes OFF the fields
+   themselves — it was the one property breaking the field family. The
+   fields now compute to the standard input background (#10140c, fully
+   opaque, so the no-show-through purpose survives); in the Guide the
+   brown lives on a wrapper, never on the field. Nothing else changes. */
+#history-search, #seasons-search { position: sticky; top: 0; z-index: 6; }
+/* Q161 (2026-10-06): Tanner — a giant warnbox (e.g. the coyote county-rules
+   alert in Log a Catch) made the sheet content taller than the sheet, and
+   without min-height:0 the flex item refused to shrink, so the sheet never
+   scrolled and the Save button was unreachable below the fold. One-line
+   global fix: every sheet now scrolls no matter how tall its warnings get. */
+.sheet-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.btn-row { display: flex; gap: 10px; }
+.btn-row > * { flex: 1; min-width: 0; }
+/* Tanner 2026-10-01: date boxes were overlapping — flex children must shrink,
+   and iOS date inputs need min-width:0 too or their picker UI overflows. */
+.btn-row input { min-width: 0; }
+/* Q142 rewrite (2026-10-01): three builds of flex-shrink/min-width tweaks
+   never tamed iOS's date inputs on Tanner's phone. These rows no longer
+   rely on shrink math at all: explicit 50/50 columns, inputs pinned to
+   their column width. */
+/* update banner: a new build took charge while this page runs the old one */
+#update-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  background: #2a2416;
+  border-bottom: 2px solid #d9a441;
+  color: #f0e6c8;
+  font-size: 15px;
+}
+#update-reload {
+  background: #d9a441;
+  color: #1a1508;
+  border: none;
+  border-radius: 8px;
+  min-height: 40px;
+  padding: 6px 18px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Reports + Danger Zone date rows: stacked full-width.
+ * Four builds tried to keep native date inputs side-by-side and iOS kept
+ * overlapping them. Stacked fields cannot overlap on any browser, ever. */
+.date-row { display: block; }
+.date-row > .date-col { width: 100%; margin: 0 0 10px 0; }
+.date-row > .date-col:last-child { margin-bottom: 0; }
+.date-col > input[type=date] { display: block; width: 100%; max-width: 100%;
+  min-width: 0; box-sizing: border-box; }
+.date-col > input[type=date]::-webkit-datetime-edit,
+.date-col > input[type=date]::-webkit-datetime-edit-fields-wrapper { min-width: 0; }
+/* iOS Safari lays out date inputs as content-box even with box-sizing set, so
+   the input overshoots its container by its own horizontal padding+border
+   (28px + 2px = 30px, from the base field rule) and bleeds past the card —
+   measured on Tanner's iPhone 2026-10-01. iOS-only: pull the width back so
+   the border box lands exactly on the Line select's width. */
+@supports (-webkit-touch-callout: none) {
+  .date-col > input[type=date] { width: calc(100% - 30px); }
+}
+/* gx (2026-11-18): the same iOS content-box overshoot hit the tag entry's
+   Date tagged input — it stands bare in its sheet (no .date-col around
+   it), so on Tanner's phone it ran ~30px wider than the tag number input
+   and photo button beside it and bled off the sheet's right edge. Same
+   fix as .date-col, extended to all three tag-entry surfaces: the catch
+   log form's Tag section, the post-catch sheet, and the History tag
+   editor.
+   gz (2026-11-18, Tanner's phone, Edit Set + Log a Catch screenshots):
+   the set form's Date Set (#sf-date) ran full-bleed off the screen edge
+   and the catch form's Date (#log-date) AND Time (#log-time) overshot
+   identically — WebKit gives input[type=time] the same intrinsic-sizing
+   treatment. A full sweep found every remaining bare temporal input in
+   the app, and all of them take the same treatment here: #sf-date,
+   #log-date, #log-time, and the two modal dates #m-trip-date (Log/Edit
+   trip) and #m-draw-date (Save drawn route). The only temporal inputs
+   NOT in this list sit inside .date-col wrappers (exp-from/exp-to,
+   purge-from/purge-to), which carry the same fix above. gz-check
+   asserts this coverage structurally so a future bare date/time field
+   cannot slip through. */
+#log-tag-date, #tag-date, #pc-tag-date, #sf-date, #log-date, #log-time, #m-trip-date, #m-draw-date { display: block; width: 100%; max-width: 100%;
+  min-width: 0; box-sizing: border-box; }
+#log-tag-date::-webkit-datetime-edit, #tag-date::-webkit-datetime-edit, #pc-tag-date::-webkit-datetime-edit,
+#log-tag-date::-webkit-datetime-edit-fields-wrapper, #tag-date::-webkit-datetime-edit-fields-wrapper,
+#pc-tag-date::-webkit-datetime-edit-fields-wrapper, #sf-date::-webkit-datetime-edit, #log-date::-webkit-datetime-edit,
+#log-time::-webkit-datetime-edit, #m-trip-date::-webkit-datetime-edit, #m-draw-date::-webkit-datetime-edit,
+#sf-date::-webkit-datetime-edit-fields-wrapper, #log-date::-webkit-datetime-edit-fields-wrapper,
+#log-time::-webkit-datetime-edit-fields-wrapper, #m-trip-date::-webkit-datetime-edit-fields-wrapper,
+#m-draw-date::-webkit-datetime-edit-fields-wrapper { min-width: 0; }
+@supports (-webkit-touch-callout: none) {
+  #log-tag-date, #tag-date, #pc-tag-date, #sf-date, #log-date, #log-time, #m-trip-date, #m-draw-date { width: calc(100% - 30px); }
+}
+/* Tanner 2026-10-01: compact button row — smaller, less clunky. */
+.btn-compact > .btn-secondary { padding: 8px 10px; font-size: 14px; min-height: 0; }
+/* Home-ground prompt (Q53): three equal buttons, no icon, all centered. */
+.home-choices > * { flex: 1 1 0; min-width: 0; text-align: center; }
+
+/* ---------- modal ---------- */
+#modal { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(0,0,0,.6); }
+#modal.show { display: flex; }
+#modal .modal-card { background: var(--sheet); border: 1px solid var(--line); border-radius: 16px; padding: 22px; width: 100%; max-width: 420px; max-height: 84%; max-height: 84dvh; overflow-y: auto; overflow-x: hidden; }
+#modal h3 { margin-top: 0; }
+/* Second modal layer: sits above #modal for the landowner photo viewer. */
+#modal2 { position: fixed; inset: 0; z-index: 1100; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(0,0,0,.75); }
+#modal2.show { display: flex; }
+#modal2 .modal-card { background: var(--sheet); border: 1px solid var(--line); border-radius: 16px; padding: 22px; width: 100%; max-width: 420px; max-height: 84%; max-height: 84dvh; overflow-y: auto; overflow-x: hidden; }
+#modal2 h3 { margin-top: 0; }
+
+/* ---------- toast ---------- */
+#toast {
+  position: fixed; left: 16px; right: 16px; bottom: calc(var(--tabbar-h) + 18px + env(safe-area-inset-bottom));
+  z-index: 1100; background: #0e120a; color: var(--ink);
+  border: 1px solid var(--accent); border-radius: var(--radius);
+  padding: 14px 16px; text-align: center; font-weight: 600;
+  display: none;
+}
+#toast.show { display: block; }
+
+/* ---------- photo zoom (Q241) ---------- */
+/* Q241 (2026-11-14): pinch-to-zoom on every photo in the app. The viewport
+   locks page zoom (user-scalable=no), so the viewer provides its own:
+   pinch to zoom 1x–4x, double-tap toggles 1x/2.5x, drag pans while zoomed.
+   The img grows by width inside a scrollable wrap, so panning is native
+   scrolling. */
+.pv-zoom { overflow: auto; max-height: 68vh; border-radius: 8px; touch-action: none; -webkit-user-select: none; user-select: none; }
+.pv-zoom img { display: block; width: 100%; border-radius: 8px; }
+.pv-zoom-hint { margin-top: 6px; text-align: center; font-size: 13px; color: var(--faint); }
+
+/* ---------- licenses ---------- */
+.lic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+/* Tanner 2026-10-07: trip photos render in the same lic-grid below the row.
+   Hide the grid entirely when the trip has no photos attached. */
+.trip-photogrid { margin-top: 0; }
+.trip-photogrid:empty { display: none; }
+/* Tanner 2026-10-07 (dc): each trip's photos live inside the same box as
+   the trip's data — one card per trip so trips don't flow together. */
+.trip-block { border: 1px solid var(--line); border-radius: 12px; padding: 8px; margin-bottom: 10px; background: var(--panel); cursor: pointer; }
+.trip-block .line-row { border: none; padding: 0; margin-bottom: 0; }
+.trip-block .trip-photogrid:not(:empty) { margin-top: 8px; }
+.trip-block + .trip-block { margin-top: 10px; }
+/* gl: collapsible trip rows — the body stays shut until the row opens. */
+.trip-body { display: none; }
+.trip-block.open .trip-body { display: block; margin-top: 8px; }
+.trip-chev { align-self: center; opacity: .65; font-size: 14px; }
+.trip-block.open .trip-chev { transform: rotate(90deg); }
+.lic-item { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #000; aspect-ratio: 4/3; }
+.lic-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lic-item button { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; min-height: 0; border-radius: 50%; background: rgba(0,0,0,.65); color: #fff; font-size: 18px; padding: 0; }
+/* hl (2026-11-20, Q245): the .lic-link badge rule is gone with the
+   custom-link override it dressed. */
+
+/* ---------- memos / audio ---------- */
+.memo-card { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.memo-row { display: flex; align-items: center; gap: 10px; }
+.memo-row audio { flex: 1; min-width: 0; height: 40px; }
+.memo-row .dim { white-space: nowrap; }
+.memo-transcript { margin: 6px 0 0; font-size: 14px; line-height: 1.45; }
+.memo-catch-tag { margin-bottom: 4px; }
+.rec-indicator { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--red); margin-right: 8px; animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+/* voice memo attached to a catch: quiet flag on the catch row, player opens inline */
+.log-memo { margin-top: 6px; }
+.memo-play { background: none; border: 1px solid var(--line); border-radius: 20px; padding: 4px 12px; font-size: 13px; color: var(--ink); }
+.memo-play .bi, .memo-catch-tag .bi { width: 16px; height: 16px; vertical-align: -3px; margin-right: 6px; }
+.memo-play:disabled { opacity: .5; }
+.log-memo-player { margin-top: 6px; }
+.log-memo-player audio { width: 100%; height: 40px; margin-top: 6px; }
+.log-memo-player audio:first-child { margin-top: 0; }
+
+.voice-preview { background: #10140c; border: 1px dashed var(--line); border-radius: var(--radius); padding: 12px; margin-top: 10px; font-size: 15px; display: none; }
+.voice-preview.show { display: block; }
+
+/* ---------- misc ---------- */
+.empty { text-align: center; color: var(--faint); padding: 40px 20px; }
+#map .empty { padding-right: 96px; } /* Q227: keep the library-fail message clear of the right-side fabs */
+.empty .big { font-size: 44px; margin-bottom: 10px; }
+.hidden-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* ---------- map-screen silhouette icons (build r) ---------- */
+#tabbar button .ti-img { width: 28px; height: 28px; object-fit: contain; filter: invert(1); opacity: 1; }
+#tabbar button.active .ti-img { opacity: 1; }
+#tabbar button .ti-svg { filter: none; color: #fff; }
+
+/* B15: pin placement is modal. While a pin is being placed the tab bar and
+   the line bar are locked — the map stays live, and the placement bar's own
+   buttons are the only way out. */
+body.placing #tabbar,
+body.placing #line-bar { pointer-events: none; }
+body.placing #tabbar,
+body.placing #line-bar { opacity: .45; }
+/* B15-fix: while a placement is armed, the status filters, weather chip, and
+   the other map FABs go dead too — the drop-pin button stays live so the
+   armed placement can still be cancelled. */
+body.placing #map-status-filters,
+body.placing #weather-chip,
+body.placing #btn-locate,
+body.placing #btn-add-gps,
+body.placing #show-pill,
+body.placing .leaflet-control-layers { pointer-events: none; opacity: .45; }
+/* B15: zoom stays live during placement — pan and zoom, nothing else. */
+
+/* gt (2026-11-18, Tanner): the editor lock — while Fix route is open or
+   Draw a route is up, the map's other tools rest: dimmed and inert, so
+   no panel can open over the work and bury it ("kind of like with the
+   issue we had before"). Same shape as the placing lock above. What
+   stays alive is what the work needs: pan, pinch, the +/− zoom control
+   and the basemap cycle button — neither is listed here. The set and
+   sign markers rest too, through the editor-lock checks in their own
+   tap handlers (app.js / markers.js), the way placing does it. */
+body.editor-lock #show-pill,
+body.editor-lock #weather-chip,
+body.editor-lock #route-back-chip,
+body.editor-lock #route-bar,
+body.editor-lock #btn-locate,
+body.editor-lock #btn-drop-pin,
+body.editor-lock #btn-add-gps,
+body.editor-lock #btn-mark,
+body.editor-lock #btn-measure,
+body.editor-lock #btn-track { pointer-events: none; opacity: .45; }
+
+/* ---- trap lines ---- */
+.line-row { display: flex; gap: 8px; align-items: stretch; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
+.line-row.active { border-color: var(--accent); }
+.line-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; background: none; border: none; color: var(--text); text-align: left; padding: 10px 12px; cursor: pointer; }
+.line-name { font-size: 16px; font-weight: 800; }
+.line-row .badge { margin-top: 2px; }
+.line-edit { align-self: center; flex: none; }
+.fab img { width: 30px; height: 30px; object-fit: contain; display: block; }
+/* B23: the crosshair glyph nearly fills its button. Icons ship natively
+   colored now (no more invert) — see B24. */
+#btn-locate img { width: 44px; height: 44px; }
+/* Q218 (2026-10-27): the drop-pin button carries Lydia's track pin — the same
+   artwork the drag-and-drop marker uses (Tanner's order). The pin's content
+   occupies the middle of its square canvas, so the img runs larger than the
+   standard fab glyph; and because the artwork is a black pin, it sits on a
+   sepia-tan disc (brand color) so it reads on the dark button the way it
+   reads on the map. Artwork itself exactly as delivered. */
+#btn-drop-pin img { width: 54px; height: 54px; }
+/* Q219 (2026-10-27): the pin carries a thin white outline (Tanner's order) so
+   the black pin stands out on dark buttons and dark ground. The outline is
+   baked into assets/pin-track-ol.png — a rendered copy of Lydia's SVG with a
+   mathematically even white dilation around the silhouette. Her delivered
+   file is untouched; a CSS shadow stack proved uneven and was rejected. */
+/* 2026-09-29: generalized from #place-bar-only — the home-bar cancel × rendered
+   at the raw 128px with no size rule. */
+.pb-ic { width: 18px; height: 18px; object-fit: contain; filter: invert(1); vertical-align: -3px; margin-right: 6px; }
+/* Branded inline icons (build bo): .bi ships native-colored, .bi.inv inverts for light surfaces. */
+.bi { width: 20px; height: 20px; object-fit: contain; vertical-align: -4px; margin-right: 8px; }
+.bi.inv { filter: invert(1); }
+.empty .big img { width: 46px; height: 46px; object-fit: contain; }
+#weather-chip .wx-ic { width: 26px; height: 26px; object-fit: contain; display: block; }
+.kv { display: grid; grid-template-columns: 110px 1fr; gap: 6px 10px; font-size: 15px; margin: 10px 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; }
+/* Q108 (2026-10-01): Tanner — the set-detail rows (Lure, Urine, Visual, Audio,
+   Other Attractants, Date set, Weather) ran together with no separators. Each
+   row now gets its own divider so it reads as a separate row. Border goes on
+   both dt and dd so the line spans the full width of the grid. */
+#sd-fields > dt:not(:first-child),
+#sd-fields > dd:not(:nth-child(2)) { border-top: 1px solid var(--line); padding-top: 9px; }
+.season-group-head { font-size: 15px; font-weight: 800; color: var(--accent); margin: 18px 0 8px; text-align: center; }
+.log-row { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.log-row .lr-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.log-row .lr-species { font-weight: 700; font-size: 17px; }
+.log-row .lr-count { font-weight: 800; color: var(--accent); font-size: 18px; }
+/* Q38: per-catch delete — small, quiet until needed */
+.log-del { flex: 0 0 auto; width: 32px; height: 32px; border: none; background: none;
+  color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; border-radius: 8px; }
+.log-del:active { background: var(--panel); color: #c00; }
+
+/* ---- history filters ---- */
+.hist-summary { font-size: 15px; margin: 4px 0 10px; }
+#history-search { margin-bottom: 8px; }
+.seg.compact { margin: 2px 0 10px; }
+.seg.compact button { padding: 8px; font-size: 14px; }
+/* Q36: five reason buttons wrap 3+2 on narrow phones */
+#sf-missing-reason { flex-wrap: wrap; }
+#sf-missing-reason button { flex: 1 1 28%; font-size: 13px; padding: 10px 2px; }
+/* Q36: reason picker inside the set-detail modal */
+.mr-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.mr-list button { padding: 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-size: 16px; font-weight: 600; text-align: left; }
+.mr-list button.selected { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip-row { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 8px; -webkit-overflow-scrolling: touch; }
+.chip-row::-webkit-scrollbar { display: none; }
+.chip { flex: 0 0 auto; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: transparent; color: var(--text); }
+.chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.day-head { display: flex; align-items: center; gap: 6px; width: 100%; text-align: left;
+  background: none; border: none; color: var(--accent); font-size: 15px; font-weight: 800;
+  padding: 12px 0 4px; cursor: pointer; }
+/* gw scope 5: the day divider's chevron joins the standard (›, 18.5px,
+   muted, rotates open); its 15px/800 accent date label stays — it is a
+   date divider inside the list, not a section bar. */
+.day-head .chev { margin-left: auto; color: var(--muted); font-size: 18.5px; line-height: 1; transition: transform .18s ease; }
+.day-head .chev.open { transform: rotate(90deg); }
+.lr-notes { font-size: 14px; color: var(--muted); margin-top: 4px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.log-row.expanded .lr-notes { white-space: normal; }
+/* gw: the History row's tag line rides the same expand as the notes —
+   invisible while collapsed, plain when open. */
+.log-row .tag-line { display: none; margin-top: 6px; align-items: center; gap: 8px; flex-wrap: wrap; }
+.log-row.expanded .tag-line { display: flex; }
+/* gw: My Tags rows in Paperwork — the log-row look, tappable. */
+.tag-row { padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.tag-row:last-child { border-bottom: none; }
+.tag-row .tag-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.tag-row .tag-species { font-weight: 700; font-size: 17px; }
+.tag-row .tag-num { font-weight: 800; color: var(--accent); }
+.tag-row .tag-flex { display: flex; gap: 10px; align-items: flex-start; }
+.tag-row .tag-flex .tag-main { flex: 1; min-width: 0; }
+.tag-thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; flex: 0 0 auto; }
+.sp-group { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; overflow: hidden; }
+/* gw scope 5: History group bars join the standard — 19px title, 51px
+   bar, › chevron at 18.5px rotating open (padding is 14px vertical to
+   land the same 51px inside the group's own horizontal padding). */
+.sp-head { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left;
+  background: var(--panel); border: none; border-radius: 0; color: var(--text);
+  padding: 14px 12px; min-height: 0; cursor: pointer; line-height: 23px; }
+.sp-name { font-weight: 700; font-size: 19px; }
+.sp-head .chev { font-size: 18.5px; line-height: 1; transition: transform .18s ease; }
+.sp-head .chev.open { transform: rotate(90deg); }
+.sp-total { font-weight: 800; color: var(--accent); font-size: 17px; margin-left: auto; }
+.sp-head .chev { color: var(--muted); }
+.sp-sub { padding: 0 12px 10px; }
+.sp-body { border-top: 1px solid var(--line); padding: 0 12px; }
+.sp-body .log-row:last-child { border-bottom: none; }
+.about-logo { width: 72px; height: 72px; border-radius: 16px; object-fit: contain; padding: 6px; box-sizing: border-box; background: radial-gradient(ellipse at 50% 40%, #2B341B 0%, #141810 78%); }
+.checkline { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; }
+.checkline input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--accent); }
+/* Q39 modifications section */
+.mods-sect { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.mods-title { font-weight: 600; margin-bottom: 2px; }
+.mods-hint { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.mods-sub { font-size: 12px; color: var(--muted); margin: 8px 0 2px; text-align: center; }
+.modline { display: flex; align-items: center; gap: 10px; padding: 7px 0; cursor: pointer; }
+.mod-addrow { display: flex; gap: 8px; margin-top: 8px; }
+.mod-addrow input { flex: 1; min-width: 0; }
+/* Q101 (2026-10-01): Tanner — checkbox stacks go two-across to save space.
+   Used by the mods section and the settings toggle groups. */
+.checkgrid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; }
+.checkgrid .checkline { padding: 7px 0; font-size: 15px; }
+/* gx (2026-11-18): every toggle in the Settings checkgrids carries its own
+   explanation under its label (Tanner's approved copy table) — same .dim
+   voice as the Feature Toggles explanations. */
+.checkgrid .tnote { margin: 0 0 8px; }
+/* Q103: coordinate footer, small and dim, tap to copy — only rendered when
+   the Privacy toggle is on. */
+.coords-bottom { font-size: 11px; color: var(--muted); text-align: center; margin: 12px 0 4px; }
+.coords-bottom:active { opacity: .6; }
+
+/* ---- weather tab ---- */
+.wx-temp { font-size: 32px; font-weight: 800; }
+.wx-cond { margin-top: 4px; font-size: 16px; font-weight: 600; }
+.wx-meta { margin-top: 8px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.wx-hour { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.wx-hour:last-child { border-bottom: none; }
+.wx-day { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.wx-day:last-child { border-bottom: none; }
+.wx-day-top { display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
+.wx-day .dim { font-size: 13px; margin-top: 2px; line-height: 1.4; }
+.wx-alert { padding: 10px 12px; border-left: 4px solid #c0392b; background: rgba(192,57,43,.08); border-radius: 8px; margin-bottom: 8px; font-size: 14px; line-height: 1.4; }
+.wx-alert:last-child { margin-bottom: 0; }
+.wx-alert details { margin-top: 6px; }
+.wx-alert summary { cursor: pointer; color: var(--muted); }
+
+/* ---- centered page furniture (all tabs) ---- */
+.pane-head { text-align: center; }
+.hist-summary { text-align: center; }
+.chip-row { justify-content: safe center; }
+/* Q111: card h3 stays left-aligned (see above) — not centered. */
+.season-group-head { text-align: center; }
+.warnbox { text-align: center; }
+#pane-licenses .scroll > p.dim { text-align: center; }
+#sheet-weather .sheet-body > h3, #sheet-weather .sheet-body > p.dim { text-align: center; }
+#sheet-weather #weather-now { text-align: center; }
+
+/* build ag: scorecard, trap-check, photos */
+.photo-strip { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px; }
+.photo-strip:empty { display: none; }
+.photo-thumb { width: 76px; height: 76px; object-fit: cover; border-radius: 10px; flex: 0 0 auto; border: 1px solid var(--line); }
+.photo-thumb.sm { width: 48px; height: 48px; border-radius: 8px; }
+.log-photos { display: flex; gap: 6px; margin-top: 6px; }
+/* fx (2026-11-15): photo gallery — grid of every photo on the line, labeled. */
+.gal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.gal-tile { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg2); cursor: pointer; }
+.gal-tile img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+.gal-cap { padding: 5px 7px 6px; }
+.gal-title { display: block; font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gal-sub { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#pane-map { position: relative; }
+.sc-row { display: flex; align-items: baseline; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+/* Q172 (2026-10-08): clear separation between the Scorecard filter controls
+   (season/category toggles + species search) and the results below them. */
+.sc-results { margin-top: 22px; }
+.sc-results-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.sc-results-head::before, .sc-results-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.sc-results-head span { font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+.sc-name { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.sc-rate { font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Sponsor chip on Scorecard rows: the maker's logo, tappable for their bio.
+   The chip never affects rank — it only marks products whose maker sponsors. */
+.sc-chip { flex: 0 0 auto; align-self: center; width: 30px; height: 30px; padding: 0;
+  border: none; border-radius: 8px; background: #fff; cursor: pointer; }
+.sc-chip img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; display: block; }
+/* Scorecard honesty rule: ranks are earned, never bought. */
+.scorecard-honesty { margin-top: 14px; padding: 14px 12px; text-align: center;
+  border: 2px solid var(--accent); border-radius: 14px; color: var(--accent); font-size: 15px; }
+.scorecard-honesty strong { color: var(--accent); }
+
+/* Q170: Sponsored Products directory on the Scorecard tab */
+#sc-sp-q { width: 100%; margin-top: 10px; }
+.sp-card { display: flex; align-items: center; flex-wrap: nowrap; gap: 10px; padding: 12px 14px; margin-top: 8px;
+  border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+.sp-card:active { opacity: .75; }
+.sp-logo { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex: 0 0 auto; }
+.sp-info { flex: 1 1 auto; min-width: 0; }
+/* il (Q307): Compare keeps its standard size beside the product instead
+   of wrapping under the row and stretching full-width. */
+#sc-sp-list [data-sp-compare] { flex: 0 0 auto; width: auto; } /* width:auto beats the .btn base width:100% — that base width was crushing the info block to zero */
+/* ij (Q304): the Sponsored tag in the standard row dress — a small gold
+   label in the row, not the one-off pill. */
+.sp-tag { display: inline-block; margin-top: 3px; color: #E7C945; font-size: 12px;
+  font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+/* ig (Q302): product names read whole — they wrap instead of cutting off at 'Ghost\u2026' */
+.sp-product { font-weight: 700; white-space: normal; }
+.sp-brand { font-size: 12px; }
+
+/* Q171: sponsor bio full-screen sheet (the demo design) */
+#modal.sponsor-sheet { padding: 0; background: rgba(0,0,0,.92); }
+#modal.sponsor-sheet .modal-card { width: 100%; max-width: none; height: 100%; max-height: none;
+  border: none; border-radius: 0; background: transparent; padding: 0; }
+.sp-bio-sheet { position: relative; min-height: 100%; padding: 110px 30px 44px; text-align: center; }
+.sp-bio-x { position: absolute; top: 56px; right: 16px; background: none; border: none;
+  color: var(--muted); font-size: 36px; line-height: 1; padding: 10px; cursor: pointer; }
+.sp-bio-logo { height: 124px; width: auto; max-width: 220px; border-radius: 0; object-fit: contain; }
+.sp-bio-name { text-transform: uppercase; letter-spacing: .1em; font-size: 30px; margin: 20px 0 8px; }
+.sp-bio-tagline { color: var(--accent); text-transform: uppercase; letter-spacing: .2em;
+  font-weight: 700; font-size: 15px; }
+.sp-bio-div { border: none; border-top: 1px solid var(--line); margin: 24px 44px; }
+.sp-bio-h { color: var(--accent); text-transform: uppercase; letter-spacing: .24em;
+  font-size: 15px; margin: 28px 0 16px; }
+.sp-bio-p { line-height: 1.65; font-size: 16px; margin: 0 0 14px; }
+.sp-bio-prod { margin: 0 0 20px; }
+.sp-bio-prodname { font-weight: 700; font-size: 17px; }
+.sp-bio-proddesc { font-size: 14px; margin-top: 6px; line-height: 1.55; }
+.sp-bio-visit { display: inline-block; margin-top: 28px; background: var(--accent);
+  color: var(--accent-ink); font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+  font-size: 16px; padding: 17px 52px; border-radius: 999px; text-decoration: none; }
+.sp-bio-sponsored { margin-top: 56px; color: var(--accent); text-transform: uppercase;
+  letter-spacing: .32em; font-size: 13px; }
+
+/* ---- equal-size History disposition filter chips, scrollable row ---- */
+#hist-disp-chips { overflow-x: auto; justify-content: flex-start; }
+#hist-disp-chips .chip { flex: 0 0 auto; width: 172px; text-align: center; padding: 10px 8px; font-size: 13px; white-space: nowrap; }
+
+/* ---- History report filters (build aq) ---- */
+#exp-filters-clear { width: 100%; margin: 4px 0; }
+#exp-dim-filters .dim-label { font-size: 13px; font-weight: 700; color: var(--muted); margin: 12px 0 2px; text-align: center; }
+#exp-dim-filters .btn-row > div { min-width: 0; }
+/* Q174 (2026-10-08): multi-select dropdown buttons — look like the app's other
+   dropdowns at rest; tap to open the checklist sheet. */
+.ms-select { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; min-height: var(--tap); background: #10140c; color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  font-family: inherit; font-size: 17px; padding: 12px 14px; cursor: pointer; text-align: left; }
+.ms-select .ms-value { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ms-select .ms-chev { color: var(--muted); font-size: 20px; line-height: 1; flex: 0 0 auto; }
+.ms-row { display: flex; align-items: center; gap: 12px; width: 100%;
+  background: none; border: none; border-bottom: 1px solid var(--line);
+  color: var(--ink); font-size: 17px; padding: 14px 4px; cursor: pointer; text-align: left; }
+.ms-check { flex: 0 0 28px; height: 28px; border: 1px solid var(--line); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent-ink); font-size: 18px; font-weight: 700; }
+.ms-row.on .ms-check { background: var(--accent); border-color: var(--accent); }
+.ms-row.on { font-weight: 600; }
+
+/* ---- demo mode phone framing (build am, ?demo=1 only) ---- */
+body.demo-shot { background: #05070a; }
+body.demo-shot #view-splash,
+body.demo-shot #view-onboard,
+body.demo-shot #view-main { max-width: 430px; margin-left: auto; margin-right: auto; }
+body.demo-shot #view-main { box-shadow: 0 0 80px rgba(0,0,0,.65); min-height: 100dvh; }
+
+/* Trapper's guide + legal notices (Settings → Help & legal) */
+.guide-body h3 { margin: 20px 0 8px; font-size: 17px; }
+.guide-body h3:first-child { margin-top: 4px; }
+.guide-body p { margin: 8px 0; line-height: 1.55; }
+.guide-body ol, .guide-body ul { margin: 8px 0; padding-left: 22px; line-height: 1.55; }
+.guide-body li { margin: 5px 0; }
+
+/* ---------- sponsors (Q67: inside the suggestion menus + Q32 tap-for-bio) ---------- */
+/* Q67: sponsored products sit at the top of the bait/lure suggestion menus.
+   The product name fills the row on tap; the eye opens the sponsor bio. */
+.suggest-sponsor { display: flex; align-items: stretch; background: var(--card);
+  border: 1px solid var(--line); border-top: none; }
+.suggest-sponsor:first-child { border-top: 1px solid var(--line); border-radius: 10px 10px 0 0; overflow: hidden; }
+.suggest-fill { flex: 1 1 auto; min-width: 0; text-align: left; font-size: 15px; color: var(--text);
+  background: none; border: none; padding: 9px 12px; cursor: pointer;
+  display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.suggest-fill:active { background: var(--line); }
+/* Q69: the product name shrinks to a single line (ellipsis if it's still
+   too long); the Sponsored pill shrinks a touch. */
+.suggest-name { font-size: 13.5px; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; min-width: 0; flex: 1 1 auto; }
+.sponsor-eye { flex: 0 0 46px; background: none; border: none; border-left: 1px solid var(--line);
+  font-size: 19px; color: var(--muted); cursor: pointer; min-height: 0;
+  display: flex; align-items: center; justify-content: center; padding: 5px; }
+.sponsor-eye:active { background: var(--line); color: var(--ink); }
+/* Q69: the sponsor logo replaces the eye — object-fit: contain keeps the
+   whole logo inside the visible icon area, never cropped. */
+.sponsor-logo { width: 100%; height: 100%; max-width: 36px; max-height: 36px;
+  object-fit: contain; pointer-events: none; }
+.pill {
+  font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  background: var(--accent); color: var(--accent-ink); border-radius: 20px; padding: 2px 8px;
+  white-space: nowrap; flex: 0 0 auto; }
+.sponsor-bio { text-align: center; }
+.sponsor-bio-badge { width: 96px; height: 96px; border-radius: 12px; object-fit: cover; }
+.sponsor-bio h3 { margin: 10px 0 6px; }
+.sponsor-bio p { margin: 0 0 12px; line-height: 1.55; color: var(--ink); }
+.sponsor-bio a.btn-small { text-decoration: none; display: inline-block; }
+
+/* Q8: back-button to the mileage dialog while a route estimate is drawn — a
+   floating gold button, bottom-center, only present while the route is up. */
+#route-back-chip {
+  position: absolute; bottom: 88px; left: 50%; transform: translateX(-50%);
+  z-index: 500; width: auto; white-space: nowrap;
+  padding: 10px 18px; border-radius: 999px;
+  outline: 2px solid #0d0d0d; /* Q165 (2026-10-07): Tanner — same black outline
+    as the weather chip / zoom / layers controls, so every floating map
+    control reads as one family over satellite imagery. */
+  box-shadow: 0 2px 10px rgba(0,0,0,.5);
+}
+/* BQ1 (2026-09-30): the hidden attribute must always win — a stuck
+   "Back to mileage" chip is never acceptable. */
+#route-back-chip[hidden] { display: none !important; }
+body.placing #route-back-chip { display: none; }
+
+/* Mileage dialog buttons read in all caps, like the tab labels. */
+.mbtns button { text-transform: uppercase; letter-spacing: .6px; }
+
+/* History disposition filters: stacked grid, no horizontal slide (Tanner 2026-09-30). */
+#hist-disp-chips { flex-wrap: wrap; overflow-x: visible; gap: 8px; padding-bottom: 10px; }
+#hist-disp-chips .chip { flex: 1 1 28%; text-align: center; padding: 10px 6px; font-size: 14px; }
+
+/* Totals section cards: tappable collapsing headers (Tanner 2026-09-30). */
+/* gw scope 5: Totals bars join the app-wide standard (51px, 19px title,
+   18.5px › in muted cream, rotating on open like .setsec) — the h3 inside
+   sheds the .card h3 border/padding so the button's own box is the bar. */
+/* gz (2026-11-18, Tanner's gx phone check): the gw midpoint standard was
+   applied to the HEAD alone (51px), but the Totals cards are plain .card
+   wrappers carrying 14px of padding above AND below the head, so the box
+   Tanner actually sees rendered 81px and never slimmed. The totals card
+   now carries no vertical padding of its own — the head is the box
+   (51px + the card's 2px of border = 53, the same rendered size as the
+   .card.setsec sections) — and the expanded body takes the bottom
+   padding the card used to lend it. Horizontal padding is unchanged. */
+.totals-card { padding: 0 14px; }
+.totals-card-body { padding-bottom: 14px; }
+.totals-card-head { display: flex; align-items: center; justify-content: space-between; width: 100%; background: none; border: none; padding: 14px 0; margin: 0; min-height: 0; cursor: pointer; color: inherit; font: inherit; line-height: 23px; text-align: left; }
+.totals-card-head h3 { margin: 0; font-size: 19px; line-height: 23px; border-top: none; padding-top: 0; }
+.totals-card-head .tchev { color: var(--muted); font-size: 18.5px; line-height: 1; transition: transform .18s ease; }
+.totals-card-head[aria-expanded="true"] .tchev { transform: rotate(90deg); }
+
+/* Landowner phone rows: number plus one-tap Call / Text (Tanner 2026-09-30). */
+.lo-phone { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; }
+.lo-phone-num { font-weight: 700; font-size: 16px; }
+.lo-phone-btns { display: flex; gap: 6px; flex: 0 0 auto; }
+.lo-phone-btns a { text-decoration: none; }
+/* Tanner 2026-10-01: Call/Text buttons — centered text, rounded to match the app. */
+.lo-phone-btns .btn-small { justify-content: center; border-radius: var(--radius); }
+/* Q136 (2026-10-01): Tanner — the icon + label are centered INSIDE the
+   Call/Text buttons, and the buttons run narrower/shorter so the phone
+   number fits on one line. Root cause of the miss: these are <a> elements
+   without the `btn` class, so they never matched `button, .btn` and had no
+   flex container — the old justify-content rule did nothing. */
+.lo-phone-btns .btn-small {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; font-size: 14px; padding: 6px 10px;
+}
+.lo-phone-btns .btn-small .bi { margin-right: 0; }
+.lo-phone-num { white-space: nowrap; }
+/* Tanner 2026-10-01: border around the landowner notes so it reads as a box. */
+.lo-notes-box { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
+
+/* One-tap remove for a single landowner phone number (Tanner 2026-09-30). */
+
+/* ===== Q190/Q191 (2026-10-18): sign & forage markers ===== */
+#mk-hint { background: var(--accent); color: var(--accent-ink); display: none; flex: 0 0 auto; z-index: 500; padding: 9px 14px; font-size: 14.5px; font-weight: 600; text-align: center; }
+#mk-hint.show { display: block; }
+#mk-place-bar, #mk-area-bar { flex: 0 0 auto; z-index: 500; display: none; align-items: center; justify-content: center; gap: 10px; padding: 10px 14px; font-size: 15px; font-weight: 600; background: #1d2a12; color: #fff; border-bottom: 1px solid var(--line); }
+#mk-place-bar.show, #mk-area-bar.show { display: flex; }
+.fab-diamond { width: 24px; height: 24px; }
+/* fs (2026-11-14, Tanner): the ruler glyph reads small at 24px — render it
+   at 30px, the same size as the PNG fab icons, so it reads as a ruler. */
+#btn-measure svg { width: 30px; height: 30px; }
+.mk-pin { width: 30px; height: 30px; background: #2c3e2d; border: 2px solid #f0d28a; border-radius: 8px; transform: rotate(45deg); display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,.35); }
+.mk-pin.mk-place { width: 36px; height: 36px; border-color: #fff; }
+.mk-glyph { width: 21px; height: 21px; fill: none; stroke: #f5efdd; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transform: rotate(-45deg); }
+.mk-pin .mk-glyph { transform: rotate(-45deg); }
+.mk-kind-ic { flex: 0 0 auto; width: 34px; height: 34px; background: #2c3e2d; border: 2px solid #f0d28a; border-radius: 8px; transform: rotate(45deg); display: inline-flex; align-items: center; justify-content: center; margin: 4px; }
+.mk-kind-ic .mk-glyph { width: 22px; height: 22px; }
+.mk-kind-ic.big { width: 46px; height: 46px; }
+.mk-kind-ic.big .mk-glyph { width: 30px; height: 30px; }
+/* gy (2026-11-18, Tanner's screenshot of live he): this wore a
+   --card variable with a pure-white fallback — and --card is defined
+   nowhere, so the button rendered WHITE with the sheet's pale ink on
+   it, unreadable, while
+   every other field wears the dark treatment. It now carries the
+   standard field treatment verbatim (the base field rule / .ms-select
+   family): #10140c ground, var(--ink) text, 1px var(--line) border,
+   var(--radius), var(--tap) min-height. One element serves the New and
+   Edit marker forms (markers.js openForm), so both are covered. */
+.mk-kind-choice { width: 100%; min-height: var(--tap); display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; font-family: inherit; font-size: 17px; background: #10140c; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); margin-bottom: 12px; }
+.mk-kind-choice #mk-kind-name { display: inline-flex; align-items: center; gap: 8px; }
+.mk-kind-choice .mk-kind-ic { width: 28px; height: 28px; margin: 0; }
+.mk-kind-choice .mk-kind-ic .mk-glyph { width: 18px; height: 18px; }
+.mk-fam-head { font-size: 12.5px; font-weight: 800; letter-spacing: 1.1px; color: #8a6d3b; margin: 16px 0 4px; text-transform: uppercase; }
+.mk-kind-row { width: 100%; display: flex; align-items: center; gap: 12px; padding: 7px 4px; background: none; border: none; border-bottom: 1px solid var(--line); font-size: 16.5px; color: inherit; text-align: left; cursor: pointer; }
+.mk-kind-nm { flex: 1; }
+.mk-disclaimer { background: #fdf3d7; border: 1px solid #e3cf8f; border-radius: 10px; padding: 9px 12px; font-size: 13.5px; color: #5a4712; margin: 8px 0; }
+.mk-detail-head { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
+.mk-detail-head h3 { margin: 0; }
+.mk-note-card p, .mk-info-card p { margin: 4px 0; }
+.mk-safety { color: #8a4b12; }
+.mk-form-photos, .mk-detail-photos { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.mk-thumb { width: 74px; height: 74px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+.mk-ref-fam { margin: 18px 0 6px; color: #2c3e2d; }
+.mk-ref-row { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+.mk-ref-row p { margin: 3px 0; }
+.mk-src { font-size: 13px; padding-left: 18px; }
+.mk-src li { margin: 5px 0; }
+
+/* ===== Q190 Show button + sheet (2026-10-18) ===== */
+/* Q232 (2026-11-06): the bulk control lives IN the Show pill — one pill
+   carrying the count and the Select all button. The wrapper holds the pill
+   chrome; the Show button inside is bare text (it opens the filter sheet),
+   and the gold button appears only when the filter is narrowed to one
+   status. The old bottom bulk bar (.bulk-bar, Q229) is gone, and with it
+   the bulk-on fab lift. */
+/* Pill width cap (2026-12-12, Chris field report): at 92vw the expanded
+   pill's right edge reached 53px past the left edge of the right-side
+   .map-fabs column (right: 12px + 58px wide = the right 70px), covering
+   its top control (#btn-locate) on shorter viewports. The pill is
+   centered, so a max-width of calc(100% - 164px) lands its right edge at
+   100% - 82px — 12px clear of the fab column at any viewport size. The
+   label already wraps between statuses inside the cap (.show-label /
+   .show-part, hl above); short labels are unaffected (width: max-content
+   under the cap, exactly as before). */
+.show-pill { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 600; display: flex; align-items: center; gap: 10px; width: max-content; max-width: calc(100% - 164px); background: rgba(18,22,14,.88); border: 3px solid #fff; border-radius: 999px; padding: 4px 8px 4px 16px; }
+.show-btn { flex: 1 1 auto; min-width: 0; min-height: 0; background: none; border: none; padding: 0; font-size: 16px; font-weight: 700; color: #f5efdd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Q232 fix (2026-11-06): the label rides in a block span so a too-long label
+   ellipsizes from the START — a bare <button> centers its text and clips
+   both ends with no ellipsis, in Safari and in Chromium alike (Tanner's
+   06:51 screenshot). The span shrink-to-fits and centers itself, so short
+   labels stay centered in the pill.
+   hl (2026-11-20, Q242, Tanner): the ellipsis retires. The span now wraps —
+   each status is a .show-part that never breaks internally, so a list too
+   long for one line beside the Pick sets button folds BETWEEN statuses
+   into a second row and every toggled-on status reads whole (the same
+   two-row cure as build ec's status seg). One row whenever it fits,
+   exactly as before; rows center like the pill itself. Mechanism,
+   measured on the bench (not guessed): the span is a plain wrapping
+   block, and the pill takes width: max-content capped by its existing
+   max-width: 92vw — so the pill is exactly as wide as the one-line
+   label whenever that fits (hk's geometry, unchanged), and only at
+   the cap does the button get a definite width for the label to wrap
+   inside. Left to its old shrink-to-fit, the pill collapsed to the
+   widest single status and stacked all six on their own lines. */
+.show-label { display: block; margin: 0 auto; text-align: center; white-space: normal; }
+.show-part { white-space: nowrap; }
+.show-pill .bulk-btn { flex: 0 0 auto; background: var(--accent); color: var(--accent-ink); border: none; border-radius: 24px; padding: 4px 14px; min-height: 0; font-size: 16px; font-weight: 800; white-space: nowrap; }
+#btn-bulk[hidden] { display: none; }
+/* Q232: Edit-all sheet rows — label above a full-width select. */
+.bulk-edit-row { display: block; margin: 12px 0; font-size: 16px; font-weight: 700; color: var(--ink); }
+.bulk-edit-row select { display: block; width: 100%; margin-top: 6px; padding: 10px; font-size: 16px; border-radius: 10px; border: 1px solid var(--line); background: #10150c; color: #fff; }
+/* hp (Q269): the Edit-all fields are text combos now, like the set form's */
+.bulk-edit-row input[type="text"] { margin-top: 6px; }
+/* gx (2026-11-18): the bulk rows' old ghost treatment (background: none,
+   hairline-only border — the .bulk-status-row rule that stood here) matched
+   no other menu or sheet in the app; Tanner's order was the standard sheet
+   dress. The Actions menu and Edit all now use the standard buttons
+   (btn-secondary / btn-danger / btn-primary in a .sheet-actions stack), and
+   the status picker's rows are solid btn-secondary buttons carrying their
+   status dot — .bulk-pick-row only spaces them. The family's modal card
+   takes the sheets' own panel treatment via .sheet-dress (opt-in per open,
+   removed by showModal): same var(--sheet) panel, 2px var(--line) border,
+   20px radius, sheet insets, and the 21px sheet-title size. */
+.bulk-pick-row { margin-bottom: 10px; }
+#modal.sheet-dress .modal-card { border: 2px solid var(--line); border-radius: 20px; padding: 20px 16px 24px; }
+#modal.sheet-dress h3 { font-size: 21px; }
+.bulk-dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; vertical-align: -2px; }
+.show-row { display: flex; align-items: center; gap: 12px; padding: 11px 4px; border-bottom: 1px solid var(--line); font-size: 17px; cursor: pointer; }
+.show-row input[type="checkbox"] { margin-left: auto; width: 22px; height: 22px; accent-color: #7fa650; }
+/* ft (2026-11-14, Tanner): the Show pill's set-name list. The status name is
+   a button that expands its sets; the names sit indented under their status,
+   A–Z, and tapping one jumps the map to that set. */
+.show-name-btn { flex: 1; display: flex; align-items: center; gap: 8px; background: none; border: none; color: inherit; font: inherit; text-align: left; padding: 0; cursor: pointer; min-width: 0; }
+.show-chev { opacity: .55; font-size: 14px; flex: 0 0 auto; }
+.show-names { padding-left: 30px; }
+.show-setname { display: block; width: 100%; text-align: left; background: none; border: none; border-bottom: 1px solid var(--line); color: inherit; font: inherit; font-size: 16px; padding: 9px 4px; cursor: pointer; }
+/* hc (2026-11-18) picker dress, kept by hd for the Pick list's rows (the
+   picker moved to its own sheet — see renderPickList): the check circle
+   mirrors the stack rows' (gz): an empty ring until picked, then
+   gold-filled with the dark check; the picked row tints gold like a
+   picked stack row. */
+.show-setname-pick { display: flex; align-items: center; }
+.show-setcheck { flex: 0 0 auto; width: 22px; height: 22px; margin-right: 10px; border-radius: 50%; border: 2px solid var(--line); color: #1c1a12; font-size: 13px; font-weight: 800; line-height: 19px; text-align: center; box-sizing: border-box; }
+.show-setname-sel { background: #2c2413; color: #f5cf7a; }
+.show-setname-sel .show-setcheck { background: #E7C945; border-color: #E7C945; }
+/* hj (2026-11-19): the Pick list's per-status Select all / Clear all row —
+   a setname row's exact dress and size (the classes above); the label
+   carries weight so it reads as the group's control, not another set. */
+.show-pickall .show-setname-label { font-weight: 700; letter-spacing: .02em; }
+.show-noname { display: block; padding: 9px 4px; font-size: 15px; }
+.show-dot { flex: 0 0 auto; width: 15px; height: 15px; border-radius: 50%; border: 2px solid rgba(255,255,255,.55); }
+/* ho (2026-11-21, Q247, Tanner): in the Pick list every row's circle sits
+   at ONE left margin — the top Select-all-shown row, each group's Select
+   all, and every set — in a straight column under the group header's
+   status dot. The 30px names indent belongs to the Show (jump) list,
+   whose rows carry no circle; the pick rows drop it. */
+#pick-list .show-names { padding-left: 0; }
+/* The global button rule centers a button's content as a group
+   (justify-content: center) — on the pick rows that centered the
+   circle+name unit, so the circles wandered with name length. The pick
+   rows start at the left, always. */
+.show-setname-pick { justify-content: flex-start; }
+/* ho (2026-11-21, Q253): the selection Actions sheet's picked-names list —
+   left-aligned, scrolls when long; a tap on a name unpicks that set. */
+.sel-names { max-height: 36vh; overflow-y: auto; margin: 10px 0 2px; border-top: 1px solid var(--line); }
+.sel-name-row { display: flex; align-items: center; justify-content: flex-start; width: 100%; text-align: left; background: none; border: none; border-bottom: 1px solid var(--line); color: inherit; font: inherit; font-size: 16px; padding: 9px 4px; cursor: pointer; }
+.sel-name-row .sel-name-x { margin-left: auto; color: var(--accent); font-weight: 700; padding-left: 12px; }
+.show-name { flex: 1; }
+.show-count { opacity: .6; font-size: 13.5px; }
+.show-fam { padding-left: 30px; font-size: 15.5px; }
+.show-sign-head { cursor: default; }
+.show-expand { background: none; border: none; color: inherit; font-size: 18px; padding: 4px 8px; cursor: pointer; }
+
+/* ===== Q192 live route tracking (2026-10-18) ===== */
+#track-bar { flex: 0 0 auto; z-index: 500; display: none; align-items: center; justify-content: center; gap: 10px; padding: 10px 14px; font-size: 15px; font-weight: 600; background: #2a1214; color: #fff; border-bottom: 1px solid var(--line); }
+#track-bar.show { display: flex; }
+/* Q200: the saved-route bar — same family as the place/track bars. */
+#route-bar { flex: 0 0 auto; z-index: 500; display: none; align-items: center; justify-content: center; gap: 10px; padding: 10px 14px; font-size: 15px; font-weight: 600; background: #1d2a12; color: #fff; border-bottom: 1px solid var(--line); }
+#route-bar.show { display: flex; }
+#fix-bar { flex: 0 0 auto; z-index: 500; display: none; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; padding: 10px 14px; font-size: 15px; font-weight: 600; background: #1d2a12; color: #fff; border-bottom: 1px solid var(--line); }
+#fix-bar.show { display: flex; }
+#fix-bar-miles { font-variant-numeric: tabular-nums; opacity: .85; }
+/* gt: the standalone Draw a route bar — same family as the fix bar. */
+#draw-bar { flex: 0 0 auto; z-index: 500; display: none; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; padding: 10px 14px; font-size: 15px; font-weight: 600; background: #1d2a12; color: #fff; border-bottom: 1px solid var(--line); }
+#draw-bar.show { display: flex; }
+#draw-bar-miles { font-variant-numeric: tabular-nums; opacity: .85; }
+/* hv (Q282, Tanner): the route-editing bars tidy — the label takes its
+   own full line, centered; the miles and the buttons share one even row
+   under it, every button the same width, so nothing wraps ragged or
+   hangs alone the way Done used to. The route bar and the selection bar
+   keep their single-row dress; these two bars carry too many buttons
+   for one row. */
+#fix-bar, #draw-bar { align-items: stretch; gap: 8px; }
+.bar-head { display: flex; align-items: flex-start; gap: 10px; flex: 0 0 100%; }
+#fix-bar-label, #draw-bar-label { flex: 1 1 auto; text-align: center; }
+#fix-bar-miles, #draw-bar-miles { flex: 0 0 auto; }
+#fix-bar button, #draw-bar button { flex: 1 1 0; min-width: 0; padding-left: 5px; padding-right: 5px; }
+/* gz: the set-selection bar — same bar family as track/fix/draw, but the
+   panel dress follows the sheets (var(--sheet) over the sheet-dress 2px
+   line), since the bulk family it launches wears that dress (gx). */
+/* he (2026-11-18): the bar is ONE row — count, Pick from list, Actions,
+   Done. No wrap; tighter gap/padding than the three-row gz bar so the
+   four pieces fit a phone width without squeezing the buttons (the
+   buttons keep their .btn-small dress untouched). */
+#sel-bar { flex: 0 0 auto; z-index: 500; display: none; align-items: center; justify-content: center; flex-wrap: nowrap; gap: 8px; padding: 10px; font-size: 15px; font-weight: 600; background: var(--sheet); color: #fff; border-bottom: 2px solid var(--line); }
+
+#sel-bar.show { display: flex; }
+/* gy (2026-11-18, Tanner — "hint line until the first pick"): the entry
+   hint under the selection bar. A separate slim element (the bar's own
+   one-row height never changes); its text wears the helper family —
+   .dim's muted ink at 14px, the picklist sheet's helper line — on the
+   bar's own sheet ground so it reads as one block with the bar. */
+#sel-hint { flex: 0 0 auto; z-index: 500; display: none; padding: 7px 14px; text-align: center; background: var(--sheet); color: var(--muted); font-size: 14px; border-bottom: 2px solid var(--line); }
+#sel-hint.show { display: block; }
+#sel-bar-count { font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* he: the buttons never wrap or squeeze (their .btn-small dress is the
+   family standard) — the count span absorbs any width pressure. */
+#sel-bar button { flex: 0 0 auto; white-space: nowrap; }
+/* gp: fix-mode points are draggable handles — a 30px touch target with a
+   ~14px visible dot (red; gold and bigger when picked for a cut). */
+.fix-pt { background: none; border: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.fix-pt i { display: block; width: 14px; height: 14px; margin: 8px; border-radius: 50%; background: #e5484d; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); box-sizing: border-box; }
+.fix-pt-sel i { width: 20px; height: 20px; margin: 5px; background: #e7c945; }
+/* gu: Draw a route points are the same handles in miniature — a 30px
+   touch target with a ~12px red dot; gold and bigger while a point is
+   picked for Remove / Close the loop. */
+.draw-pt { background: none; border: none; }
+.draw-pt i { display: block; width: 12px; height: 12px; margin: 9px; border-radius: 50%; background: #e5484d; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); box-sizing: border-box; }
+.draw-pt-sel i { width: 20px; height: 20px; margin: 5px; background: #e7c945; }
+#track-dot { width: 11px; height: 11px; border-radius: 50%; background: #e5484d; flex: 0 0 auto; }
+#track-stats { font-variant-numeric: tabular-nums; }
+
+/* ===== Q186/Q187 (2026-10-18): city jump + locating state ===== */
+/* ca13: the city wrap mirrors the actions row's right reservation
+   so the town row shares the ZIP row's geometry exactly; the row now
+   carries its own Go button beside the field. */
+.home-city-wrap { width: 100%; padding-right: 56px; box-sizing: border-box; display: flex; justify-content: center; }
+.home-city-row { width: min(320px, 100%); margin: 0; position: relative; display: flex; gap: 8px; }
+#home-bar #btn-home-city { height: var(--tap); min-height: var(--tap); flex: 0 0 auto; }
+.city-jump { flex: 1; width: auto; min-width: 0; height: var(--tap); box-sizing: border-box; padding: 7px 11px; font-size: 15px; border-radius: 9px; border: 1px solid var(--line); background: #10150c; color: #fff; }
+.city-matches { position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #10150c; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; z-index: 700; box-shadow: 0 8px 22px rgba(0,0,0,.5); }
+.city-match { display: block; width: 100%; text-align: left; padding: 10px 12px; font-size: 15.5px; background: none; border: none; border-bottom: 1px solid rgba(255,255,255,.08); color: #fff; cursor: pointer; }
+.city-match:last-child { border-bottom: none; }
+#locate-hint { background: var(--accent); color: var(--accent-ink); display: none; flex: 0 0 auto; z-index: 500; padding: 9px 14px; font-size: 14.5px; font-weight: 600; text-align: center; }
+#locate-hint.show { display: block; }
+@keyframes locatePulse { 0% { box-shadow: 0 0 0 0 rgba(47,143,240,.55); } 70% { box-shadow: 0 0 0 13px rgba(47,143,240,0); } 100% { box-shadow: 0 0 0 0 rgba(47,143,240,0); } }
+.fab.searching-mode { animation: locatePulse 1.1s ease-out infinite; border-color: #2f8ff0 !important; }
+
+
+/* Store build (Canada, 2026-12-01): the track FAB marks itself busy while the
+   permission gate's check runs, so the button never sits silent (US build's
+   Build 111 field lesson, ported with tracking.js). */
+#btn-track.gate-busy { opacity: .55; animation: gate-busy-pulse 1s ease-in-out infinite; }
+@keyframes gate-busy-pulse { 0%, 100% { opacity: .55; } 50% { opacity: .3; } }
+
+/* ===== D-generation port additions (Dec 12, 2026) — merged from hidden_files/d-port-css-additions.css ===== */
+/* ================================================================
+   D-GENERATION PORT — CSS ADDITIONS (2026-12-12)
+   Rules the D1/D4/D6/D7/D8/D9/D10/D13/D14/D16 port into the Canada
+   STORE tree needs, copied from the US store's css/styles.css.
+   css/styles.css itself was NOT edited (a parallel task owns it);
+   the coordinator merges this file's rules into styles.css.
+   ================================================================ */
+
+/* ============================================================
+   D1 — Other-animal catch door: the search Add row and the forget × on a remembered Other-animal card.
+   ============================================================ */
+/* 2026-11-26: the species search Add row and the forget × on a remembered
+   Other-animal card in the Log a Catch species list. */
+.species-row.addrow { border-style: dashed; }
+.species-row .sp-forget { flex: none; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 50%; font-size: 18px; line-height: 1; color: var(--faint); cursor: pointer; }
+
+/* ============================================================
+   D16 — Generic searchable picker: the full-screen picker shell.
+   ============================================================ */
+.picker { position: fixed; inset: 0; z-index: 975; background: var(--bg); color: var(--text);
+  display: none; flex-direction: column; padding-top: env(safe-area-inset-top); }
+.picker.over-modal { z-index: 1050; }
+.picker.show { display: flex; }
+.picker-head { position: relative; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; padding: 14px 56px 4px; }
+.picker-head h2 { margin: 0; font-size: 21px; font-weight: 800; text-align: center; }
+#picker-x { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 48px; height: 48px;
+  background: none; border: none; color: var(--muted); font-size: 27px; line-height: 1; cursor: pointer; }
+.picker-searchrow { flex: 0 0 auto; padding: 8px 16px 10px; }
+#picker-q { width: 100%; }
+.picker-list { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
+  padding: 2px 16px max(24px, var(--kb-inset, 0px), env(safe-area-inset-bottom));
+  scroll-padding-bottom: max(var(--kb-inset, 0px), env(safe-area-inset-bottom)); }
+#picker-list .suggest { margin-top: 0; }
+#picker-list .suggest.show { max-height: none; overflow: visible; }
+
+/* ============================================================
+   D16 — Beside-the-field clear pill, search-box clear wrap, and the sponsored-row 'In your bag' name block.
+   ============================================================ */
+.clear-pill { flex: 0 0 auto; height: 38px; border-radius: 999px;
+  background: var(--panel); color: var(--muted); border: 1px solid var(--line);
+  font-size: 13px; font-weight: 600; line-height: 1; padding: 0 13px; }
+.clear-pill.clear-x { width: 38px; padding: 0; border-radius: 50%;
+  color: var(--accent); font-size: 18px;
+  /* (2026-11-25 late, Build 111 field defect): the global button
+     rule's min-height: var(--tap) (52px) silently floored this
+     pill's height, so the "round 38px" x rendered 38x52 — the tall
+     oval in Tanner's My Trap Tag screenshot. It was never round
+     anywhere; the isolated row just made it visible. The design
+     size stands: min-height comes down to meet it. */
+  min-height: 38px; }
+.clear-pill:active { background: var(--line); }
+.clear-pill[hidden] { display: none; }
+.clear-wrap.search-wrap { position: relative; display: block; }
+.clear-wrap.search-wrap > input { width: 100%; padding-right: 42px; }
+/* (2026-11-24, Tanner): the bag form of a sponsored row — the name block
+   becomes a flex line so the product name ellipsizes and the quiet
+   "In your bag" provenance tag always survives at its right. The name
+   block still flexes as one item of .suggest-fill, so the pill and the
+   logo eye keep the catalog row's exact positions. */
+.suggest-name-bag { display: flex; align-items: baseline; gap: 7px; overflow: visible; }
+.suggest-name-bag .sn-text { white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; min-width: 0; }
+.bag-tag { flex: 0 0 auto; font-size: 11px; font-weight: 600; letter-spacing: .02em;
+  color: var(--muted); white-space: nowrap; }
+
+/* ============================================================
+   D8 — Docked modal forms: the form-dock card, its scrolling body and its pinned action bar.
+   ============================================================ */
+#modal.form-dock .modal-card { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+#modal.form-dock .modal-scroll { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; padding: 22px 22px 12px; min-height: 0; flex: 1 1 auto; }
+#modal.form-dock .modal-actions { flex: 0 0 auto; padding: 12px 22px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--sheet); }
+html.kb-open #modal.form-dock { padding-bottom: calc(24px + var(--kb-inset, 0px)); }
+html.kb-open #modal.form-dock .modal-card { max-height: 100%; }
+
+/* ============================================================
+   D9 — Set-form settle generation's note machinery: while the keyboard is open, an armed note row pins above the keyboard and scrollers take the keyboard inset; notes boxes keep scroll clearance.
+   ============================================================ */
+html.kb-open .note-row-armed {
+  position: fixed; left: 0; right: 0; bottom: var(--kb-inset, 0px);
+  z-index: 30; margin: 0; padding: 10px 16px;
+  background: var(--sheet); border-top: 1px solid var(--line); }
+html.kb-open .scroll, html.kb-open .sheet-body {
+  padding-bottom: max(var(--kb-inset, 0px), env(safe-area-inset-bottom));
+  scroll-padding-bottom: max(var(--kb-inset, 0px), env(safe-area-inset-bottom));
+}
+html.kb-open #sf-notes, html.kb-open #log-notes, html.kb-open #mk-note,
+html.kb-open #lo-notes, html.kb-open #lo-boundary-note { scroll-margin-bottom: 140px; }
+
+/* ============================================================
+   D7 — Sign markers: note/memo entry rows in the marker form and detail, the centered badge row, the kind badge, and the detail field dividers (the #sd-fields half of this rule already lives in styles.css).
+   ============================================================ */
+.entry-head { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+/* The entry × takes the History family's own delete geometry (.log-del,
+   32x32) — the base button rule's var(--tap) min-height (52px) would
+   otherwise stretch the collapsed line past one-line height. */
+.entry-head .note-del { min-height: 0; width: 32px; height: 32px; padding: 0; }
+.entry-chev { color: var(--muted); font-size: 18.5px; line-height: 1; flex: 0 0 auto; transition: transform .18s ease; }
+.note-entry.expanded .entry-chev, .memo-card.expanded .entry-chev { transform: rotate(90deg); }
+.entry-glimpse { flex: 1; min-width: 0; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.entry-body { display: none; margin-top: 8px; }
+.note-entry.expanded .entry-body, .memo-card.expanded .entry-body { display: block; }
+.memo-dur { font-size: 14px; color: var(--muted); white-space: nowrap; flex: 0 0 auto; }
+#mk-badges { text-align: center; }
+.badge.mk-kind-badge { background: #1d3a1d; color: #9ed69a; }
+#mk-fields > dt:not(:first-child),
+#mk-fields > dd:not(:nth-child(2)) { border-top: 1px solid var(--line); padding-top: 9px; }
+
+/* ============================================================
+   D13 — Step-by-step data-transfer guides: the sub-section expanders inside the Data tab's Move card.
+   ============================================================ */
+/* 2026-11-25 (item 9): "Step-by-step" expanders inside the Data tab's
+   Move card — the same collapsible bar, sized for a sub-section. */
+.steps-sec { border-top: 1px solid var(--line); margin: 2px 0 12px; }
+.steps-sec .setsec-head { font-size: 15px; font-weight: 600; padding: 9px 0; }
+.steps-sec .setsec-body { padding-bottom: 8px; }
+.steps-sec .steps-list { margin: 0; padding-left: 20px; }
+.steps-sec li, .steps-sec .setsec-body p { line-height: 1.45; margin: 6px 0; }
+
+/* D4, D6, D10, D14 need no new rules: the per-line Show filter reuses
+   the standing Show sheet styles; the trap-tag cards reuse the
+   licence-card (.lic-grid) styles already in styles.css; the pin-list
+   picker reuses the .show-row checklist dress; the reports ZIP button
+   is a plain .btn-secondary. */
