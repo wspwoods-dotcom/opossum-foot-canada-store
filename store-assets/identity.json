@@ -1,0 +1,9 @@
+{
+  "appId": "com.opossumfoot.canada.app",
+  "appName": "Opossum Foot",
+  "version": "1.0.0",
+  "build": 1,
+  "owner": "Opossum Foot LLC",
+  "iconBackground": "#141810",
+  "notes": "WORKING IDENTIFIERS (Canada store prep, 2026-12-01) — the permanent store records are created later with Tanner's sign-ins. appId is a Canada variant of the US com.opossumfoot.app under the opossumfoot.com domain the LLC owns. IAP product (working value): com.opossumfoot.app.canada.full. Version matches APP_VERSION in js/app.js. Icons are the same files as the US store build, generated from Lydia's 1200px Icon master, design UNALTERED — the Canada start-screen/icon differentiation is Tanner's pending ruling (2026-12-01 hold): any differentiation will be a separate element, never a change to the logo itself. The icon files here are working placeholders until he rules."
+}
