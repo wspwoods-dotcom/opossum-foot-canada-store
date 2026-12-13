@@ -5200,6 +5200,11 @@ function openSponsorBio(id) {
       return '<div class="sp-bio-prod"><div class="sp-bio-prodname">' + esc(pr.name) + '</div>' +
         ((tier >= 2 && pr.description) ? '<div class="sp-bio-proddesc dim">' + esc(pr.description) + '</div>' : '') + '</div>';
     }).join('') +
+    (sp.couponCode && typeof Unlock !== 'undefined' && Unlock.isUnlocked()
+      ? '<div class="sp-bio-coupon"><div class="sp-bio-coupon-label">Trapper discount</div>' +
+        '<div class="sp-bio-coupon-code">' + esc(sp.couponCode) + '</div>' +
+        '<div class="sp-bio-coupon-note">10% off baits and lures — use the code at checkout.</div></div>'
+      : '') +
     (sp.url
       ? '<a class="sp-bio-visit" href="' + esc(sp.url) + '" target="_blank" rel="noopener">Visit Website</a>'
       : '') +
