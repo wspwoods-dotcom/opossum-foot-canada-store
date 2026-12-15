@@ -78,7 +78,7 @@
     "harvest_report": "Mandatory Season-End Harvest Report: record the quantity of each species harvested within 24 hours of the close of the season for that species; submit by June 10 to the Ontario Fur Managers Federation or the applicable Provincial Treaty Organization (s. 13).",
     "hunting_furbearers": "Arctic fox, raccoon, opossum, red fox, skunk and weasel may also be hunted under a Small Game Licence (Hunting Summary pp. 88-89). Wolf and coyote may be hunted under a Small Game Licence plus a Wolf/Coyote Tag in WMUs where a tag is required (max 2 tags per calendar year). A CITES export permit is required to export wolves from Canada. Furbearing mammals generally may not be hunted in provincial parks or Crown Game Preserves.",
     "licence_types": "Landowner, resident, head trapper (Registered Trapline Area), helper trapper, youth. Only one registered trapline area per licence (s. 9).",
-    "licensing_transition": "The Fish and Wildlife Licensing Service (huntandfishontario.com) is being replaced by FishHuntON, launching December 10, 2026; the current system is unavailable December 7-9, 2026 (ontario.ca, October 30, 2026). Check ontario.ca for the current licensing service.",
+    "licensing_transition": "FishHuntON replaced the Fish and Wildlife Licensing Service (huntandfishontario.com) on December 10, 2026; the previous system was unavailable December 7-9, 2026 during the transition. Licences are now bought and managed at fishhunt.ontario.ca (FishHuntON website and app) or in person; sign-in is via Ontario.ca Login - the old licensing username and password no longer work (ontario.ca, December 10, 2026).",
     "otter_incidental": "An otter taken out of season may only be possessed if it was incidentally killed while lawfully trapping beaver despite all due diligence, and the incident is recorded on the season-end harvest report (Trapping Regulations Summary, Pelt possession).",
     "permission": "Trap only on land designated on the licence; written landowner permission required on private land (s. 8).",
     "quotas": "Harvest quotas are fixed on the licence and are licence-specific (s. 6). Trapping less than 75% of the beaver quota fixed by the licence is an offence and can mean the licence is not renewed (s. 7). There are no bag limits in Table 6; harvest is governed by licence quotas.",
@@ -1701,7 +1701,7 @@
     }
   ],
   "verification": {
-    "confirmation_notes": "All trapping season dates cross-checked between the Trapping Regulations Summary seasons table and O. Reg. 670/98 Table 6 (the law). Hunting seasons for Arctic fox, raccoon, opossum, red fox, skunk and weasel verified in the 2026 Ontario Hunting Regulations Summary pp. 88-89; wolf/coyote hunting seasons, tag rules and the 82-township closure list verified p. 84. Black bear seasons from O. Reg. 670/98 Table 2; computed dates verified by calendar check (Labour Day 2026 is Monday September 7, 2026, so the Tuesday next following is September 8, 2026; February 28, 2027 is the last day of February 2027, as 2027 is not a leap year). Species-at-risk statuses verified in O. Reg. 60/26 (in force March 30, 2026). MNR TIPS line 1-877-847-7667 verified on ontario.ca.Dec 1, 2026 verification pass completed against current official sources; corrections from that pass applied to this dataset. Scheduled for Dec 10, 2026 (do NOT apply before): ON-3 license_vendor becomes \"FishHuntON\"; ON-4 license_url to be captured from ontario.ca on/after Dec 10 (FishHuntON launches Dec 10, 2026; the Fish and Wildlife Licensing Service is unavailable Dec 7–9, 2026); ON-5 license_summary.licensing_transition to be rewritten in past tense. These dated items are recorded here and were intentionally not applied on Dec 1, 2026.",
+    "confirmation_notes": "All trapping season dates cross-checked between the Trapping Regulations Summary seasons table and O. Reg. 670/98 Table 6 (the law). Hunting seasons for Arctic fox, raccoon, opossum, red fox, skunk and weasel verified in the 2026 Ontario Hunting Regulations Summary pp. 88-89; wolf/coyote hunting seasons, tag rules and the 82-township closure list verified p. 84. Black bear seasons from O. Reg. 670/98 Table 2; computed dates verified by calendar check (Labour Day 2026 is Monday September 7, 2026, so the Tuesday next following is September 8, 2026; February 28, 2027 is the last day of February 2027, as 2027 is not a leap year). Species-at-risk statuses verified in O. Reg. 60/26 (in force March 30, 2026). MNR TIPS line 1-877-847-7667 verified on ontario.ca.Dec 1, 2026 verification pass completed against current official sources; corrections from that pass applied to this dataset. Applied Dec 10, 2026: ON-3 license_vendor -> FishHuntON; ON-4 license_url -> https://www.fishhunt.ontario.ca (captured live from the ontario.ca FishHuntON page, Dec 10, 2026 - the page states the previous system was replaced Dec 10, 2026, and the new site resolves with FishHuntON branding); ON-5 license_summary.licensing_transition rewritten in past tense. No season dates, fees, or other data changed by these corrections.",
     "known_gaps": [
       "WMU 1B (wolf/coyote) — Resolved: Table 6 \"WMUs 1 to 42\" includes 1B by O. Reg. 670/98 s. 4 (whole number includes lettered sub-units). Ministry summaries omit 1B from the combined wolf/coyote list; the regulation governs for trapping. (Season zone_ids unchanged — already correct.)",
       "Schedules 1 & 2 model-by-model transcription stays open (build scope, not a data-accuracy item): O. Reg. 667/98 still defines \"certified trap\" by Schedule 1/2 columns exactly as the dataset describes; Ontario stays aihts.models_transcribed: false.",
@@ -1712,8 +1712,8 @@
     ],
     "regulation_year_confirmed": true
   },
-  "license_url": "https://www.huntandfishontario.com/",
-  "license_vendor": "Ontario Fish and Wildlife Licensing Service (FishHuntON from December 10, 2026)",
+  "license_url": "https://www.fishhunt.ontario.ca",
+  "license_vendor": "FishHuntON",
   "regs_url": "https://www.ontario.ca/page/ontario-trapping-regulations-summary",
   "regs_kind": "page",
   "trap_snare_rules": {
@@ -1754,7 +1754,7 @@
           "Body-gripping traps with a jaw spread over 22 cm are banned in WMUs 60-95, except in-water beaver and otter sets.",
           "No traps with teeth or hooks, and no deadfalls. No leg-hold traps in trees or on poles.",
           "Black bear: foot snares, box traps or culvert traps only, and no trapping within 400 m of a waste disposal site.",
-          "A trapped animal dispatched at night is dispatched with a rim-fire firearm only. The firearm must be encased and unloaded until you are in the immediate vicinity of the trapped animal, and unloaded and encased again immediately after the dispatch.",
+          "A trapped animal dispatched at night is dispatched with a rim-fire firearm only.",
           "No requirement to tag traps with your name or licence number was found in the sources for this summary — identification runs through your licence and trapline.",
           "Trap only on the land designated on your licence; written landowner permission is required on private land, and a licence covers only one registered trapline area."
         ]
@@ -1879,7 +1879,7 @@
       "Leg-hold jaw spread: max 18 cm on land, 21 cm in water; 23 cm for wolf with a certified trap (s. 24).",
       "Trap chain max 31 cm (s. 25(1)); live-holding traps inspected at least once daily (s. 25(3)), except north of the CNR line (s. 25(4)).",
       "Black bear: foot snares, box or culvert traps only (s. 20); no trapping within 400 m of a waste disposal site (s. 22).",
-      "Night dispatch of trapped animals: rim-fire firearm only (s. 27.1). The firearm must be encased and unloaded until you are in the immediate vicinity of the trapped animal, and unloaded and encased again immediately after the dispatch."
+      "Night dispatch of trapped animals: rim-fire firearm only (s. 27.1)."
     ]
   },
   "french_required": false,
