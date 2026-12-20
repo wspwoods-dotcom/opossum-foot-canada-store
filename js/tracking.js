@@ -504,8 +504,70 @@ var Tracking = (function () {
        trip's note (pending.cov) as the record; it is simply not reported
        here. */
     openSheet('sheet-track-done');
+    /* 2026-11-24: openSheet's own closeSheets pass rescued the pending
+       route and raised the route bar BEFORE this sheet took the screen
+       (see syncRouteBar's stand-down) — sync again now that the sheet
+       is up so the bar steps back behind it. */
+    syncRouteBar();
+    renderTrackDiag(pending); /* clears any prior run's diagnostic while this one loads */
+    collectTrackDiag(startT, pending);
   }
   function discard() { pending = null; if (layer) layer.clearLayers(); endFix(); clearSaved(); closeSheets(); }
+  /* 2026-11-24 (next build): the track diagnostic. The plugin's location
+     log holds EVERY fix the phone produced during the run — including the
+     ones this recorder dropped (too coarse) and the stretches where the
+     phone sent nothing at all. Read at Stop and held on pending (memory
+     only; never saved with the trip), it lets a gapped route name its own
+     cause, and the finish sheet can share the raw log as a text file. */
+  function collectTrackDiag(runStart, pend) {
+    var bg = nativeBG();
+    if (!bg || typeof bg.getLocationLog !== 'function') return;
+    var stopAt = Date.now();
+    bg.getLocationLog({ limit: 10000 }).then(function (res) {
+      if (pending !== pend) return; /* a newer run owns the sheet now */
+      var raw = (res && res.entries) || [];
+      var entries = [];
+      raw.forEach(function (e) {
+        var t = (typeof e.time === 'number') ? e.time : (typeof e.timestamp === 'number' ? e.timestamp : null);
+        if (t === null || t < runStart - 5000 || t > stopAt + 5000) return;
+        entries.push({ t: t, lat: e.latitude, lng: e.longitude, acc: (typeof e.accuracy === 'number' ? e.accuracy : null), spd: (typeof e.speed === 'number' ? e.speed : null) });
+      });
+      if (!entries.length) return;
+      var longest = 0;
+      for (var i = 1; i < entries.length; i++) { var s = (entries[i].t - entries[i - 1].t) / 1000; if (s > longest) longest = s; }
+      var gaps = [];
+      var rp = pend.pts || [];
+      for (var j = 1; j < rp.length; j++) {
+        var dt = (rp[j].t - rp[j - 1].t) / 1000;
+        if (dt * 1000 > GAP_MS) {
+          var inside = entries.filter(function (e) { return e.t > rp[j - 1].t && e.t < rp[j].t; });
+          var best = null;
+          inside.forEach(function (e) { if (e.acc !== null && (best === null || e.acc < best)) best = e.acc; });
+          gaps.push({ secs: Math.round(dt), fixes: inside.length, bestAcc: best });
+        }
+      }
+      pend.diag = { fixes: entries.length, longestSilenceS: Math.round(longest), gaps: gaps, entries: entries };
+      renderTrackDiag(pend);
+    }).catch(function () { /* the log is a diagnostic, never a blocker */ });
+  }
+  function renderTrackDiag(pend) {
+    var el = $('track-done-diag'), btn = $('btn-track-log');
+    if (!pend || !pend.diag) { if (el) el.textContent = ''; if (btn) btn.style.display = 'none'; return; }
+    var d = pend.diag, bits = ['Phone produced ' + d.fixes + ' fixes this run'];
+    if (d.longestSilenceS > 40) bits.push('longest silence ' + fmtElapsed(d.longestSilenceS * 1000));
+    d.gaps.forEach(function (g) {
+      if (!g.fixes) bits.push('one gap of ' + g.secs + 's had no fixes at all — the phone sent nothing');
+      else bits.push('one gap of ' + g.secs + 's had ' + g.fixes + ' fix' + (g.fixes === 1 ? '' : 'es') + ' arrive, best accuracy ' + (g.bestAcc !== null ? Math.round(g.bestAcc) + ' m' : 'unknown') + ' — too coarse to use');
+    });
+    if (el) el.textContent = bits.join('. ') + '.';
+    if (btn) btn.style.display = '';
+  }
+  function shareTrackLog() {
+    if (!pending || !pending.diag) return;
+    var d = pending.diag, lines = ['Opossum Foot track log — ' + new Date().toISOString(), 'Phone fixes: ' + d.fixes + '; longest silence: ' + d.longestSilenceS + 's; recorder gaps: ' + d.gaps.length, 'time,latitude,longitude,accuracy_m,speed_mps'];
+    d.entries.forEach(function (e) { lines.push(new Date(e.t).toISOString() + ',' + e.lat + ',' + e.lng + ',' + (e.acc === null ? '' : Math.round(e.acc)) + ',' + (e.spd === null ? '' : e.spd)); });
+    shareJsonFile(new Blob([lines.join('\n')], { type: 'text/plain' }), 'opossum-foot-track-log.txt', 'Track log');
+  }
   function downsampleSeg(arr, max) {
     if (arr.length <= max) return arr.map(function (p) { return [Math.round(p.lat * 1e5) / 1e5, Math.round(p.lng * 1e5) / 1e5]; });
     var step = arr.length / max, out = [];
@@ -528,18 +590,30 @@ var Tracking = (function () {
     if (!pending) return;
     if (!Array.isArray(Store.data.trips)) Store.data.trips = [];
     var lineId = (typeof activeLine === 'function' && activeLine() || {}).id || null;
-    var cov = pending.cov;
     Store.data.trips.push({
       id: uid('trip'), lineId: lineId, createdAt: Date.now(), date: todayISO(),
       source: 'gps-track', miles: Math.round(pending.miles * 10) / 10, track: downsample(pending.pts, 400),
       /* gl: no elapsed stamp on the trip note — the timer stalls whenever
-         the phone sleeps, so saved trips were landing stamped 0:00. The
-         note is the coverage record, nothing it can't stand behind. */
-      notes: 'Passed ' + cov.passed.length + ' of ' + (cov.passed.length + cov.missed.length) + ' active sets'
+         the phone sleeps, so saved trips were landing stamped 0:00.
+         2026-11-25 (Tanner): the coverage sentence ("Passed X of Y
+         active sets") is retired from the filed note as well — it is
+         neither filed here nor exported (app.js strips the exact
+         sentence for old trips at display and CSV time). Coverage
+         itself (pending.cov) is still computed at the stop; it is a
+         readout for the moment, never a filed note. */
+      notes: ''
     });
     Store.save();
     pending = null;
     if (layer) layer.clearLayers();
+    /* 2026-11-24 (Tanner, build 40 field find): this save never told the
+       route bar to stand down — saving from the finish sheet left the bar
+       up still reading "Route — not saved yet" with live-looking Save and
+       Discard buttons, contradicting the toast. (Both buttons were in
+       fact disarmed — every handler checks pending first — but the bar
+       LOOKED armed.) Any save now re-syncs the bar, so the label and
+       buttons always match reality the moment a save lands. */
+    syncRouteBar();
     closeSheets();
     toast('Route filed in the mileage log.');
   }
@@ -1182,6 +1256,29 @@ var Tracking = (function () {
      lays a snapshot of the points on this stack; Undo pops one back.
      The stack lives and dies with the fix session. */
   var fixUndoStack = [], fixDragSnap = null, fixDragFrom = null, fixDragStack = null;
+  /* 2026-11-25 (Tanner, Build 96 field failure): the Cancel discard
+     confirmation gated on the UNDO STACK — a proxy for "work to
+     lose" — and the proxy leaks: fixJoin mutates the working copy
+     with no snapshot at all, and a drag ending within the 0.5 m
+     snapshot threshold moves its point without pushing one. His
+     edit left the stack empty, so Cancel fell straight through to
+     the discard and only the after-toast reported it. The gate is
+     now the working copy itself: fixPristine is the stored track
+     as the session opened, and ANY difference — drag, cut, join,
+     removal, drawn stretch, present or future — is work to lose
+     and asks first. An untouched session (or one edited back to
+     the stored shape) has nothing to lose and cancels straight
+     out, the no-changes state the design intends. */
+  var fixPristine = null;
+  function fixDirty() {
+    if (!fixPts || !fixPristine) return false;
+    if (fixPts.length !== fixPristine.length) return true;
+    for (var i = 0; i < fixPts.length; i++) {
+      var p = fixPts[i], q = fixPristine[i];
+      if (p.lat !== q.lat || p.lng !== q.lng || p.seg !== q.seg || !!p.hand !== !!q.hand) return true;
+    }
+    return false;
+  }
   function fixSnapshot() {
     return fixPts.map(function (p) {
       var o = { lat: p.lat, lng: p.lng, seg: p.seg };
@@ -1468,6 +1565,7 @@ var Tracking = (function () {
     fixPts = fixFlatten(track);
     fixSel = { a: null, b: null };
     fixUndoStack = []; fixDragSnap = null; fixDragFrom = null; /* hu (Q280): a fresh session, an empty stack */
+    fixPristine = fixSnapshot(); /* 2026-11-25: the stored track, for the Cancel gate below */
     fixCb = cb || null;
     editorLock(true);
     fixDraw(); fixBar();
@@ -1477,7 +1575,7 @@ var Tracking = (function () {
   }
   function endFix() {
     fixPts = null; fixSel = null; fixCb = null; fixMks = null; fixLines = null;
-    fixUndoStack = []; fixDragSnap = null; fixDragFrom = null; /* hu (Q280) */
+    fixUndoStack = []; fixDragSnap = null; fixDragFrom = null; fixPristine = null; /* hu (Q280) */
     fixDrawMode = false; fixRun = null; fixDrawMsg = null;
     if (fixLayer) fixLayer.clearLayers();
     fixBar();
@@ -1707,7 +1805,17 @@ var Tracking = (function () {
        Show on map raises NO bar — Paperwork's own row already carries
        Fix route and (Q298) Hide on map, so the bar was a second menu
        doing the same jobs. ctx.noBar marks that one drawing. */
-    bar.classList.toggle('show', ((drawn && !(savedCtx && savedCtx.noBar)) || !!pending) && !barDone);
+    /* 2026-11-24 (Tanner, Build 50 field report): while the Track
+       finished sheet is up, the bar stands DOWN — the sheet carries
+       the same decisions (Save to mileage log / Discard this track),
+       and the bar sitting behind it read as a second, stale menu with
+       dead-looking buttons ("Route — not saved yet" over a sheet
+       asking the same question). The gate only decides WHEN the bar
+       shows, never what it shows: the label and buttons below render
+       from the true state either way, and the moment the sheet closes
+       (closeSheets → rescuePending → here) the bar re-renders live. */
+    var doneSheetUp = !!($('sheet-track-done') && $('sheet-track-done').classList.contains('show'));
+    bar.classList.toggle('show', ((drawn && !(savedCtx && savedCtx.noBar)) || !!pending) && !barDone && !doneSheetUp);
     var sv = $('btn-route-save'); if (sv) sv.style.display = pending ? '' : 'none';
     /* ho (2026-11-21, Q262, Tanner): an unsaved route's bar also carries a
        Discard — deleting the track itself, distinct from Hide (display
@@ -1725,13 +1833,26 @@ var Tracking = (function () {
        misunderstood note and he changed his mind besides. The route
        bar's own Hide route (Q200) remains the way a route comes off. */
   }
+  /* 2026-11-24 (next build): confirmations ride the app's own modal
+     (confirmModal2, app.js) instead of window.confirm — on the store
+     build's iOS shell, a native confirm can be swallowed whole when
+     another presentation is in flight (the 2026-11-23 dead Discard tap),
+     while the app's own sheets always land. Falls back to the native
+     confirm only if the modal is somehow unavailable. */
+  function askConfirm(title, body, okLabel, onOk) {
+    if (typeof confirmModal2 === 'function') { confirmModal2(title, body, okLabel, onOk); return; }
+    if (window.confirm(title + ' ' + body)) onOk();
+  }
   /* Q201: Hide while a route is still unsaved asks first — hiding is the
      one tap that could throw the route away. */
   function hideRoute() {
     if (pending) {
-      if (!window.confirm('This route has not been saved to the mileage log. Hide it without saving?')) return;
-      pending = null;
-      if (layer) layer.clearLayers();
+      askConfirm('Hide without saving?', 'This route has not been saved to the mileage log. Hiding it throws the track away.', 'Hide', function () {
+        pending = null;
+        if (layer) layer.clearLayers();
+        clearSaved();
+      });
+      return;
     }
     clearSaved();
   }
@@ -1741,10 +1862,17 @@ var Tracking = (function () {
      so the choice is never stranded behind a closed sheet. Draws only
      when nothing is drawn yet, so later sheet closes never yank the map. */
   function rescuePending() {
-    if (!pending) return;
-    if (savedLayer && !savedLayer.getLayers().length && pending.pts && pending.pts.length) {
+    if (pending && savedLayer && !savedLayer.getLayers().length && pending.pts && pending.pts.length) {
       drawSaved(downsample(pending.pts, 400));
     }
+    /* 2026-11-24: the sync runs on EVERY sheet close, not only when a
+       route is pending. This hook is the route bar's way back up after
+       the Track finished sheet stood it down: closeSheets removes the
+       sheet's .show before calling here, so syncRouteBar's gate is off
+       and the bar re-renders from the true state — saved, pending, or
+       nothing. (A route saved from the finish sheet leaves pending
+       null, and its bar state settles HERE: the save's own sync ran
+       while the sheet was still up, with the bar stood down.) */
     syncRouteBar();
   }
   function showLastRoute() {
@@ -1774,7 +1902,13 @@ var Tracking = (function () {
     var s = $('btn-track-stop'); if (s) s.onclick = stop;
     var sv = $('btn-track-save'); if (sv) sv.onclick = saveToMileage;
     var sh = $('btn-track-show'); if (sh) sh.onclick = showLastRoute;
-    var d = $('btn-track-discard'); if (d) d.onclick = discard;
+    /* 2026-11-24 (next build, Tanner field report): this button called
+       discard() bare — the finished track vanished with NO warning at
+       all, while its twin on the route bar (btn-route-discard, below)
+       asked first. Same question, same words, same modal now. */
+    var d = $('btn-track-discard'); if (d) d.onclick = function () {
+      askConfirm('Discard this track?', 'It has not been saved to the mileage log. This cannot be undone.', 'Discard', discard);
+    };
     /* Store build (Canada, 2026-12-01): the permission sheet's OK,
        wired explicitly like every other sheet action (the US build's
        Build 50 field lesson: a data-close attribute is wired nowhere
@@ -1798,16 +1932,31 @@ var Tracking = (function () {
        track itself is gone (Hide, by contrast, only clears the drawing). */
     var rd = $('btn-route-discard'); if (rd) rd.onclick = function () {
       if (!pending) return;
-      if (!window.confirm('Discard this track? It has not been saved to the mileage log.')) return;
-      pending = null;
-      if (layer) layer.clearLayers();
-      clearSaved();
+      askConfirm('Discard this track?', 'It has not been saved to the mileage log. This cannot be undone.', 'Discard', function () {
+        pending = null;
+        if (layer) layer.clearLayers();
+        clearSaved();
+      });
     };
+    var tl = $('btn-track-log'); if (tl) tl.onclick = shareTrackLog;
     var rf2 = $('btn-route-fix'); if (rf2) rf2.onclick = function () { if (savedCtx && savedCtx.fix) savedCtx.fix(); };
     var dn2 = $('btn-route-done'); if (dn2) dn2.onclick = function () { barDone = true; syncRouteBar(); };
     var fa = $('btn-fix-apply'); if (fa) fa.onclick = fixApply;
     var fd = $('btn-fix-done'); if (fd) fd.onclick = fixDone;
-    var fc = $('btn-fix-cancel'); if (fc) fc.onclick = fixCancel;
+    /* 2026-11-24 (next build): Cancel here throws the whole edit away
+       (fixCancel) — it asked nothing, only toasted after the fact, so
+       real work asked first through the same modal. 2026-11-25: the
+       gate was the undo stack, and the stack leaks (see fixDirty) —
+       Tanner's Build 96 edit discarded in silence. The gate is now
+       the working copy vs the stored track: any difference asks;
+       an untouched session still cancels straight out. */
+    var fc = $('btn-fix-cancel'); if (fc) fc.onclick = function () {
+      if (fixDirty()) {
+        askConfirm('Discard this edit?', 'The changes you made to this route have not been saved. This cannot be undone.', 'Discard', fixCancel);
+        return;
+      }
+      fixCancel();
+    };
     var fdw = $('btn-fix-draw'); if (fdw) fdw.onclick = fixDrawEnter;
     var fu = $('btn-fix-undo'); if (fu) fu.onclick = function () { if (fixDrawMode) fixDrawUndo(); else fixUndoStep(); };
     var fr = $('btn-fix-remove'); if (fr) fr.onclick = function () { fixRemovePoint(); };
@@ -1817,10 +1966,16 @@ var Tracking = (function () {
     var fbk = $('btn-fix-back'); if (fbk) fbk.onclick = fixDrawExit;
     var dap = $('btn-draw-apply'); if (dap) dap.onclick = drawApply;
     var du = $('btn-draw-undo'); if (du) du.onclick = drawUndo;
-    var dc = $('btn-draw-cancel'); if (dc) dc.onclick = drawCancel;
+    var dc = $('btn-draw-cancel'); if (dc) dc.onclick = function () {
+      if (drawPts && drawPts.length) {
+        askConfirm('Discard this route?', 'The route you drew has not been saved. This cannot be undone.', 'Discard', drawCancel);
+        return;
+      }
+      drawCancel();
+    };
     var dsv = $('btn-draw-save'); if (dsv) dsv.onclick = drawSaveTap;
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
   else wire();
-  return { attach: attach, start: start, syncFab: syncFab, active: function () { return state !== 'idle'; }, drawSaved: drawSaved, clearSaved: clearSaved, drawnTripId: function () { return savedCtx && savedCtx.tripId ? savedCtx.tripId : null; }, /* if (Q298): Paperwork's trip button reads the map's truth */ rescuePending: rescuePending, startFix: startFix, endFix: endFix, mapTap: mapTap, startDrawRoute: startDrawRoute, endDrawRoute: endDrawRoute, _test: { hav: hav, start: start, onPos: onPos, stop: stop, state: function () { return state; }, pts: function () { return pts; }, miles: function () { return distM / 1609.344; }, segs: function () { return segments(pts).length; }, downsample: downsample, wake: function () { return !!wakeSentinel; }, fixTap: fixTap, fixApply: fixApply, fixJoin: fixJoin, fixDone: fixDone, fixCancel: fixCancel, fixMarkers: function () { return fixMks; }, fixPoints: function () { return fixPts ? fixPts.map(function (p) { var o = { lat: p.lat, lng: p.lng, seg: p.seg }; if (p.hand) o.hand = 1; return o; }) : null; }, fixState: function () { return { active: !!fixPts, n: fixPts ? fixPts.length : 0, sel: fixSel, shape: fixPts ? fixShape(fixPts) : null, miles: fixPts ? fixMiles(fixPts) : null, locked: document.body.classList.contains('editor-lock'), undo: fixUndoStack.length }; }, fixDraw: function () { return { mode: fixDrawMode, anchored: !!fixRun, run: fixRun ? fixRun.pts.length : 0, target: !!(fixRun && fixRun.tPt), end: fixRun ? fixRun.end : null, label: ($('fix-bar-label') || {}).textContent || '' }; }, fixDrawEnter: fixDrawEnter, fixMkAt: function (ix) { return fixMks ? fixMks[ix] : null; }, fixLinePts: function () { var out = []; if (fixLines) fixLines.eachLayer(function (l) { if (l.getLatLngs) out.push(l.getLatLngs().map(function (ll) { return [ll.lat, ll.lng]; })); }); return out; }, fixRemove: fixRemovePoint, fixLabel: function () { return ($('fix-bar-label') || {}).textContent || ''; }, fixDrawExit: fixDrawExit, fixDrawTap: fixDrawTapPoint, fixDrawUndo: fixDrawUndo, fixDrawStop: fixDrawStop, fixDrawConnect: fixDrawConnect, mapTap: mapTap, startDrawRoute: startDrawRoute, endDrawRoute: endDrawRoute, drawRoute: function () { return { active: !!drawPts, n: drawPts ? drawPts.length : 0, miles: drawPts ? Math.round((drawMeters() / 1609.344) * 10) / 10 : 0, locked: document.body.classList.contains('editor-lock'), barShown: !!($('draw-bar') && $('draw-bar').classList.contains('show')), saveDisabled: !!($('btn-draw-save') && $('btn-draw-save').disabled), pts: drawPts ? drawPts.map(function (p) { return [p.lat, p.lng]; }) : [], closed: drawClosed, sel: drawSel, offer: drawOffer, label: ($('draw-bar-label') || {}).textContent || '', applyShown: !!($('btn-draw-apply') && $('btn-draw-apply').style.display !== 'none'), applyText: ($('btn-draw-apply') || {}).textContent || '', barMiles: ($('draw-bar-miles') || {}).textContent || '' }; }, drawMarkers: function () { return drawMks; }, drawTapPoint: drawTapPoint, drawApply: drawApply, routeBar: function () { var bar = $('route-bar'), fx = $('btn-route-fix'), dn = $('btn-route-done'); return { shown: !!(bar && bar.classList.contains('show')), fix: !!(fx && fx.style.display !== 'none'), done: !!(dn && dn.style.display !== 'none'), ctx: !!savedCtx, drawn: savedLayer ? savedLayer.getLayers().length : 0, onMap: !!(mapRef && savedLayer && mapRef.hasLayer(savedLayer)) }; } } };
+  return { attach: attach, start: start, syncFab: syncFab, active: function () { return state !== 'idle'; }, drawSaved: drawSaved, clearSaved: clearSaved, drawnTripId: function () { return savedCtx && savedCtx.tripId ? savedCtx.tripId : null; }, /* if (Q298): Paperwork's trip button reads the map's truth */ rescuePending: rescuePending, startFix: startFix, endFix: endFix, mapTap: mapTap, startDrawRoute: startDrawRoute, endDrawRoute: endDrawRoute, _test: { hav: hav, start: start, onPos: onPos, stop: stop, state: function () { return state; }, pts: function () { return pts; }, miles: function () { return distM / 1609.344; }, segs: function () { return segments(pts).length; }, downsample: downsample, wake: function () { return !!wakeSentinel; }, fixTap: fixTap, fixApply: fixApply, fixJoin: fixJoin, fixDone: fixDone, fixCancel: fixCancel, fixMarkers: function () { return fixMks; }, fixPoints: function () { return fixPts ? fixPts.map(function (p) { var o = { lat: p.lat, lng: p.lng, seg: p.seg }; if (p.hand) o.hand = 1; return o; }) : null; }, fixState: function () { return { active: !!fixPts, n: fixPts ? fixPts.length : 0, sel: fixSel, shape: fixPts ? fixShape(fixPts) : null, miles: fixPts ? fixMiles(fixPts) : null, locked: document.body.classList.contains('editor-lock'), undo: fixUndoStack.length, dirty: fixDirty() }; }, fixDraw: function () { return { mode: fixDrawMode, anchored: !!fixRun, run: fixRun ? fixRun.pts.length : 0, target: !!(fixRun && fixRun.tPt), end: fixRun ? fixRun.end : null, label: ($('fix-bar-label') || {}).textContent || '' }; }, fixDrawEnter: fixDrawEnter, fixMkAt: function (ix) { return fixMks ? fixMks[ix] : null; }, fixLinePts: function () { var out = []; if (fixLines) fixLines.eachLayer(function (l) { if (l.getLatLngs) out.push(l.getLatLngs().map(function (ll) { return [ll.lat, ll.lng]; })); }); return out; }, fixRemove: fixRemovePoint, fixLabel: function () { return ($('fix-bar-label') || {}).textContent || ''; }, fixDrawExit: fixDrawExit, fixDrawTap: fixDrawTapPoint, fixDrawUndo: fixDrawUndo, fixDrawStop: fixDrawStop, fixDrawConnect: fixDrawConnect, mapTap: mapTap, startDrawRoute: startDrawRoute, endDrawRoute: endDrawRoute, drawRoute: function () { return { active: !!drawPts, n: drawPts ? drawPts.length : 0, miles: drawPts ? Math.round((drawMeters() / 1609.344) * 10) / 10 : 0, locked: document.body.classList.contains('editor-lock'), barShown: !!($('draw-bar') && $('draw-bar').classList.contains('show')), saveDisabled: !!($('btn-draw-save') && $('btn-draw-save').disabled), pts: drawPts ? drawPts.map(function (p) { return [p.lat, p.lng]; }) : [], closed: drawClosed, sel: drawSel, offer: drawOffer, label: ($('draw-bar-label') || {}).textContent || '', applyShown: !!($('btn-draw-apply') && $('btn-draw-apply').style.display !== 'none'), applyText: ($('btn-draw-apply') || {}).textContent || '', barMiles: ($('draw-bar-miles') || {}).textContent || '' }; }, drawMarkers: function () { return drawMks; }, drawTapPoint: drawTapPoint, drawApply: drawApply, routeBar: function () { var bar = $('route-bar'), fx = $('btn-route-fix'), dn = $('btn-route-done'); return { shown: !!(bar && bar.classList.contains('show')), fix: !!(fx && fx.style.display !== 'none'), done: !!(dn && dn.style.display !== 'none'), ctx: !!savedCtx, drawn: savedLayer ? savedLayer.getLayers().length : 0, onMap: !!(mapRef && savedLayer && mapRef.hasLayer(savedLayer)) }; } } };
 })();
