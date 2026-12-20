@@ -128,7 +128,10 @@ html.of-standalone .view { height: 100vh; }
 .onboard-card { width: 100%; max-width: 420px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 26px 22px; }
 .onboard-card h2 { margin: 0 0 6px; font-size: 24px; }
 .onboard-card p { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
-.onboard-card img { width: 84px; height: 84px; border-radius: 18px; display: block; margin-bottom: 14px; object-fit: contain; padding: 8px; box-sizing: border-box; background: radial-gradient(ellipse at 50% 40%, #2B341B 0%, #141810 78%); }
+/* 2026-11-23: scoped to the card's own logo (direct child) — as written
+   it forced EVERY image in the card to 84px, blowing the buttons' 20px
+   icons up to logo size on both onboarding cards. */
+.onboard-card > img { width: 84px; height: 84px; border-radius: 18px; display: block; margin-bottom: 14px; object-fit: contain; padding: 8px; box-sizing: border-box; background: radial-gradient(ellipse at 50% 40%, #2B341B 0%, #141810 78%); }
 
 /* ---------- buttons / inputs ---------- */
 button, .btn {
@@ -147,11 +150,17 @@ button, .btn {
 /* Q178 (2026-10-08): view-only notes on the detail sheet — plain text, not a box. */
 .notes-view { font-size: 17px; color: var(--ink); white-space: pre-wrap; word-wrap: break-word; margin: 0 0 8px; }
 /* ga: dated note entries on a set (form staging list + detail view) */
-.note-entry { padding: 8px 0; border-bottom: 1px solid var(--line); }
+/* 2026-11-24 (Tanner): filed note entries get their own BOX — they floated
+   bare on the form (date line + text + hairline). The box wears the History
+   family's treatment (1px var(--line) border, 12px radius like .sp-group,
+   panel background, the .lr-notes expand language): each entry rests
+   collapsed on ONE line — chevron + date + a glimpse of the text — and
+   expands in place to the full text. Memo cards share the same box. */
+.note-entry { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 10px 12px; margin-bottom: 8px; }
 .note-entry-head { display: flex; justify-content: space-between; align-items: center; }
-.note-date { font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
-.note-text { font-size: 16px; white-space: pre-wrap; word-wrap: break-word; margin-top: 2px; }
-.note-del { background: none; border: none; color: var(--muted); font-size: 15px; line-height: 1; padding: 2px 6px; cursor: pointer; }
+.note-date { font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); flex: 0 0 auto; }
+.note-text { font-size: 16px; white-space: pre-wrap; word-wrap: break-word; }
+.note-del { background: none; border: none; color: var(--muted); font-size: 15px; line-height: 1; padding: 2px 6px; cursor: pointer; flex: 0 0 auto; }
 .btn-primary { background: var(--accent); color: var(--accent-ink); width: 100%; }
 .btn-secondary { background: var(--panel); color: var(--ink); border: 1px solid var(--line); width: 100%; }
 .btn-ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
@@ -502,16 +511,33 @@ body[data-pinscheme="pastel"] { --pin-active:#a9d6a5; --pin-sprung:#eacd7d; --pi
    under each row, "add another" below the stack */
 .attr-row { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
 .attr-row .attr-row-input { flex: 1; min-width: 0; }
-.attr-row-x { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%;
-  background: var(--panel); color: var(--muted); border: 1px solid var(--line);
-  font-size: 20px; line-height: 1; padding: 0; }
+/* (2026-11-25, Tanner): the attr-row remover is a labeled "Remove"
+   pill in the app's dark/gold chrome — it used to be a bare round ×,
+   indistinguishable from the in-box clear × it sits beside. */
+.attr-row-x { flex: 0 0 auto; height: 38px; border-radius: 999px;
+  background: var(--panel); color: var(--accent); border: 1px solid var(--line);
+  font-size: 13px; font-weight: 600; line-height: 1; padding: 0 13px; }
 .attr-row-x:active { background: var(--line); }
-/* Q236 (2026-11-07): the one-tap clear × inside manual-entry inputs. The
-   wrap keeps the input full-width; the × sits over the input's right edge
-   and only shows while the field has text. */
-.clear-wrap { position: relative; display: block; }
+/* Canada store build port (2026-12-20) of the US clear-wrap flex row
+   (2026-11-25): Canada still carried the older block wrap with the
+   in-box × geometry, so the beside-the-box clear × dropped under its
+   field. Ported faithfully:
+   Q236 (2026-11-07) put a one-tap clear × inside manual-entry inputs;
+   Tanner's ruling 2026-11-25 retired it on form fields: ONE clear
+   control BESIDE every filled field — same pill family as the
+   attractant rows' "Remove" pill — shown only while the field is
+   filled, and every fillable field gets one (two generations had
+   drifted: some fields carried the ×, some had no clear at all).
+   The wrap is now the flex row holding box + control.
+   The one inside × left in the app is the live-search boxes' (they
+   hold no value — they filter a list), on the .search-wrap variant.
+   (His later ruling, same day): the beside-the-box control's face is
+   a ×, not the labeled "Clear" pill — the .clear-x variant makes it
+   a round 38px tap target in the Remove pill's dark/gold
+   (the glyph rides var(--accent)); the "Remove" pill stays labeled. */
+.clear-wrap { display: flex; gap: 8px; align-items: center; }
+.clear-wrap > input { flex: 1; min-width: 0; }
 .attr-row .clear-wrap { flex: 1; min-width: 0; }
-.clear-wrap input[type=text] { padding-right: 42px; }
 .input-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
   width: 30px; height: 30px; border-radius: 50%; border: none; background: transparent;
   color: var(--muted); font-size: 20px; line-height: 1; padding: 0; cursor: pointer; }
@@ -1028,7 +1054,11 @@ body.route-locked #tabbar { pointer-events: none; opacity: .35; }
    custom-link override it dressed. */
 
 /* ---------- memos / audio ---------- */
-.memo-card { padding: 8px 0; border-bottom: 1px solid var(--line); }
+/* 2026-11-24 (Tanner): memo entries wear the same collapsible box as note
+   entries — collapsed line is date + duration + play; the full player
+   (native controls, Delete, transcript) lives in the expansion. */
+.memo-card { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 10px 12px; margin-bottom: 8px; }
+.memo-play { flex: 0 0 auto; width: 32px; height: 32px; min-height: 0; border: 1px solid var(--line); background: none; color: var(--ink); font-size: 11px; line-height: 1; cursor: pointer; border-radius: 999px; margin-left: auto; }
 .memo-row { display: flex; align-items: center; gap: 10px; }
 .memo-row audio { flex: 1; min-width: 0; height: 40px; }
 .memo-row .dim { white-space: nowrap; }
@@ -1502,7 +1532,12 @@ body.placing #route-back-chip { display: none; }
 .mk-fam-head { font-size: 12.5px; font-weight: 800; letter-spacing: 1.1px; color: #8a6d3b; margin: 16px 0 4px; text-transform: uppercase; }
 .mk-kind-row { width: 100%; display: flex; align-items: center; gap: 12px; padding: 7px 4px; background: none; border: none; border-bottom: 1px solid var(--line); font-size: 16.5px; color: inherit; text-align: left; cursor: pointer; }
 .mk-kind-nm { flex: 1; }
-.mk-disclaimer { background: #fdf3d7; border: 1px solid #e3cf8f; border-radius: 10px; padding: 9px 12px; font-size: 13.5px; color: #5a4712; margin: 8px 0; }
+/* (2026-11-25 evening, Tanner, from the New marker form): the
+   foraging disclaimer wears the Seasons disclaimer's rust-red tint
+   (#46221a / #743c2c, gold-cream text — the #seasons-disclaimer
+   treatment), not the pale cream box it shipped with. One class,
+   every surface: the marker form and the sign reference alike. */
+.mk-disclaimer { background: #46221a; border: 1px solid #743c2c; border-radius: 10px; padding: 9px 12px; font-size: 13.5px; color: #f5cf7a; margin: 8px 0; }
 .mk-detail-head { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
 .mk-detail-head h3 { margin: 0; }
 .mk-note-card p, .mk-info-card p { margin: 4px 0; }
@@ -1784,6 +1819,7 @@ html.kb-open .note-row-armed {
   position: fixed; left: 0; right: 0; bottom: var(--kb-inset, 0px);
   z-index: 30; margin: 0; padding: 10px 16px;
   background: var(--sheet); border-top: 1px solid var(--line); }
+html.kb-open #tabbar { display: none; }
 html.kb-open .scroll, html.kb-open .sheet-body {
   padding-bottom: max(var(--kb-inset, 0px), env(safe-area-inset-bottom));
   scroll-padding-bottom: max(var(--kb-inset, 0px), env(safe-area-inset-bottom));
