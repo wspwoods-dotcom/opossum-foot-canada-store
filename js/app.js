@@ -579,6 +579,7 @@ function csvFileText(rows) {
 }
 function downloadCSV(filename, rows) {
   var blob = new Blob([csvFileText(rows)], { type: 'text/csv;charset=utf-8' });
+  if (deliverFileNative(blob, filename, filename)) return;
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = filename;
@@ -2096,6 +2097,17 @@ function rememberCustomOption(id, v) {
   }
   if (li !== -1) arr.splice(li, 1);
   arr.unshift(v);
+  if (typeof Store.save === 'function') Store.save();
+}
+/* (2026-11-25): the delete-× on a remembered custom option — the
+   customOptions counterpart of forgetEntry (Q79's rule, extended to
+   every picker list by Tanner's uniform law). */
+function forgetCustomOption(id, v) {
+  if (!Store.data || typeof Store.data !== 'object') return;
+  var arr = customOptionsFor(id), vl = (v || '').toLowerCase();
+  for (var i = 0; i < arr.length; i++) {
+    if (arr[i].toLowerCase() === vl) { arr.splice(i, 1); break; }
+  }
   if (typeof Store.save === 'function') Store.save();
 }
 /* Base options + the trapper's remembered customs (deduped, customs last). */
@@ -10286,12 +10298,31 @@ function isLicenseWalletPhoto(p, lid, firstId) {
    Old GPS notes read "GPS track \u00b7 0:00 \u00b7 passed 29 of 34 active sets" \u2014
    the kind now rides on the collapsed row itself and the elapsed stamp
    was never trustworthy (the timer stalls while the phone sleeps), so
-   both come off here; the stored note itself is not rewritten. */
+   both come off here; the stored note itself is not rewritten.
+   2026-11-25 (Tanner): a cleaned note that is exactly the retired
+   coverage sentence displays as no note at all (noteIsCoverageSentence). */
+/* The prefix cleaning for a GPS trip's stored note: the auto-filed
+   kind word and the long-dead elapsed stamp come off. Shared by the
+   Paperwork display (tripDetail) and the mileage CSV (buildMileageRows). */
+function cleanedGpsNote(tr) {
+  var n = (tr.notes || '').trim();
+  n = n.replace(/^GPS track\s*\u00b7\s*/, '');
+  n = n.replace(/^\d+:\d{2}(:\d{2})?\s*\u00b7\s*/, '');
+  return n;
+}
+/* 2026-11-25 (Tanner): the auto-filed coverage sentence is neither
+   filed on new trips (tracking.js saveToMileage) nor shown/exported
+   for old ones. It counts as auto-coverage ONLY when the cleaned note
+   is the sentence and nothing else — anything a user actually wrote,
+   even a note that merely begins with the sentence, survives whole. */
+function noteIsCoverageSentence(n) {
+  return /^passed \d+ of \d+ active sets$/i.test((n || '').trim());
+}
 function tripDetail(tr) {
   var n = (tr.notes || '').trim();
   if (tr.source === 'gps-track') {
-    n = n.replace(/^GPS track\s*\u00b7\s*/, '');
-    n = n.replace(/^\d+:\d{2}(:\d{2})?\s*\u00b7\s*/, '');
+    n = cleanedGpsNote(tr);
+    if (noteIsCoverageSentence(n)) return '';
     if (n) n = n.charAt(0).toUpperCase() + n.slice(1);
   }
   return n;
@@ -11516,13 +11547,16 @@ function exportFullBackup() {
   if (!sets.length && !logs.length) { toast('No data to back up yet.'); return; }
   var data = buildBackupData();
   var blob = new Blob([JSON.stringify(data)], { type: 'application/json;charset=utf-8' });
+  var fname = 'opossum-foot-backup-' + lineFileSlug() + '-' + todayISO() + '.json';
+  var doneMsg = 'Full backup downloaded (' + sets.length + ' sets, ' + logs.length + ' logs). Keep it somewhere safe — import it back with "Import data (JSON)" after a reinstall.';
+  if (deliverFileNative(blob, fname, 'Opossum Foot backup', doneMsg)) return;
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'opossum-foot-backup-' + lineFileSlug() + '-' + todayISO() + '.json';
+  a.download = fname;
   document.body.appendChild(a);
   a.click();
   setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
-  toast('Full backup downloaded (' + sets.length + ' sets, ' + logs.length + ' logs). Keep it somewhere safe — import it back with "Import data (JSON)" after a reinstall.');
+  toast(doneMsg);
 }
 
 /* Q214 (2026-10-23, Tanner): full media export. The JSON backup carries the
@@ -11725,14 +11759,17 @@ function exportMediaZip() {
     built.entries.unshift({ path: 'INDEX.csv', blob: new Blob([csv], { type: 'text/csv' }), when: Date.now() });
     built.entries.unshift({ path: 'INDEX.txt', blob: new Blob([mediaIndexText(rows)], { type: 'text/plain' }), when: Date.now() });
     return buildZipBlob(built.entries).then(function (zip) {
+      var fname = 'opossum-foot-media-' + todayISO() + '.zip';
+      var doneMsg = 'Media file downloaded: ' + rows.length + ' photos & recordings from every line (' +
+        (zip.size / 1048576).toFixed(1) + ' MB). The INDEX file inside says what each one is.';
+      if (deliverFileNative(zip, fname, 'Opossum Foot media', doneMsg)) return;
       var a = document.createElement('a');
       a.href = URL.createObjectURL(zip);
-      a.download = 'opossum-foot-media-' + todayISO() + '.zip';
+      a.download = fname;
       document.body.appendChild(a);
       a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
-      toast('Media file downloaded: ' + rows.length + ' photos & recordings from every line (' +
-        (zip.size / 1048576).toFixed(1) + ' MB). The INDEX file inside says what each one is.');
+      toast(doneMsg);
     });
   }).catch(function () { toast('Media export hit a snag — your data is untouched. Try again.'); });
 }
@@ -12060,6 +12097,8 @@ function shareActiveLine() {
   }
   var fname = 'opossum-foot-line-' + lineFileSlug() + '-' + todayISO() + '.json';
   var blob = new Blob([JSON.stringify(data)], { type: 'application/json;charset=utf-8' });
+  var savedMsg = 'Line file saved (' + data.sets.length + ' sets, ' + data.logs.length + ' logs). Send it to your buddy — they open Opossum Foot and tap “Import data (JSON)”.';
+  if (deliverFileNative(blob, fname, 'Opossum Foot line — ' + ln.name, savedMsg)) return;
   var file = null;
   try { file = new File([blob], fname, { type: 'application/json' }); } catch (e) { file = null; }
   var nav = (typeof navigator !== 'undefined') ? navigator : {};
@@ -12081,7 +12120,7 @@ function shareActiveLine() {
   document.body.appendChild(a);
   a.click();
   setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
-  toast('Line file saved (' + data.sets.length + ' sets, ' + data.logs.length + ' logs). Send it to your buddy — they open Opossum Foot and tap “Import data (JSON)”.');
+  toast(savedMsg);
 }
 
 function findImportedTransfer(transferId) {
@@ -12360,7 +12399,84 @@ function buildPhotoPack(ln) {
     });
   });
 }
+/* Native file delivery (store builds). In the Capacitor shell the web
+   file-out tricks are dead ends — the WKWebView swallows anchor downloads
+   and navigator.share cannot hand it a File — yet the old code toasted
+   "downloaded" anyway (field-confirmed on Tanner's phone, 2026-11-24:
+   the backup toast fired and no file landed anywhere). On native a file
+   goes out the real door: write it to the cache directory with the
+   Filesystem plugin, then present the system share sheet via the Share
+   plugin, which offers Save to Files. The plugins resolve only when a
+   share actually completes and reject with "Share canceled" when the
+   user backs out — so the success toast below is earned, a cancel stays
+   silent, and a real failure says so plainly. On the web nothing here
+   runs: every export keeps the exact behaviour it has today. */
+function capPlugin(name) {
+  try {
+    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins[name]) return window.Capacitor.Plugins[name];
+  } catch (e) { /* no bridge */ }
+  return null;
+}
+function isNativeShell() {
+  try {
+    return !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+  } catch (e) { return false; }
+}
+/* Blob → base64 in slices, so a photos ZIP never needs a second full-size
+   copy of itself held in memory: each slice is read on its own and only
+   the base64 text (which Filesystem.writeFile requires) accumulates.
+   The slice size is a multiple of 3 so the per-slice encodings join
+   seamlessly into one valid base64 string. */
+function blobToBase64(blob) {
+  var SLICE = 3 * 512 * 1024;
+  var parts = [];
+  var offset = 0;
+  function next() {
+    if (offset >= blob.size) return Promise.resolve(parts.join(''));
+    var slice = blob.slice(offset, offset + SLICE);
+    offset += SLICE;
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () {
+        var s = String(r.result || '');
+        parts.push(s.slice(s.indexOf(',') + 1));
+        resolve();
+      };
+      r.onerror = function () { reject(r.error || new Error('read failed')); };
+      r.readAsDataURL(slice);
+    }).then(next);
+  }
+  return next();
+}
+var FILE_SHARE_FAIL_TOAST = 'Could not open the share sheet — your file was not saved.';
+function nativeShareFile(blob, fname, title, doneToast) {
+  var FS = capPlugin('Filesystem'), SH = capPlugin('Share');
+  if (!FS || !SH) { toast(FILE_SHARE_FAIL_TOAST); return; }
+  blobToBase64(blob).then(function (b64) {
+    return FS.writeFile({ path: fname, data: b64, directory: 'CACHE' });
+  }).then(function (res) {
+    if (res && res.uri) return res.uri;
+    return FS.getUri({ directory: 'CACHE', path: fname }).then(function (r) { return r.uri; });
+  }).then(function (uri) {
+    return SH.share({ title: title || fname, url: uri });
+  }).then(function () {
+    if (doneToast) toast(doneToast);
+  }).catch(function (err) {
+    var msg = err ? String(err.message || err) : '';
+    if (/cancel/i.test(msg)) return; /* user backed out of the sheet — not an error */
+    toast(FILE_SHARE_FAIL_TOAST);
+  });
+}
+/* Route a finished file out the door that works where the app is running.
+   Returns true when the native path took it; false means the caller runs
+   its legacy web behaviour, unchanged. */
+function deliverFileNative(blob, fname, title, doneToast) {
+  if (!isNativeShell()) return false;
+  nativeShareFile(blob, fname, title, doneToast);
+  return true;
+}
 function shareJsonFile(blob, fname, title, doneToast) {
+  if (deliverFileNative(blob, fname, title, doneToast)) return;
   var file = null;
   try { file = new File([blob], fname, { type: 'application/json' }); } catch (e) { file = null; }
   var nav = (typeof navigator !== 'undefined') ? navigator : {};
@@ -13418,7 +13534,6 @@ function switchTab(name) {
   if (name === 'licenses') { renderLicenses(); renderLandowners(); renderPaperworkMileage(); renderMyTags(); renderTrapTagSection(); }
   if (name === 'lines') renderLines();
   try { sweepClearInputs($('pane-' + name)); } catch (e) {} /* ij (Q304): pane boxes carry the same clear × */
-  reportViewport(); /* fj: keep the About diagnostic fresh, incl. bannerB while on the map */
 }
 
 /* ca9: switch the app's language and re-render the current screen in place.
@@ -13483,6 +13598,14 @@ function refreshForLine() {
   scoreUI.species = ''; scoreUI.h2hA = ''; scoreUI.h2hB = ''; /* per-line picks */
   var hs = $('history-search'); if (hs) hs.value = '';
   refreshMarkers();
+  /* (2026-11-25 evening, Tanner's item-7 field failure on Build 105):
+     the sign layer never re-drew on a line switch — this function
+     re-renders the set pins and a dozen views, but Markers.render()
+     was never called here, so the previous line's signs stayed
+     painted (and tappable, and deletable) on every line he visited.
+     The render itself was always scoped correctly; it just never
+     ran. The sign layer now follows the line like the set pins. */
+  if (window.Markers) Markers.render();
   renderHistory();
   renderTotals();
   renderSeasons($('seasons-search') ? $('seasons-search').value : '');
@@ -13673,25 +13796,32 @@ function deleteLine(id) {
   var ln = lineById(d, id);
   if (!ln) return;
   if (d.lines.length <= 1) { toast('You need at least one trap line.'); return; }
-  var nSets = 0, nLogs = 0, nTrips = 0;
+  var nSets = 0, nLogs = 0, nTrips = 0, nMarkers = 0;
   d.sets.forEach(function (s) { if (s.lineId === id) nSets++; });
   d.logs.forEach(function (l) { if (l.lineId === id) nLogs++; });
   (d.trips || []).forEach(function (t) { if (t && t.lineId === id) nTrips++; });
+  (d.markers || []).forEach(function (m) { if (m && m.lineId === id) nMarkers++; });
   /* Q154 (2026-10-06): Tanner's ruling — deleting a line deletes ALL of
      its data: sets, catch logs (History included), photos, voice memos,
-     mileage trips, everything. One gone-forever warning; no empty-first. */
+     mileage trips, everything. One gone-forever warning; no empty-first.
+     Item 15 (2026-11-25): Tanner settles item 10's flagged question — a
+     deleted line's sign markers DIE WITH THE LINE. No adoption by another
+     line, no orphans: the records and their photos and voice memos go too,
+     the same Q38 discipline the sets have always had. */
   var what = [];
   if (nSets) what.push(nSets + ' set' + (nSets === 1 ? '' : 's'));
   if (nLogs) what.push(nLogs + ' catch log' + (nLogs === 1 ? '' : 's') + ' (removed from History too)');
   if (nTrips) what.push(nTrips + ' mileage trip' + (nTrips === 1 ? '' : 's'));
+  if (nMarkers) what.push(nMarkers + ' sign marker' + (nMarkers === 1 ? '' : 's'));
   confirmModal('Delete \u201C' + esc(ln.name) + '\u201D?',
     (what.length
       ? 'This will permanently delete the line and <b>everything on it</b>: ' + what.join(', ') + ', plus their photos and voice memos.'
       : 'The empty line will be removed.') +
     ' This cannot be undone \u2014 deleted data is gone forever.',
     'Delete line', function () {
-      var deadSetIds = {}, deadLogIds = {}, deadMemoIds = {};
+      var deadSetIds = {}, deadLogIds = {}, deadMemoIds = {}, deadMarkerIds = {};
       d.sets.forEach(function (x) { if (x.lineId === id) deadSetIds[x.id] = true; });
+      (d.markers || []).forEach(function (m) { if (m && m.lineId === id) deadMarkerIds[m.id] = true; });
       d.logs.forEach(function (l) {
         if (l.lineId === id || deadSetIds[l.setId]) {
           deadLogIds[l.id] = true;
@@ -13701,14 +13831,18 @@ function deleteLine(id) {
       d.lines = d.lines.filter(function (x) { return x.id !== id; });
       if (d.mapShowByLine) delete d.mapShowByLine[id]; /* D4: per-line Show — the line's view goes with it */
       d.sets = d.sets.filter(function (x) { return x.lineId !== id; });
+      /* Item 15: the line's sign markers are removed outright — records
+         gone, not re-homed (their media dies in the sweeps below). */
+      if (Array.isArray(d.markers)) d.markers = d.markers.filter(function (m) { return !m || m.lineId !== id; });
       d.logs = d.logs.filter(function (l) { return !(l.lineId === id || deadSetIds[l.setId]); });
       if (Array.isArray(d.activity)) d.activity = d.activity.filter(function (a) { return !(a.lineId === id || deadSetIds[a.setId]); }); /* Q272 */
       /* Q8: a line's trips go with it. */
       d.trips = (d.trips || []).filter(function (t) { return !t || t.lineId !== id; });
-      /* photos + voice memos on the line's sets/logs go too (Q38: gone everywhere) */
+      /* photos + voice memos on the line's sets/logs go too (Q38: gone everywhere);
+         Item 15: a dead marker's photos (keyed by markerId) die in the same sweep */
       IDB.all('photos').then(function (all) {
         all.forEach(function (ph) {
-          if (!(deadSetIds[ph.setId] || deadLogIds[ph.logId])) return;
+          if (!(deadSetIds[ph.setId] || deadLogIds[ph.logId] || deadMarkerIds[ph.markerId])) return;
           if (photoURLs[ph.id]) { URL.revokeObjectURL(photoURLs[ph.id]); delete photoURLs[ph.id]; }
           delete photoById[ph.id];
           IDB.del('photos', ph.id);
@@ -13716,7 +13850,7 @@ function deleteLine(id) {
       }).catch(function () { /* noop */ });
       IDB.all('memos').then(function (all) {
         all.forEach(function (m) {
-          if (!(deadSetIds[m.setId] || deadMemoIds[m.id])) return;
+          if (!(deadSetIds[m.setId] || deadMemoIds[m.id] || deadMarkerIds[m.markerId])) return;
           if (memoURLs[m.id]) { URL.revokeObjectURL(memoURLs[m.id]); delete memoURLs[m.id]; }
           IDB.del('memos', m.id);
         });
@@ -13876,7 +14010,6 @@ function toggleSettingsSection(secId) {
   var willOpen = !sec.classList.contains('open');
   if (willOpen) { sec.classList.add('open'); body.hidden = false; }
   else { sec.classList.remove('open'); body.hidden = true; }
-  if (willOpen) reportViewport(); /* fj: refresh the About diagnostic when opened */
   head.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
   if (willOpen) scrollHeadIntoView(head); /* ho (Q254) */
   return willOpen;
@@ -14990,7 +15123,14 @@ function buildMileageRows() {
     var trips = tripsForLine(ln.id);
     if (!trips.length) return;
     trips.forEach(function (t) {
-      rows.push([t.date, ln.name, t.startOdo, t.endOdo, Math.round(tripMiles(t) * 10) / 10, t.notes || '']);
+      var noteCell = t.notes || '';
+      /* 2026-11-25 (Tanner): a GPS trip's auto-filed coverage sentence
+         never reaches the CSV, in either of its forms — the bare
+         sentence or the old "GPS track · 0:00 · …" composite. Anything
+         a user actually wrote exports verbatim; odometer trips' notes
+         pass through untouched, always. */
+      if (t.source === 'gps-track' && noteIsCoverageSentence(cleanedGpsNote(t))) noteCell = '';
+      rows.push([t.date, ln.name, t.startOdo, t.endOdo, Math.round(tripMiles(t) * 10) / 10, noteCell]);
     });
     rows.push(['TOTAL', ln.name, '', '', Math.round(lineTripTotal(ln.id) * 10) / 10, '']);
   });
@@ -15021,6 +15161,7 @@ function exportAllReports() {
     var names = parts.map(function (p) { return p.label; }).join(', ');
     var doneMsg = 'Reports ZIP downloaded (' + names + ').' +
       (missing.length ? ' Not included — nothing to report: ' + missing.join(', ') + '.' : '');
+    if (deliverFileNative(zip, fname, 'Opossum Foot reports', doneMsg)) return;
     var a = document.createElement('a');
     a.href = URL.createObjectURL(zip);
     a.download = fname;
@@ -15773,48 +15914,14 @@ function fitAppHeight() {
       }
     }
   } catch (e) { /* noop */ }
-  reportViewport(); /* fj: fill the About diagnostic line with the phone's real numbers */
 }
 window.fitAppHeight = fitAppHeight;
-/* fj (2026-11-14): diagnostic readout for the dead-band below the banner —
-   the fh innerHeight fix measures right in headless but the installed PWA
-   still shows a ~62pt gap, so stop guessing and read the phone's own numbers:
-   window size, visual viewport, screen size, safe-area bottom, --app-h, and
-   where the banner actually ends. Shown in Settings → About. */
-function reportViewport() {
-  try {
-    var vs = document.getElementById('viewport-stamp'); if (!vs) return;
-    var vv = window.visualViewport;
-    var probe = document.getElementById('viewport-probe');
-    if (!probe) {
-      probe = document.createElement('div'); probe.id = 'viewport-probe';
-      probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;padding-bottom:env(safe-area-inset-bottom, 0px);visibility:hidden;pointer-events:none;';
-      document.body.appendChild(probe);
-    }
-    var safeB = parseFloat(getComputedStyle(probe).paddingBottom) || 0;
-    /* fn (2026-11-14): the bottom banner is gone, so bannerB now reads the
-       tab bar's bottom — the bottom edge of the app chrome. The field name
-       stays so the diagnostic format (and the fj check) does not change. */
-    var ban = document.getElementById('tabbar');
-    /* bannerB only exists while the map view is laid out (Settings hides it),
-       so keep the last real reading instead of reporting 0. */
-    var banRect = ban ? ban.getBoundingClientRect() : null;
-    if (banRect && banRect.height > 0) reportViewport.lastBanB = Math.round(banRect.bottom);
-    var banB = (typeof reportViewport.lastBanB === 'number') ? reportViewport.lastBanB : -1;
-    /* fk: appH is the shell's real px height (body border box), not the
-       --app-h var — in standalone --app-h is '100vh', which getComputedStyle
-       returns as a literal, and the diagnostic must prove the shell in px.
-       NOTE: bannerB/appH are layout numbers; if the compositor clipped the
-       shell they could read 874 while the gap stayed — the screenshot is
-       the ground truth, these numbers are the supporting evidence. */
-    var appH = -1;
-    try { if (document.body) appH = Math.round(document.body.getBoundingClientRect().height); } catch (e) { /* noop */ }
-    vs.textContent = 'win ' + window.innerWidth + 'x' + window.innerHeight +
-      ' · vv ' + (vv ? Math.round(vv.width) + 'x' + Math.round(vv.height) : 'n/a') +
-      ' · scr ' + window.screen.width + 'x' + window.screen.height +
-      ' · safeB ' + Math.round(safeB) + ' · appH ' + appH + ' · bannerB ' + banB;
-  } catch (e) { /* noop */ }
-}
+/* Item 8 (2026-11-24, Tanner): the fj viewport diagnostic readout
+   (win/vv/scr/safeB/appH/bannerB, once shown in Settings → About) is
+   REMOVED — element, updater, and call sites. It only ever READ the
+   layout; nothing consumed its numbers. The layout math it described
+   stays: fitAppHeight() above still pins --app-h, which is what holds
+   the shell at the true viewport height (css/styles.css B27/fh). */
 if (typeof window !== 'undefined') {
   window.addEventListener('resize', fitAppHeight);
   window.addEventListener('orientationchange', fitAppHeight);
@@ -15866,7 +15973,7 @@ function boot() {
       /* ho (Q249): the variation is one combo field now — a foundation
          change clears it, as the rebuilt dropdown used to. */
       var vf = $('sf-setvariation');
-      if (vf) vf.value = '';
+      if (vf) { vf.value = ''; refreshClearPill(vf); } /* cleared bare on a foundation change — its pill follows */
     }
   });
   /* gi (2026-11-16, Tanner): a name typed under Other… joins its list the
