@@ -3668,7 +3668,24 @@ function initMap() {
      z22 map cap; tiles bypass sw.js per hh). NAIP stays as the one
      non-Mapbox aerial, now standing bare. */
   var MAPBOX_TOKEN = 'pk.eyJ1Ijoib3Bvc3N1bWZvb3RhcHAiLCJhIjoiY213bXhmaThzMDRndjMwcGxmOXpsNjUwOCJ9.v0VzgWCuGzscCePZmw2AjQ';
-  var mapboxSat = L.tileLayer('https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/tiles/256/{z}/{x}/{y}?access_token=' + MAPBOX_TOKEN,
+  /* Canada store build port (2026-12-20) of the US Store build 22 fix
+     (2026-11-22): in the native app the WebView origin is
+     capacitor://localhost, which Mapbox's tile door refuses (403)
+     whatever the hostname — and Capacitor silently refuses an https
+     scheme on iOS, which is why build 21's fix never took. Native
+     builds therefore fetch Mapbox tiles through the proxy on
+     opossumfoot.com (tile-proxy/worker.js), which asks Mapbox
+     server-side from an allowed origin. The web app's origin is
+     allowed, so it keeps asking Mapbox directly. Canada build 79 —
+     the first native Canada build — shipped without this port and
+     painted a black map on a real iPhone; this is that port. */
+  var OF_NATIVE = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+  function mbTileUrl(style) {
+    return OF_NATIVE
+      ? 'https://opossumfoot.com/tiles/' + style + '/256/{z}/{x}/{y}'
+      : 'https://api.mapbox.com/styles/v1/mapbox/' + style + '/tiles/256/{z}/{x}/{y}?access_token=' + MAPBOX_TOKEN;
+  }
+  var mapboxSat = L.tileLayer(mbTileUrl('satellite-streets-v12'),
     { maxZoom: 22, maxNativeZoom: 19, referrerPolicy: 'unsafe-url', attribution: 'Imagery © Mapbox © OpenStreetMap © Maxar' });
   /* gy: second aerial — USDA NAIP (public domain), served as standard
      tiles by the USGS National Map's USGSImageryOnly cache. (USDA's own
@@ -3676,10 +3693,17 @@ function initMap() {
      test service — and the APFO endpoint does not answer.) Native NAIP
      detail ends near z18; past that Leaflet upscales. */
   var naip = L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}',
-    { maxZoom: 22, maxNativeZoom: 18, attribution: 'Imagery © USGS' });
-  var mapboxStreet = L.tileLayer('https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/256/{z}/{x}/{y}?access_token=' + MAPBOX_TOKEN,
+    { maxZoom: 22, maxNativeZoom: 16, attribution: 'Imagery © USGS' });
+  /* Canada store build port (2026-12-20) of the US fix (2026-11-23,
+     Tanner field report, US build 27): maxNativeZoom was 18 here, but
+     the USGS cache serves no tiles past z16 in practice — probed 200
+     through z16, 404 at z17/z18 — so at field zoom the NAIP layer
+     asked for tiles that do not exist and painted black while every
+     Mapbox view worked. At maxNativeZoom 16 Leaflet upscales the
+     deepest real tiles instead. */
+  var mapboxStreet = L.tileLayer(mbTileUrl('streets-v12'),
     { maxZoom: 22, maxNativeZoom: 19, referrerPolicy: 'unsafe-url', attribution: '© Mapbox © OpenStreetMap' });
-  var mapboxTopo = L.tileLayer('https://api.mapbox.com/styles/v1/mapbox/outdoors-v12/tiles/256/{z}/{x}/{y}?access_token=' + MAPBOX_TOKEN,
+  var mapboxTopo = L.tileLayer(mbTileUrl('outdoors-v12'),
     { maxZoom: 22, maxNativeZoom: 19, referrerPolicy: 'unsafe-url', attribution: '© Mapbox © OpenStreetMap' });
   mapboxSat.addTo(map);
   /* Q74 (2026-10-01): Tanner — left-side stack is layers, zoom, weather, top
@@ -12517,20 +12541,47 @@ function coordsFromMapsUrl(url) {
   return hit;
 }
 function isShortMapsLink(url) {
-  return /(maps\.app\.goo\.gl|goo\.gl)\//i.test(String(url || ''));
+  return /(maps\.app\.goo\.gl|goo\.gl|g\.page)\//i.test(String(url || ''));
 }
-/* Q185: short Maps links hide the location behind a redirect. Follow it
+/* Canada store build port (2026-12-20) of the US store Maps-link
+   resolver fix: Canada shipped the older direct-only resolveMapsLink
+   (the Q230 no-cors attempt and nothing else), which fails in the
+   native WKWebView for the reason recorded below. Ported faithfully:
+   MAPS_RESOLVER_URL constant, viaResolver leg first, direct attempt
+   as fallback.
+   Q185: short Maps links hide the location behind a redirect. Follow it
    (needs a connection) and read the coordinates off the final URL.
-   Q230 (2026-11-05): a plain fetch dies here — Google's Maps pages send
-   no Access-Control-Allow-Origin, so the browser rejects the fetch before
-   it ever sees the final URL. mode:'no-cors' returns an opaque response
-   whose .url (the final URL after the redirect) is still readable, and
-   that is all the parser needs. */
+   Q230 (2026-11-05) assumed mode:'no-cors' would still reveal the final
+   URL on an opaque response. In the native WKWebView it does not — the
+   opaque response reports an empty url — so on the phone every short
+   link failed (Build 96 field failure, Tanner 2026-11-25: his own
+   maps.app.goo.gl share link, which resolves to ?q=41.9498016,
+   -94.1935510, got "Could not find a location in that link.").
+   The follow now happens server-side: the tile-proxy Worker carries a
+   /resolve route (tile-proxy/worker.js) that follows the redirect and
+   returns ONLY the final URL as JSON, and the app parses coordinates
+   from that URL with the ordinary parser (so place/pin coordinates
+   keep their precedence over the @ viewport center). Until the
+   Worker's /resolve route is deployed, that leg simply fails and we
+   fall back to the old direct attempt, then to null — the caller's
+   honest "Could not find a location in that link." */
+var MAPS_RESOLVER_URL = 'https://opossumfoot.com/resolve?u=';
 function resolveMapsLink(url) {
   if (typeof fetch !== 'function') return Promise.resolve(null);
-  return fetch(url, { redirect: 'follow', mode: 'no-cors' }).then(function (res) {
-    return coordsFromMapsUrl(res && res.url ? res.url : url);
-  }).catch(function () { return null; });
+  function viaResolver() {
+    return fetch(MAPS_RESOLVER_URL + encodeURIComponent(url), { redirect: 'follow' }).then(function (res) {
+      if (!res || !res.ok) return null;
+      return res.json().catch(function () { return null; });
+    }).then(function (j) {
+      return (j && j.url) ? coordsFromMapsUrl(j.url) : null;
+    }).catch(function () { return null; });
+  }
+  function viaDirect() {
+    return fetch(url, { redirect: 'follow', mode: 'no-cors' }).then(function (res) {
+      return coordsFromMapsUrl(res && res.url ? res.url : url);
+    }).catch(function () { return null; });
+  }
+  return viaResolver().then(function (hit) { return hit || viaDirect(); });
 }
 /* The place name riding in a /place/<name>/ Maps URL, when there is one. */
 function placeNameFromMapsUrl(url) {
