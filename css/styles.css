@@ -1566,7 +1566,7 @@ body.placing #route-back-chip { display: none; }
    label already wraps between statuses inside the cap (.show-label /
    .show-part, hl above); short labels are unaffected (width: max-content
    under the cap, exactly as before). */
-.show-pill { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 600; display: flex; align-items: center; gap: 10px; width: max-content; max-width: calc(100% - 164px); background: rgba(18,22,14,.88); border: 3px solid #fff; border-radius: 999px; padding: 4px 8px 4px 16px; }
+.show-pill { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 600; display: flex; align-items: center; gap: 10px; width: max-content; max-width: 92vw; background: rgba(18,22,14,.88); border: 3px solid #fff; border-radius: 999px; padding: 4px 8px 4px 16px; }
 .show-btn { flex: 1 1 auto; min-width: 0; min-height: 0; background: none; border: none; padding: 0; font-size: 16px; font-weight: 700; color: #f5efdd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* Q232 fix (2026-11-06): the label rides in a block span so a too-long label
    ellipsizes from the START — a bare <button> centers its text and clips
