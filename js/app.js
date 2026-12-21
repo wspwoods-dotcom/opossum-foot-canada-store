@@ -14585,13 +14585,18 @@ function dateSetMs(s) {
 }
 /* The clock's base: the latest of the day the set went in, the
    timestamps of all its log entries (catches and "Empty — nothing
-   changed" entries alike), and the last one-tap check-in.
-   quickEmptyCheck writes no log entry (Tanner 2026-09-30), so its
-   stamp lives on the set itself as lastCheckAt. */
+   changed" entries alike), the last one-tap check-in, and the set's
+   lastActivity stamp. quickEmptyCheck writes no log entry (Tanner
+   2026-09-30), so its stamp lives on the set itself as lastCheckAt.
+   lastActivity joined the base on 2026-12-20 (Tanner's ruling): the
+   edit paths have always stamped it via touchSet ("any edit restarts
+   the check clock"), but this Canada base never read it, so edits did
+   not restart the clock here the way they do in the US build. */
 function setCheckBaseMs(s) {
   if (!s) return 0;
   var base = dateSetMs(s);
   if (typeof s.lastCheckAt === 'number' && s.lastCheckAt > base) base = s.lastCheckAt;
+  if (typeof s.lastActivity === 'number' && s.lastActivity > base) base = s.lastActivity;
   if (Array.isArray(Store.data.logs)) {
     for (var i = 0; i < Store.data.logs.length; i++) {
       var l = Store.data.logs[i];
